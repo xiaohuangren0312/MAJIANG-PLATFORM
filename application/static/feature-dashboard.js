@@ -135,7 +135,14 @@ export function showDashboard(host) {
     host.innerHTML='<section class="feature-head"><small></small><h1>功能总览</h1><label><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg></span><input type="search" aria-label="搜索功能" placeholder="搜索功能，例如：排赛程、录分、海报"></label></section><p class="feature-count" role="status"></p><div class="feature-groups"></div>';
     host.querySelector('small').textContent=event?event.name+'　/　'+(event.kind==='team'?'团体赛':'个人赛'):'场馆管理';
     const search=host.querySelector('input');
+    const sizes=new ResizeObserver(() => {
+        const blocks=host.querySelectorAll('.feature-copy');
+        if (!blocks.length) return;
+        const tallest=Math.max(...Array.from(blocks,block=>block.getBoundingClientRect().height));
+        host.style.setProperty('--feature-copy-height',Math.ceil(tallest)+'px');
+    });
     function draw() {
+        sizes.disconnect();
         const query=search.value.trim().toLocaleLowerCase();
         const found=cards.filter(c=>[c.group,c.title,c.description,c.keywords].join(' ').toLocaleLowerCase().includes(query));
         host.querySelector('.feature-count').textContent=query?'找到 '+found.length+' 项功能':'';
@@ -156,9 +163,10 @@ export function showDashboard(host) {
                 const paths={'赛程与战果':'M3 6h18v15H3z M3 10h18 M7 3v5 M17 3v5','队伍与选手':'M4 21v-2c0-5 12-5 12 0v2 M10 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8 M17 13q5 1 5 6','规则与阶段':'M5 3h10l4 4v14H5z M8 11h8 M8 15h6'};
                 const path=paths[group]||'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z';
                 symbol.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+path+'"/></svg>';
-                tile.append(symbol,title,detail);
-                if(card.status){const status=document.createElement('em');status.textContent=card.status;tile.append(status)}
-                grid.append(tile);
+                const copy=document.createElement('span');
+                copy.className='feature-copy';copy.append(title,detail);tile.append(symbol,copy);
+                if(card.status){const status=document.createElement('em');status.textContent=card.status;copy.append(status)}
+                grid.append(tile);sizes.observe(copy);
             }
         }
     }

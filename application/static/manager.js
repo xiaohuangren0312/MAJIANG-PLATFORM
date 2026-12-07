@@ -35,7 +35,7 @@ function render(){
  $('#overview-tools').hidden=page!=='overview';
  if(page==='dashboard'){
   const host=document.createElement('div');$('#content').replaceChildren(host);
-  import('/assets/feature-dashboard.js?v=lineup-search').then(module=>{if(host.isConnected)module.showDashboard(host)}).catch(()=>{if(host.isConnected)notice('功能总览加载失败，请刷新重试',true)});
+  import('/assets/feature-dashboard.js?v=batch3').then(module=>{if(host.isConnected)module.showDashboard(host)}).catch(()=>{if(host.isConnected)notice('功能总览加载失败，请刷新重试',true)});
   if(event)enforcePermissions();
   return;
  }
@@ -143,4 +143,3 @@ function openVenueLogo(){
  const panel=document.querySelector('.overview-default-logo');
  if(panel){panel._returnPanel=document.querySelector('#event-logo-form')?.closest('details');openOperationDrawer(panel,'场馆设置',{restoreHidden:true});}
 }
-

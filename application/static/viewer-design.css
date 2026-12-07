@@ -305,6 +305,36 @@ html[data-viewer-theme=vampire] .rice-rank[data-podium="3"]{--rice-ink:#d4a28f;-
  #content .ranking-table:not(.ranking-expanded) td[data-column="0"]{grid-column:1/5}
 }
 
+/* Player spotlight: identity and four baseline-aligned statistics. */
+#content .viewer-spotlight {container-type:inline-size;border-color:var(--line)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .viewer-spotlight {background:var(--theme-surface)}
+#content .viewer-spotlight-person {display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,2.15fr);gap:16px;padding:12px 0;align-items:center}
+#content .spotlight-identity {grid-column:auto;min-width:0}
+#content .spotlight-identity h3 {color:var(--ink);overflow-wrap:anywhere}
+#content .spotlight-identity p {color:var(--muted)}
+#content .viewer-spotlight-stats {display:grid;grid-template-columns:1.2fr .65fr .9fr 1.35fr;align-items:end;gap:8px;padding:0;border:0;color:var(--muted);font-variant-numeric:tabular-nums}
+#content .viewer-spotlight-stats strong {font:500 clamp(22px,3.8cqw,30px)/1.4 Georgia,serif}
+#content .viewer-spotlight-stats strong:not(.positive):not(.negative) {color:var(--ink)}
+#content .viewer-spotlight-stats .spotlight-total strong {font-size:clamp(26px,4.6cqw,38px)}
+#content .spotlight-placements {padding-inline-start:clamp(8px,2cqw,20px);border-inline-start:1px solid var(--line)}
+.spotlight-placements i {font-style:normal}
+.spotlight-placements i:first-child {color:#957020}
+.spotlight-placements i:nth-child(2) {color:#63717c}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .spotlight-placements i:first-child {color:#e4c47e}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .spotlight-placements i:nth-child(2) {color:#c6cfda}
+#content .viewer-spotlight {min-height:0;flex:0 0 auto;align-self:stretch;padding:0 18px 12px}
+#content .viewer-spotlight .section-head {margin:16px 0 4px}
+#content .viewer-spotlight-person {flex:none}
+#content .spotlight-identity>.avatar {width:48px;height:48px;flex-basis:48px}
+#content .spotlight-identity h3 {font-size:22px;margin:0}
+#content .spotlight-identity p {font-size:11px;margin:2px 0 0}
+#content .viewer-spotlight-stats>span {font-size:11px;line-height:1.5}
+#content .viewer-spotlight-stats strong {font-variant-numeric:lining-nums tabular-nums}
+@container(max-width:520px){
+ #content .viewer-spotlight-person {grid-template-columns:1fr}
+ #content .viewer-spotlight-stats {grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px}
+}
+
 
 .viewer-result .viewer-person .result-name-line{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
 .viewer-result .result-name-line>a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -404,35 +434,3 @@ body[data-public-page=schedule] .viewer-date-window {
   pointer-events: none;
   background: url("yakuman-diamond-background.png?v=20261118") center / 100% 100% no-repeat;
 }
-
-/* Player spotlight: identity and four baseline-aligned statistics. */
-#content .viewer-spotlight {container-type:inline-size;border-color:var(--line)}
-html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .viewer-spotlight {background:var(--theme-surface)}
-#content .viewer-spotlight-person {display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,2.15fr);gap:16px;padding:12px 0;align-items:center}
-#content .spotlight-identity {grid-column:auto;min-width:0}
-#content .spotlight-identity h3 {color:var(--ink);overflow-wrap:anywhere}
-#content .spotlight-identity p {color:var(--muted)}
-#content .viewer-spotlight-stats {display:grid;grid-template-columns:1.2fr .65fr .9fr 1.35fr;align-items:end;gap:8px;padding:0;border:0;color:var(--muted);font-variant-numeric:tabular-nums}
-#content .viewer-spotlight-stats strong {font:500 clamp(22px,3.8cqw,30px)/1.4 Georgia,serif}
-#content .viewer-spotlight-stats strong:not(.positive):not(.negative) {color:var(--ink)}
-#content .viewer-spotlight-stats .spotlight-total strong {font-size:clamp(26px,4.6cqw,38px)}
-#content .spotlight-placements {padding-inline-start:clamp(8px,2cqw,20px);border-inline-start:1px solid var(--line)}
-.spotlight-placements i {font-style:normal}
-.spotlight-placements i:first-child {color:#957020}
-.spotlight-placements i:nth-child(2) {color:#63717c}
-html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .spotlight-placements i:first-child {color:#e4c47e}
-html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .spotlight-placements i:nth-child(2) {color:#c6cfda}
-#content .viewer-spotlight {min-height:0;flex:0 0 auto;align-self:stretch;padding:0 18px 12px}
-#content .viewer-spotlight .section-head {margin:16px 0 4px}
-#content .viewer-spotlight-person {flex:none}
-#content .spotlight-identity>.avatar {width:48px;height:48px;flex-basis:48px}
-#content .spotlight-identity h3 {font-size:22px;margin:0}
-#content .spotlight-identity p {font-size:11px;margin:2px 0 0}
-#content .viewer-spotlight-stats>span {font-size:11px;line-height:1.5}
-#content .viewer-spotlight-stats strong {font-variant-numeric:lining-nums tabular-nums}
-@container(max-width:520px){
- #content .viewer-spotlight-person {grid-template-columns:1fr}
- #content .viewer-spotlight-stats {grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px}
-}
-
-

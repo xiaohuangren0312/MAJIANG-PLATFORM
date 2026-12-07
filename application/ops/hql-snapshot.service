@@ -1,0 +1,16 @@
+[Unit]
+Description=Verified HQL and YLG production snapshot
+RequiresMountsFor=/data/majiang/prod
+After=hql-postgres-prod.service
+[Service]
+Type=oneshot
+User=majiang-prod
+Group=majiang-prod
+UMask=0077
+Environment=TZ=Asia/Shanghai TMPDIR=/data/majiang/prod/tmp PYTHONPYCACHEPREFIX=/data/majiang/prod/cache/pycache
+WorkingDirectory=/data/majiang/prod
+ExecStart=/data/majiang/prod/venv/bin/python /data/majiang/prod/ops/production_backup.py
+ExecStopPost=/bin/sh -c 'if [ "$SERVICE_RESULT" != success ]; then logger -p user.alert "HQL production backup failed"; touch /data/majiang/prod/logs/backup.failed; else rm -f /data/majiang/prod/logs/backup.failed; fi'
+StandardOutput=append:/data/majiang/prod/logs/backup.log
+StandardError=inherit
+TimeoutStartSec=1h

@@ -304,6 +304,7 @@ important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #conten
 content .viewer-result :is(.match-meta>span:first-child,.result-name-line a,.raw-score,.viewer-place){color:var(--ink)!
 important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result :is(.viewer-score-labels span,.viewer-person small,.seat-wind,.viewer-media-pending){
 color:var(--muted)!important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result .seat-wind{background:transparent!important}
+
 /* Team identity: a continuous woven surface behind the crest and standings. */
 #content .ink-profile-identity:has(.team-profile-art) {
  background-color:var(--theme-soft,#f1ede4)!important;
@@ -509,7 +510,6 @@ main:has(#content.has-profile:has(.detail-hero:not(.team-profile-art))),#content
  background:var(--dossier-paper)!important;border:1px solid var(--dossier-line)!important;color:var(--dossier-ink)!important
  }
 }
-
 html[data-viewer-theme]:not([data-viewer-theme=ink]) body[data-public-page] :is(.context-bar,.site-footer) {
  background:transparent!important;
 }

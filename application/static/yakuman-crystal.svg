@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48" preserveAspectRatio="none">
+<defs>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d3d2df"/><stop offset=".12" stop-color="#fff"/><stop offset=".38" stop-color="#e9e7f1"/><stop offset=".8" stop-color="#c6c7d6"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="center" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fcfbff"/><stop offset="1" stop-color="#f0eef7"/></linearGradient>
+<linearGradient id="left"><stop stop-color="#cfc5e4"/><stop offset="1" stop-color="#f8f6fe"/></linearGradient>
+<linearGradient id="right"><stop stop-color="#fbfcff"/><stop offset="1" stop-color="#d2ddec"/></linearGradient>
+</defs>
+<path d="M13 3H147L157 24L147 45H13L3 24Z" fill="url(#edge)" stroke="#ceceda" stroke-width=".7"/>
+<path d="M17 8H143L150 24L143 40H17L10 24Z" fill="url(#center)"/>
+<path d="M13 3L17 8L10 24L17 40L13 45L3 24Z" fill="url(#left)"/>
+<path d="M147 3L157 24L147 45L143 40L150 24L143 8Z" fill="url(#right)"/>
+<path d="M13 4H147M17 8H143M17 40H143M13 44H147" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M13 4L4 24L13 44M147 4L156 24L147 44" fill="none" stroke="#fff" stroke-width="1.1"/>
+</svg>

@@ -21,7 +21,7 @@ function lineupTheme(value){
  const number=/^\d+$/.test(code)?Number(code):/^[A-Z]+$/.test(code)?[...code].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0):1;
  return number>0&&number%2===0?'wood':'ink';
 }
-function notice(t){$('poster-status').textContent=t}
+function notice(t,error=false,action){showPageError($('page-error'),error?t:'',action);$('poster-status').textContent=error?'':t}
 function options(node,items){node.replaceChildren(...items.map(([value,label])=>new Option(label,value)))}
 async function api(url){
  const r=await fetch(url,{cache:'no-store',credentials:'same-origin'});
@@ -56,7 +56,7 @@ async function load(){
  if(!id){notice('暂无可管理的赛事');return}
  notice('正在读取名单…');
  try{const value=await api('/api/posters/'+id+'/');if(token!==generation)return;data=value;chooseDay(day);if(value.matches.some(m=>m.id===mid&&m.date===$('poster-day').value)){$('poster-match').value=mid;draw()}}
- catch(e){if(token===generation)notice(e.message)}
+ catch(e){if(token===generation)notice(e.message,true)}
 }
 function text(c,value,x,y,size,max,color='#20251f',family=font,align='center',weight=600){
  c.fillStyle=c.posterTheme==='wood'&&color==='#20251f'?'#4c3426':color;c.textAlign=align;c.textBaseline='middle';
@@ -173,7 +173,12 @@ async function draw(){
  const token=++generation;clear();match=data?.matches.find(m=>m.id===$('poster-match').value)||null;
  $('poster-warning').hidden=true;
  if(!match){notice('该比赛日暂无场次');return}
- if(!match.complete){notice('出战名单未齐，请先设置四位选手后再生成。');return}
+ if(!match.complete){
+  const count=match.players.filter(p=>p.playerId).length;
+  const missing=match.players.filter(p=>!p.playerId).map(p=>[match.seatOrderKnown&&p.wind?p.wind+'家':'',p.teamName].filter(Boolean).join(' · ')).filter(Boolean);
+  const link=match.canArrange?{label:'去安排出战名单',href:'/coach/lineups/?'+new URLSearchParams({event:data.id,date:match.date})}:null;
+  notice('出战名单已安排 '+count+'/4'+(missing.length?'，待补：'+missing.join('、'):'，还需安排 '+(4-count)+' 人'),true,link);return
+ }
  const current=match,mode=template(),theme=mode==='versus'?'ink':lineupTheme(match.table);notice('正在生成预览…');
  if(current.private){$('poster-warning').hidden=false;$('poster-warning').textContent='本场包含尚未公开的出战名单。下载后请勿提前发布。'}
  try{
@@ -187,7 +192,7 @@ async function draw(){
  ready=true;download.disabled=busy;
  const defaults=current.players.filter(p=>p.imageUrl===fallback).length;
  notice(failed?`${failed} 张头像加载失败，已使用默认头像；可刷新重试。`:`预览已生成${defaults?' · '+defaults+' 位选手使用默认头像':''}`);
- }catch(e){if(token===generation)notice(e.message+'，请刷新重试')}
+ }catch(e){if(token===generation)notice(e.message+'，请刷新重试',true)}
 }
 function syncTabs(){for(const type of ['lineup','daily']){const a=document.getElementById('tab-'+type);a.href='?'+new URLSearchParams({type,event:$('poster-event').value,date:$('poster-day').value,match:$('poster-match').value});a.setAttribute('aria-current',type==='lineup'?'page':'false')}}
 $('poster-event').onchange=load;
@@ -203,7 +208,7 @@ download.onclick=async()=>{
  const latest=await api('/api/posters/'+id+'/');
  if(token!==generation)return;
  const updated=latest.matches.find(m=>m.id===mid);
- if(JSON.stringify({name:latest.name,match:updated})!==old){data=latest;chooseMatch(mid);notice('名单或赛事信息已更新，请核对新预览后再下载。');return}
+ if(JSON.stringify({name:latest.name,match:updated})!==old){data=latest;chooseMatch(mid);if(updated?.complete)notice('名单或赛事信息已更新，请核对新预览后再下载。');return}
  if(match.private&&!confirm('本场包含未公开名单。海报下载后请勿提前发布，是否继续下载？'))return;
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
  if(token!==generation)return;
@@ -211,9 +216,9 @@ download.onclick=async()=>{
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=`${data.name}-${match.date}-${match.tableName||table(match.table)+"桌"}-第${match.game}半庄-${template()==='ink'?'竖版':'横版'}.png`.replace(/[<>:"/\\|?*]/g,'_');
  a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);notice('已生成 PNG；手机可在下载文件中保存图片。');
- }catch(e){notice(e.message)}finally{busy=false;download.disabled=!ready}
+ }catch(e){notice(e.message,true)}finally{busy=false;download.disabled=!ready}
 };
 api('/api/posters/').then(value=>{
  options($('poster-event'),value.events.map(e=>[e.id,e.name]));if(value.events.some(e=>e.id===context.get('event')))$('poster-event').value=context.get('event');load();
-}).catch(e=>{clear();notice(e.message)});
+}).catch(e=>{clear();notice(e.message,true)});
 })();

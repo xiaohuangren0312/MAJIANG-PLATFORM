@@ -98,6 +98,12 @@
    link.textContent='批量排程';
    link.href='/manage/events/'+encodeURIComponent(event.id)+'/batch-schedule/';
    actions.append(link);
+
+  }
+  if(actions && content.querySelector('.workspace-schedule') && !actions.querySelector('.schedule-more')){
+   actions.querySelector('#match-form')?.closest('.admin-tool-panel')?.classList.add('schedule-main-action');
+   const more=document.createElement('button');more.type='button';more.textContent='更多';more.className='mobile-six schedule-more';
+   more.setAttribute('aria-expanded','false');more.onclick=()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'));actions.append(more);
   }
   toolPanel(document.querySelector('#team-form'),'＋ 添加队伍');
   toolPanel(document.querySelector('#player-form'),'＋ 选手报名');

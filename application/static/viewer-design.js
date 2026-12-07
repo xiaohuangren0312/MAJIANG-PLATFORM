@@ -1,3 +1,17 @@
+// Decorative only: retain published ranks, including ties and unranked entries.
+function decorateRankingRice(){
+ if(!['home','players','teams'].includes(route))return;
+ const grains=[[9,5,-44],[6,9,-28],[11,12,35],[5,16,-18],[10,19,44],[7,23,-38],[13,26,58],[17,29,70]];
+ const side=`<path class="rice-stem" d="M10 3C2 14 7 27 25 33"/>${grains.map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse class="rice-grain" rx="1.55" ry="3.25"/><path class="rice-grain-light" d="M-.45 -2.1Q-1 .1-.25 1.8"/></g>`).join('')}`;
+ const art=`<svg class="rank-rice-art" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><g>${side}</g><g transform="translate(48 0) scale(-1 1)">${side}</g></svg>`;
+ document.querySelectorAll('#content .rank').forEach(el=>{
+  if(el.classList.contains('rice-rank'))return;
+  const label=el.textContent.trim();el.classList.add('rice-rank');
+  if(!['1','2','3'].includes(label))return;
+  el.dataset.podium=label;el.innerHTML=art+`<span class="rank-rice-number">${label}</span>`;
+ });
+}
+
 /* Spectator redesign. Read-only, uses the existing published tournament projection. */
 function recentFinishes(id, selected='all') {
  return sortedResults().filter(m=>selected==='all'||m.stageId===selected).flatMap(m=>m.seats.filter(s=>s.playerId===id).map(s=>s.rank==null?'—':(s.tied?'=':'')+s.rank)).slice(0,4).join(' / ')||'—';
@@ -23,7 +37,7 @@ function resultYakumanBadges(match, playerId) {
 function resultCard(m){
  const winds='东南西北',known=m.seats.length===4&&new Set(m.seats.map(s=>s.wind)).size===4&&m.seats.every(s=>winds.includes(s.wind||'?'));
  const seats=[...m.seats];if(known)seats.sort((a,b)=>winds.indexOf(a.wind)-winds.indexOf(b.wind));
- return `<article class="card match-card viewer-result" data-result-card="${esc(m.id)}"><header class="match-meta"><span>${esc(m.date)} · ${esc(stageName(m.stageId))} · ${esc(tableName(m.table||''))} <b>${esc(m.time||'')}</b></span><span class="badge">已完赛</span></header><div class="viewer-score-labels"><span>座次</span><span>选手 / 所属队伍</span><span>终局点数</span><span>积分 PT</span><span>名次</span></div>${seats.map(s=>`<div class="viewer-score-row ${s.rank===1?'is-winner':''} ${route==='player'&&s.playerId===params.get('id')?'is-focused':''}"><span class="seat-wind">${known?esc(s.wind):'—'}</span><div class="viewer-person" style="--team:${esc(team(s.teamId)?.color||'#80765f')}"><span class="result-name-line">${s.playerId?`<a href="${href('player',{id:s.playerId})}">${esc(resultDisplayName(player(s.playerId)?.name, s.bond))}</a>`:'选手未记录'}${s.bond?'<span class="result-bond">羁绊</span>':''}${resultYakumanBadges(m, s.playerId)}</span>${tournament.type==='team'?`<small>${esc(team(s.teamId)?.name||'队伍待核对')}</small>`:''}</div><span class="raw-score">${s.score==null?'未记录':s.score.toLocaleString()}</span><strong class="${cl(s.points)}">${fmt(s.points)}</strong><span class="viewer-place">${s.rank==null?'—':(s.tied?'=':'')+s.rank}</span></div>`).join('')}<footer class="result-card-footer"><div class="result-media">${(m.penalties||[]).length?'<span class="badge red">含积分调整</span>':''}${[['videos','视频'],['records','牌谱']].flatMap(([k,label])=>(m.resources?.[k]?.length?m.resources[k].map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${label}${x.title?' · '+esc(x.title):''}</a>`):[`<span class="viewer-media-pending">${label}未上传</span>`])).join('')}</div><a href="${href('result',{id:m.id})}">对局详情 →</a></footer></article>`;
+ return `<article class="card match-card viewer-result" data-result-card="${esc(m.id)}"><header class="match-meta"><span>${esc(m.date)} · ${esc(stageName(m.stageId))} · ${esc(tableName(m.table||''))} <b>${esc(m.time||'')}</b></span><span class="badge">已完赛</span></header><div class="viewer-score-labels"><span>座次</span><span>选手 / 所属队伍</span><span>终局点数</span><span>积分 PT</span><span>名次</span></div>${seats.map(s=>`<div class="viewer-score-row ${s.rank===1?'is-winner':''} ${route==='player'&&s.playerId===params.get('id')?'is-focused':''}"><span class="seat-wind">${known?esc(s.wind):'—'}</span><div class="viewer-person" style="--team:${esc(team(s.teamId)?.color||'#80765f')}"><span class="result-name-line">${s.playerId?`<a href="${href('player',{id:s.playerId})}">${esc(resultDisplayName(player(s.playerId)?.name, s.bond))}</a>`:'选手未记录'}${s.bond?'<span class="result-bond">羁绊</span>':''}${resultYakumanBadges(m, s.playerId)}</span>${tournament.type==='team'?`<small>${esc(team(s.teamId)?.name||'队伍待核对')}</small>`:''}</div><span class="raw-score">${s.score==null?'未记录':s.score.toLocaleString()}</span><strong class="${cl(s.points)}">${fmt(s.points)}</strong><span class="viewer-place">${s.rank==null?'—':(s.tied?'=':'')+s.rank}</span></div>`).join('')}<footer class="result-card-footer"><div class="result-media">${(m.penalties||[]).length?'<span class="badge red">含积分调整</span>':''}${[['videos','视频'],['records','牌谱']].flatMap(([k,label])=>(m.resources?.[k]?.length?m.resources[k].map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${label}${x.title?' · '+esc(x.title):''}</a>`):[`<span class="viewer-media-pending">${label}未上传</span>`])).join('')}</div><a href="${resultLink(m.id)}">对局详情 →</a></footer></article>`;
 }
 function bindResultCards(){} // Both scores are visible; links retain their own navigation.
 function scheduleLineupView(m,mode){
@@ -54,7 +68,7 @@ function viewerRanking(){
  return `<div class="viewer-rank-scroll"><table class="viewer-rank"><thead><tr><th>排名 / ${kind==='team'?'队伍':'选手'}</th><th>积分 PT</th><th>名次变化</th><th>最近${kind==='team'?'比赛日':'半庄'}变动</th><th>距前一名</th><th>${kind==='team'?'本阶段半庄':'场数'}</th></tr></thead><tbody>${rows.map((r,i)=>{const rank=rows.findIndex(x=>x.total===r.total)+1,boundary=q&&i&&q.rows[rows[i-1].id]?.rank<=q.count&&q.rows[r.id]?.rank>q.count;return `${boundary?'<tr class="qualification-divider"><td colspan="6">晋级线 · 前 '+q.count+' 名，同分并列</td></tr>':''}<tr><td><a class="identity" href="${href(kind,{id:r.id,stage:selected})}"><span class="rank">${rows.some(x=>x.games)?rank:'—'}</span>${kind==='team'?teamMark(r.id):avatar(r.id)}<strong>${esc(r.name)}</strong></a></td><td class="${cl(r.total)}">${fmt(r.total)}</td><td>${rankChangeLabel(moves[r.id])}</td><td>${trendControl(kind,r.id,selected)}</td><td class="rank-gap">${i?((rows[i-1].total-r.total)/10).toFixed(1):'—'}</td><td>${kind==='team'?phaseProgress(r.id,selected,r.games):r.games}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function home(){if(tournament.historical){historyHome();return}const latest=sortedResults().slice(0,4),leader=getStats('player').filter(r=>r.games>0)[0];
- $('content').innerHTML=`${homeNextMatchDay()}<div class="viewer-home-columns"><section><div class="section-head"><h2>最近赛果</h2><a href="${href('results')}">完整赛果 →</a></div><div class="match-grid">${latest.map(resultCard).join('')||empty('等待首场赛果')}</div></section><aside><section><div class="section-head"><h2>${teamBoardContext(tournament).finished?'最终排名':'实时排行'}</h2><a href="${href(tournament.type==='team'?'teams':'players')}">完整榜单 →</a></div>${viewerRanking()}</section><section class="viewer-spotlight"><div class="section-head"><h2>选手聚焦</h2><a href="${href('players')}">所有选手 →</a></div>${leader?`<a class="viewer-spotlight-person" href="${href('player',{id:leader.id})}"><div class="spotlight-identity">${avatar(leader.id)}<div><h3>${esc(leader.name)}</h3><p>${esc(team(player(leader.id)?.teamId)?.name||'')}</p></div></div><div class="viewer-spotlight-stats"><span class="spotlight-total"><strong class="${cl(leader.total)}">${fmt(leader.total)}</strong>累计 PT</span><span><strong>${leader.games}</strong>出场半庄</span><span><strong>${fixed(leader.avgRank)}</strong>平均顺位</span></div><div class="spotlight-recent"><span>最近四场</span><div>${recentFinishes(leader.id).split(' / ').map(rank=>`<b class="${rank==='1'?'first':''}">${esc(rank)}</b>`).join('')}</div></div></a>`:empty('等待首场成绩')}</section></aside></div>`;
+ $('content').innerHTML=`${homeNextMatchDay()}<div class="viewer-home-columns"><section><div class="section-head"><h2>最近赛果</h2><a href="${href('results')}">完整赛果 →</a></div><div class="match-grid">${latest.map(resultCard).join('')||empty('等待首场赛果')}</div></section><aside><section><div class="section-head"><h2>${teamBoardContext(tournament).finished?'最终排名':'实时排行'}</h2><a href="${href(tournament.type==='team'?'teams':'players')}">完整榜单 →</a></div>${viewerRanking()}</section><section class="viewer-spotlight"><div class="section-head"><h2>选手聚焦</h2><a href="${href('players')}">所有选手 →</a></div>${leader?`<a class="viewer-spotlight-person" href="${href('player',{id:leader.id})}"><div class="spotlight-identity">${avatar(leader.id)}<div><h3>${esc(leader.name)}</h3><p>${esc(team(player(leader.id)?.teamId)?.name||'')}</p></div></div><div class="viewer-spotlight-stats"><span class="spotlight-total"><strong class="${cl(leader.total)}">${fmt(leader.total)}</strong>累计 PT</span><span><strong>${leader.games}</strong>场数</span><span><strong>${fixed(leader.avgRank)}</strong>平均顺位</span><span class="spotlight-placements" title="依次为一、二、三、四位次数"><strong>${leader.places.map(n=>`<i>${Number.isInteger(n)?n:n.toFixed(2)}</i>`).join('-')}</strong>顺位数</span></div></a>`:empty('等待首场成绩')}</section></aside></div>`;
 }
 function alignSchedulePreview(){
  if(!['schedule','results'].includes(route))return;
@@ -65,7 +79,9 @@ function refineViewerDesignBase(){
   const grid=document.querySelector('.results-grid');if(grid){const days=new Map();const resultById=new Map(tournament.results.map(m=>[m.id,m]));[...grid.children].sort((a,b)=>{const x=resultById.get(a.dataset.resultCard),y=resultById.get(b.dataset.resultCard);return (x?.date||'').localeCompare(y?.date||'')||(x?.time||'').localeCompare(y?.time||'')}).forEach(card=>{const m=tournament.results.find(m=>m.id===card.dataset.resultCard);if(!m)return;if(!days.has(m.date))days.set(m.date,new Map());const tables=days.get(m.date),key=m.stageId+':'+m.table;if(!tables.has(key))tables.set(key,{m,cards:[]});tables.get(key).cards.push(card)});grid.className='viewer-result-days';days.forEach((tables,date)=>{const section=document.createElement('section');section.className='viewer-result-day';section.innerHTML=`<h2>${esc(date)}</h2><div class="viewer-tables"></div>`;tables.forEach(({m,cards})=>{const table=document.createElement('section');table.className='viewer-results-table';table.dataset.table=displayTable(m.table);table.innerHTML=`<h3>${esc(tableName(m.table))} <small>${esc(stageName(m.stageId))}</small></h3>`;cards.forEach(c=>table.append(c));section.lastElementChild.append(table)});grid.append(section)})}
  }
  if(route==='player'){
-  const core=document.querySelector('.profile-core');if(core)core.insertAdjacentHTML('beforeend',`<div class="profile-recent"><span>近四场顺位 · 最近在左</span><strong>${recentFinishes(params.get('id'),stage(params))}</strong></div>`);
+  const core=document.querySelector('.profile-core');
+  const stats=getStats('player',stage(params)).find(row=>row.id===params.get('id'));
+  if(core)core.insertAdjacentHTML('beforeend',`<div class="profile-recent" title="依次为一、二、三、四位次数"><span>顺位数</span><strong>${(stats?.places||[0,0,0,0]).map(n=>Number.isInteger(n)?n:n.toFixed(2)).join('-')}</strong></div>`);
  }
  if(route==='team'){
   const id=params.get('id'),ctx=teamBoardContext(tournament,params.get('stage')||'live'),r=ctx.rows.find(r=>r.id===id),core=document.querySelector('.profile-core');if(r&&core?.children[2])core.children[2].innerHTML=`<span>本阶段半庄 · 已完成 / 总数</span><strong>${phaseProgress(id,ctx.stage,r.games)}</strong>`;
@@ -105,20 +121,47 @@ function refinePlayerStatistics(){
 }
 
 const viewerResultDates=new Map();
+const viewerScheduleDates=new Map();
+let resultDatesObserver;
 function refineViewerDesign(){
+ resultDatesObserver?.disconnect();
+ decorateRankingRice();
  refineViewerDesignBase();
  refinePlayerStatistics();
  if(!['schedule','results'].includes(route))return;
  const groups=[...document.querySelectorAll(route==='results'?'.viewer-result-day':'.refined-schedule')];if(!groups.length)return;
  const nav=document.createElement('nav');nav.className='viewer-date-jump';nav.setAttribute('aria-label','跳到比赛日');
  const window=document.createElement('div');window.className='viewer-date-window';const dateButtons=new Set();
- const resultKey=params.get('event')||tournament.id;const requestedDate=viewerResultDates.get(resultKey);
+ const resultKey=params.get('event')||tournament.id;const requestedDate=tournament.results.find(m=>m.id===params.get('focus'))?.date||viewerResultDates.get(resultKey);
  const resultDays=groups.map(g=>tournament.results.find(m=>m.id===g.querySelector('[data-result-card]')?.dataset.resultCard)?.date).filter(Boolean);
- const activeDate=resultDays.includes(requestedDate)?requestedDate:[...resultDays].sort().at(-1);
+ const fixtures=route==='schedule'?groups.flatMap(g=>Array.from(g.querySelectorAll('[data-fixture-id]'),card=>tournament.schedule.find(m=>m.id===card.dataset.fixtureId))).filter(Boolean):[];
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+ const scheduleKey=[resultKey,params.get('stage'),fixtures[0]?.date.slice(0,7)].join(':');
+ const previous=viewerScheduleDates.get(scheduleKey);
+ const scheduleDate=fixtures.some(m=>m.date===previous)?previous:
+   (fixtures.find(m=>m.date>=today&&m.state==='scheduled')||fixtures.find(m=>m.date>=today)||fixtures.at(-1))?.date;
+ const activeDate=route==='schedule'?scheduleDate:resultDays.includes(requestedDate)?requestedDate:[...resultDays].sort().at(-1);
+ const showScheduleDay=date=>{
+  groups.forEach(group=>group.hidden=group.dataset.scheduleDate!==date);
+  const feedback=document.querySelector('#content .filter-feedback');
+  if(feedback)feedback.textContent=date+' · 共 '+fixtures.filter(m=>m.date===date).length+' 场对局';
+ };
+
  const showResultDay=date=>{viewerResultDates.set(resultKey,date);groups.forEach(g=>{g.hidden=g.dataset.resultDate!==date});const feedback=document.querySelector('#content .filter-feedback');if(feedback){const n=groups.filter(g=>!g.hidden).reduce((n,g)=>n+g.querySelectorAll('[data-result-card]').length,0);feedback.textContent=date+' · 共 '+n+' 场已发布对局'}};
- groups.forEach(group=>{const card=group.querySelector(route==='results'?'[data-result-card]':'[data-fixture-id]'),m=route==='results'?tournament.results.find(x=>x.id===card?.dataset.resultCard):tournament.schedule.find(x=>x.id===card?.dataset.fixtureId);if(!m)return;if(route==='results')group.dataset.resultDate=m.date;const b=document.createElement('button');b.type='button';const weekday=new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(new Date(m.date+'T12:00:00'));const heading=group.querySelector(':scope > h2');if(heading&&route==='schedule')heading.innerHTML=`${esc(m.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,mo,d)=>y+'年'+Number(mo)+'月'+Number(d)+'日'))} <small><em>${esc(weekday)}</em> · ${group.querySelectorAll('[data-fixture-id]').length} 场半庄</small>`;if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(m.date.slice(5).replace('-','.'))}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(route==='results'&&m.date===activeDate));b.onclick=()=>{window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else group.scrollIntoView({behavior:'smooth',block:'start'})};window.append(b)});
+ groups.forEach(group=>{const card=group.querySelector(route==='results'?'[data-result-card]':'[data-fixture-id]'),m=route==='results'?tournament.results.find(x=>x.id===card?.dataset.resultCard):tournament.schedule.find(x=>x.id===card?.dataset.fixtureId);if(!m)return;if(route==='results')group.dataset.resultDate=m.date;else group.dataset.scheduleDate=m.date;const b=document.createElement('button');b.type='button';const weekday=new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(new Date(m.date+'T12:00:00'));const heading=group.querySelector(':scope > h2');if(heading&&route==='schedule')heading.innerHTML=`${esc(m.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,mo,d)=>y+'年'+Number(mo)+'月'+Number(d)+'日'))} <small><em>${esc(weekday)}</em> · ${group.querySelectorAll('[data-fixture-id]').length} 场半庄</small>`;if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(m.date.slice(5).replace('-','.'))}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(m.date===activeDate));b.onclick=()=>{window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else {viewerScheduleDates.set(scheduleKey,m.date);showScheduleDay(m.date)}};window.append(b)});
  [-1,1].forEach(dir=>{const b=document.createElement('button');b.type='button';b.className='viewer-date-arrow';b.textContent=dir<0?'‹':'›';b.setAttribute('aria-label',dir<0?'查看更早比赛日':'查看更晚比赛日');b.onclick=()=>window.scrollBy({left:dir*window.clientWidth*.8,behavior:'smooth'});nav.append(b);if(dir<0)nav.append(window)});
  const filters=document.querySelector('#content .search-toolbar');if(filters)filters.before(nav);else groups[0].before(nav);
- if(route==='results'){showResultDay(activeDate);const selected=window.querySelector('[aria-pressed=true]');if(selected)window.scrollLeft=Math.max(0,selected.offsetLeft-window.offsetLeft-(window.clientWidth-selected.clientWidth)/2);}
+ if(route==='results'){
+  const arrows=nav.querySelectorAll('.viewer-date-arrow');
+  const updateArrows=()=>{
+   const fits=window.scrollWidth<=window.clientWidth+1;
+   arrows.forEach(arrow=>{arrow.style.display=fits?'none':''});
+  };
+  updateArrows();
+  resultDatesObserver=new ResizeObserver(updateArrows);
+  resultDatesObserver.observe(window);
+  resultDatesObserver.observe(document.querySelector('#content'));
+ }
+ {if(route==='results')showResultDay(activeDate);else showScheduleDay(activeDate);const selected=window.querySelector('[aria-pressed=true]');if(selected)window.scrollLeft=Math.max(0,selected.offsetLeft-window.offsetLeft-(window.clientWidth-selected.clientWidth)/2);}
 }
 fetch('./data.json').then(r=>{if(!r.ok)throw Error('无法获取公开赛事');return r.json()}).then(value=>{data=value;if(!data.tournaments.length){$('content').innerHTML=empty('暂无公开赛事。');return}render()}).catch(error=>{console.error('Public page render failed',error);$('content').innerHTML=empty('赛事数据暂时无法加载。请刷新页面重试。')});

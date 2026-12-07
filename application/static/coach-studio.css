@@ -58,3 +58,29 @@ body.coach-studio{background:#f7f4ed;color:#28362f}.coach-studio>header{padding:
 .lineup-page #next-lineup-reminder{margin:10px 0 12px;padding:12px 14px;gap:6px}.lineup-page #next-lineup-reminder strong{font-size:19px}.lineup-page #next-lineup-reminder strong span{font-size:12px;margin:4px 0 0}.lineup-page #next-lineup-reminder p{margin:4px 0 0;font-size:12px}.lineup-page #next-lineup-reminder.is-current-day button{display:none}
 .lineup-page #lineup-form>.card{padding:16px;margin:0 0 12px}.lineup-page #lineup-form>.card h2{font-size:17px;margin:0 0 8px}.lineup-page #lineup-form>.card>p{margin:6px 0}.lineup-page #lineup-form>.card>.grid{display:block;gap:0}.lineup-page #lineup-form label{margin:6px 0}.lineup-page .lineup-publish-settings{margin:8px 0 0}.lineup-page .lineup-timing{background:none;border:0;padding:0;font-size:12px;line-height:1.6}.lineup-page .lineup-timing.is-immediate{padding:8px;background:#fcf1df}.lineup-page .lineup-publish-fields{padding:4px 0}
 }
+
+.lineup-table-group{grid-column:1/-1;display:grid;gap:8px;min-width:0}.lineup-table-group>h2{font-size:18px;margin:16px 0 2px}.lineup-table-group>.card{margin:0}
+
+
+#lineup-form .lineup-table-group{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--theme-surface,#fffcf6);border:1px solid var(--line,#ded8cd);border-radius:10px;overflow:hidden}
+#lineup-form .lineup-table-group>h2{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:0;padding:9px 17px;background:var(--theme-soft,#f2eee3);font-size:16px}
+.lineup-table-group>h2 small{font:500 13px/1.4 system-ui;color:var(--muted,#645f54)}
+#lineup-form .lineup-table-group>.card{min-width:0;margin:0;padding:13px 17px;border:0;border-top:1px solid var(--line,#ded8cd);border-radius:0;box-shadow:none;background:var(--theme-surface,#fffcf6)}
+.lineup-team-head{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:24px}
+#lineup-form .lineup-team-head h2{margin:0;font:650 17px/1.35 system-ui;overflow-wrap:anywhere}
+#lineup-form .lineup-team-head .tag{flex:none;color:var(--ink,#33382e);background:var(--theme-soft,#efede5)}
+#lineup-form .lineup-team-body .grid{display:block;margin:5px 0 8px}
+#lineup-form .lineup-team-body .grid label{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;margin:0;font-size:13px}
+#lineup-form .lineup-team-body select{width:100%;min-width:0;margin:0;min-height:34px}
+#lineup-form .lineup-publication{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;border-top:1px solid var(--line,#ded8cd);padding-top:6px}
+#lineup-form .lineup-publication details{margin:0;min-width:0}
+#lineup-form .lineup-publication details[open]{flex-basis:100%}
+#lineup-form .lineup-publication summary,#lineup-form .lineup-clock{display:inline-flex;align-items:baseline;justify-content:flex-start;gap:6px;min-height:24px;margin:0;padding:0;font:400 13px/24px system-ui}
+#lineup-form .lineup-publication summary span{margin:0}
+#lineup-form .lineup-clock>span{color:var(--muted,#65675f)}
+#lineup-form .lineup-clock>b{color:var(--ink,#2d312d);font-weight:600;font-variant-numeric:tabular-nums}
+#lineup-form .lineup-publication button[data-withdraw]{margin:0 0 0 auto;padding:0;border:0;background:transparent;color:var(--muted,#70675b);min-height:24px;font-size:12px}
+@media(min-width:960px){
+ #lineup-form .lineup-table-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lineup-form .lineup-table-group>.card:nth-of-type(even){border-left:1px solid var(--line,#ded8cd)}
+}

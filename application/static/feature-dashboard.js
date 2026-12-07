@@ -80,6 +80,7 @@ function catalog() {
         add('桌次直播','设置各比赛日的直播地址','直播间 链接',destination('schedule','#matchday-live-form',true),can('matchday-live'));
         add('赛程战果','查看比赛日、桌次和对局详情','赛果 成绩 查分 随机座位 修改赛程 撤销 取消 删除对局 更正',matchPicker('all'));
         add('对局资料',can('match-resources')?'维护解说、视频和牌谱':'查看解说、视频和牌谱','录像 回放 解说员',destination('resources'));
+        add('赛事名场面','上传比赛图片或视频，编辑标题与描述','精彩瞬间 截图 录像 上传 视频','/manage/events/'+encodeURIComponent(event.id)+'/highlights/');
         add('海报中心','生成出战海报或比赛战报','导出 图片 每日战报','/manage/posters/?event='+encodeURIComponent(event.id));
         add('每日战报','按比赛日导出战果海报','海报 导出 图片 日报','/manage/posters/?type=daily&event='+encodeURIComponent(event.id));
         group='队伍与选手';
@@ -96,6 +97,9 @@ function catalog() {
         add('阶段结算','核对排名、晋级和带入分','结算预览 晋级名单',destination('settle'),can('settlement-preview'));
         group='赛事与权限';
         add('赛事概览','查看阶段进度和待办事项','状态 概况 工作台',destination('overview'));
+        add('出战名单公布设置','调整当天首场前默认提前公布的分钟数','名单公布设置 名单发布 公开时间 提前时间 教练',
+            ()=>{destination('overview')();const input=document.querySelector('#lineup-publication-form input');if(input){input.closest('details').open=true;input.focus();}},
+            teamEvent && !event.archived && !doc.archiveRevision && !doc.historySnapshot && can('coach-manage'));
         add('赛事公开设置','查看并调整公开状态','可见性 隐藏 公开赛事',()=>{destination('overview')();document.querySelector('#visibility')?.focus()},can('visibility'));
         add('赛事 Logo','上传赛事标志或恢复默认','标识 更换图片',destination('overview','#overview-change-logo'),can('event-logo'));
         add('赛事归档','查看最终排名与归档操作','结束比赛 修订 重开',destination('lifecycle'),can('archive-preview')||can('archive-reopen')||event.archived||event.completed);

@@ -39,15 +39,19 @@ def csv_text(document,name,kind):
     return out.getvalue()
 
 @login_required
-def download(request,id):
+def download(request,id,format="csv"):
     e=get_object_or_404(Event,pk=id)
     if not(venue_admin(request.user) or e.editors.filter(pk=request.user.pk).exists()):raise Http404
     a=e.document.get('archive') or e.document.get('archiveRevision')
     if e.document.get('historySnapshot'):content=history_csv(e)
     elif a:content=a.get('csvExport') or csv_text(e.document,e.name,e.kind)
     else:raise Http404
-    response=HttpResponse(content.encode('utf-8-sig'),content_type='text/csv; charset=utf-8')
-    response['Content-Disposition']=f'attachment; filename="tournament-{e.id}.csv"'
+    if format == 'xlsx':
+        from .archive_workbook import workbook_bytes
+        response=HttpResponse(workbook_bytes(content),content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    else:
+        response=HttpResponse(content.encode('utf-8-sig'),content_type='text/csv; charset=utf-8')
+    response['Content-Disposition']=f'attachment; filename="tournament-{e.id}.{format}"'
     response['Cache-Control']='private, no-store'
     return response
 

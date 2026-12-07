@@ -175,3 +175,667 @@ html[data-viewer-theme=wood] body .viewer-table>header{border:3px solid #b5804d;
 html[data-viewer-theme=cloud] body #content .viewer-table{border:1px solid #fff;box-shadow:0 8px 28px #698eb31c;background-color:#ffffffed}
 html:is([data-viewer-theme=celadon],[data-viewer-theme=wood],[data-viewer-theme=cloud],[data-viewer-theme=night]) body #content .section-head a{color:var(--red)!important}
 @media(max-width:640px){html[data-viewer-theme]:not([data-viewer-theme=ink]) body[data-public-page]{background-attachment:scroll!important}html[data-viewer-theme=night] body .viewer-table>header{background-position:right center!important}}
+
+/* Let the public page texture continue through the event selector and footer. */
+html[data-viewer-theme] body :is(div.context-bar, footer.site-footer):not([hidden]) {
+  background: transparent;
+}
+#content .empty {
+  background: var(--theme-surface, #fffdf8);
+  color: var(--muted);
+  border-color: var(--line);
+}
+#content .viewer-spotlight .empty {
+  background: transparent;
+  border: 0;
+}
+
+@media screen {
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) body.theme-utility {
+    background-color: var(--bg); color: var(--ink);
+  }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) .theme-utility :is(header, aside, section, .card, dialog, .bar, .candidate, .coach, .finish-team, .setup, td, input, select, textarea) {
+    background-color: var(--theme-surface); color: var(--ink); border-color: var(--line);
+  }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) .theme-utility :is(.setup, .day, th, tr:nth-child(even) td, .badge) {
+    background: var(--theme-soft); color: var(--ink);
+  }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) .theme-utility :is(header a, h1, h2, h3, label) { color: var(--ink); }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) .theme-utility :is(.context,.muted,.login-subtitle) { color: var(--muted); }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) body :is(.feature-tile,.schedule-toolbar[data-compact],.rules-version-item,.workspace-score .seat,.roster-drawer-footer,.workspace-seat-mini>div) {
+    background: var(--theme-surface) !important; color: var(--ink); border-color: var(--line);
+  }
+  html[data-viewer-theme]:not([data-viewer-theme=ink]) body :is(.coach-half-list>div,.rules-comparison th,.rules-latest-row,.overview-metric-icon,.overview-stage-icon,.workspace-impact,.roster-impact,.lineup-timing.is-immediate,.conflict-meta,.settings-draft-status,.overview-stage-pill,.coach-next-date em) {
+    background: var(--theme-soft) !important; color: var(--ink) !important; border-color: var(--line);
+  }
+}
+
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .viewer-date-window button {
+  background: var(--theme-surface); color: var(--ink); border-color: var(--line);
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .viewer-date-window button[aria-pressed=true] {
+  background: var(--theme-soft); color: var(--ink); border-color: var(--red);
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .viewer-date-window button :is(strong,small) {color:inherit}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .login-page button[type=submit] {background:var(--theme-soft);color:var(--ink);border-color:var(--line)}
+
+html:not([data-viewer-theme=ink])[data-viewer-theme] body :is(#content .admin-page-heading,#content .feature-head,.coach-studio.lineup-page main>h1,.coach-studio.lineup-page main>.grid,#next-lineup-reminder,.coach-footer) {
+  background:linear-gradient(105deg,var(--theme-surface),var(--theme-soft)) !important;
+  color:var(--ink) !important; border-color:var(--line);
+}
+html:not([data-viewer-theme=ink])[data-viewer-theme] body :is(#content .admin-page-heading,#content .feature-head) :is(h1,small) {color:var(--ink)}
+@media(max-width:700px){
+ html:not([data-viewer-theme=ink])[data-viewer-theme] .coach-studio>header .coach-main-nav {background:var(--theme-surface);border-color:var(--line)}
+}
+
+/* Poster workspace and match resources share the selected venue palette. */
+html[data-viewer-theme]:not([data-viewer-theme=ink]) .poster-page :is(.poster-heading,.poster-preview,.template-choice:has(input:checked)),
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content :is(.resource-match.selected,.resource-match:hover,.resource-table-head,.resource-person-tag,.resource-link) {
+  background:var(--theme-soft) !important; color:var(--ink); border-color:var(--line);
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) .poster-page :is(.poster-tabs,.template-choice),
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content :is(.resource-table,.resource-editor-panel,.resource-editor-head,.resource-savebar) {
+  background:var(--theme-surface); color:var(--ink); border-color:var(--line);
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) .poster-page .template-choice:has(input:checked) {border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .resource-match.selected {border-left-color:var(--red)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) :is(.poster-page .template-icon,.poster-tabs [aria-current=page],.resource-row-indicator,.resource-match-copy p.resource-pending) {color:var(--red);border-color:var(--red)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) :is(.template-choice small,#poster-status,.resource-match-copy p,.resource-match-copy small,.resource-empty) {color:var(--muted)}
+.poster-preview:has(canvas[hidden]):not(:has(canvas:not([hidden]))) {min-height:0;padding:0;border:0}
+
+html[data-viewer-theme]:not([data-viewer-theme=ink]) body.poster-page .poster-tabs a {background:transparent;color:var(--muted)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) body.poster-page .poster-tabs a[aria-current=page] {background:var(--theme-soft);color:var(--ink);border-color:var(--red)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) body.poster-page .poster-controls input[type=radio] {accent-color:var(--red)}
+
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #resource-editor :is(.resource-editor-head p,.resource-section summary [data-link-count],.resource-savebar>span,.resource-seat-context span) {color:var(--muted)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #resource-editor :is(fieldset,.resource-section,.resource-editor-head) {background:var(--theme-surface);border-color:var(--line)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .resource-match[role=button]:focus-visible {outline-color:var(--red)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #current-role {background:var(--theme-soft);color:var(--muted);border-color:var(--line)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) .poster-page #poster-templates {background:transparent}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) .poster-page #poster-refresh {background:var(--theme-soft);color:var(--ink);border-color:var(--line)}
+@media(min-width:761px){
+ .poster-layout:has(.poster-preview canvas[hidden]):not(:has(.poster-preview canvas:not([hidden]))) {grid-template-columns:minmax(280px,620px);justify-content:center}
+}
+
+/* Home results, management directory and coach overview. */
+.viewer-home-columns .viewer-result:is(.card),
+.viewer-home-columns .viewer-result :is(.match-meta,.viewer-score-labels,.result-card-footer,.viewer-score-row) {
+ background:var(--theme-surface,#fffdf8)!important;color:var(--ink,#292e29)!important;border-color:var(--line,#dedbd1)!important;
+}
+.viewer-home-columns .viewer-result :is(.match-meta,.viewer-score-row.is-winner) {background:var(--theme-soft,#f3f1e8)!important}
+.viewer-home-columns .viewer-result .match-meta {padding:12px 15px}
+.viewer-home-columns .viewer-result :is(.match-meta>span:first-child,.result-name-line a,.raw-score,.viewer-place) {color:var(--ink,#292e29)!important}
+.viewer-home-columns .viewer-result :is(.viewer-score-labels span,.viewer-person small,.viewer-media-pending,.seat-wind) {color:var(--muted,#686a61)!important}
+.viewer-home-columns .viewer-result .seat-wind {background:transparent!important}
+
+#content .feature-dashboard .feature-grid {
+ gap:0 18px;padding:2px 16px;background:var(--theme-surface,#fffdf8);border:1px solid var(--line,#dedbd1);border-radius:8px;
+}
+#content .feature-dashboard .feature-grid .feature-tile {
+ background:transparent!important;border:0!important;border-bottom:1px solid var(--line,#dedbd1)!important;
+ border-radius:0!important;box-shadow:none!important;padding:12px 6px;
+}
+#content .feature-dashboard .feature-grid .feature-tile:is(:hover,:focus-visible) {background:var(--theme-soft,#f3f1e8)!important}
+#content .feature-grid .feature-icon {display:none}
+#content .feature-grid .feature-tile::after {content:'›';color:var(--muted,#686a61);margin-left:auto;font-size:17px}
+#content .feature-grid .feature-tile strong {color:var(--ink,#292e29)}
+#content .feature-grid .feature-tile small {color:var(--muted,#686a61)}
+
+.coach-dashboard-grid {align-items:start}
+.coach-home .coach-half-list>div {
+ background:transparent!important;border-radius:0;margin:0;padding:7px 1px;border-bottom:1px solid var(--line,#dedbd1);
+}
+.coach-home .coach-half-list small {color:var(--muted,#686a61)}
+.coach-dashboard-grid .coach-release-card {height:fit-content;min-height:0}
+@media(min-width:1024px) {
+ .coach-half-list:has(>div:nth-child(8)) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+ .coach-next-bottom:has(.coach-half-list>div:nth-child(8)) {display:block}
+ .coach-next-bottom:has(.coach-half-list>div:nth-child(8))>.coach-action {margin-top:14px}
+ .coach-home .coach-release-content {display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:0}
+ .coach-home .coach-release-content svg {display:none}
+ .coach-home .coach-release-content :is(strong,p) {grid-column:1}
+ .coach-home .coach-release-content p {margin:4px 0}
+ .coach-home .coach-release-content a {grid-column:2;grid-row:1/3}
+}
+
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result.card,html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result :is(.viewer-score-labels,.result-card-footer,.viewe
+r-score-row,.match-meta){background:var(--theme-surface)!important;color:var(--ink)!important;border-color:var(--line)!
+important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result :is(.match-meta,.viewer-score-row.is-winner){background:var(--theme-soft)!important}#
+content .viewer-result :is(.match-meta>span:first-child,.result-name-line a,.raw-score,.viewer-place){color:var(--ink)!
+important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result :is(.viewer-score-labels span,.viewer-person small,.seat-wind,.viewer-media-pending){
+color:var(--muted)!important}html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content:has(#result-month) .viewer-result .seat-wind{background:transparent!important}
+/* Team identity: a continuous woven surface behind the crest and standings. */
+#content .ink-profile-identity:has(.team-profile-art) {
+ background-color:var(--theme-soft,#f1ede4)!important;
+ background-image:repeating-linear-gradient(123deg,transparent 0 3px,color-mix(in srgb,var(--ink) 4%,transparent) 3px 4px),linear-gradient(110deg,transparent 25%,color-mix(in srgb,var(--ink) 6%,transparent) 62%,transparent)!important;
+ padding:clamp(12px,2vw,26px);border-radius:8px;box-sizing:border-box;
+}
+#content .ink-profile-identity .team-profile-art {background:none!important;min-width:0}
+#content .team-profile-art::after,#content .team-profile-art::before {display:none!important}
+#content .team-profile-art :is(h1,p,.eyebrow),#content .ink-profile-identity:has(.team-profile-art) .profile-core :is(strong,span) {color:var(--ink,#27332d)!important;overflow-wrap:anywhere}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content .ink-profile-identity:has(.team-profile-art) {background-color:var(--theme-surface,#192934)!important}
+#content .ink-profile-identity:has(.team-profile-art) .profile-core>div:nth-child(2) strong {color:var(--red,#ae4636)!important}
+#content .ink-team-overview img.avatar {border:0!important;box-shadow:none!important;border-radius:6px!important}
+#content .ink-team-overview .card {background-color:var(--theme-surface,#fffdf8)!important;color:var(--ink)!important}
+.coach-home .team-hero {isolation:isolate;overflow:hidden}
+.coach-home .team-hero .team-watermark {position:absolute;z-index:-1;pointer-events:none;right:9%;top:50%;transform:translateY(-50%) rotate(-9deg);width:clamp(140px,18vw,280px);height:90%;object-fit:contain;filter:grayscale(1);opacity:.08}
+.coach-home .team-hero #team-emblem img {background:var(--theme-surface,#fffdf8);box-shadow:0 2px 6px #0002,inset 0 0 0 4px var(--theme-soft,#eee8dc);border:1px solid var(--line)!important}
+html[data-viewer-theme=wood] body.coach-home.coach-studio main .team-hero {background:repeating-linear-gradient(3deg,transparent 0 6px,#a3754010 7px,transparent 8px 13px),linear-gradient(105deg,#faf1df,#fffaf1 60%,#eee0cb)!important}
+html body.coach-home #coach-dashboard .coach-half-list>div {background:transparent!important;border-bottom:1px solid var(--line)!important}
+@media(max-width:700px){.coach-home .team-watermark {display:none}}
+
+#content .ink-team-overview :is(.ink-upcoming,.profile-fixture) {background:var(--theme-surface,#fffdf8)!important;color:var(--ink)!important}
+html[data-viewer-theme=night] #content .team-profile-art+.profile-core>div:nth-child(2) strong {color:#ff967f!important}
+html[data-viewer-theme=night] #content .ink-profile-identity:has(.team-profile-art) {
+ background-image:linear-gradient(90deg,#101e301a,#0d18233a),url('/assets/team-twill.webp')!important;
+ background-size:cover!important;background-position:center!important;
+}
+html[data-viewer-theme=wood] body.coach-home.coach-studio main .team-hero {
+ background:#f9f1e5 url('/assets/coach-emboss.webp') center/100% 100% no-repeat!important;
+}
+html[data-viewer-theme=wood] .coach-home .team-watermark {display:none}
+
+html[data-viewer-theme=vampire] body:has(#content .ink-profile-identity .detail-hero:not(.team-profile-art)) {
+ background:#221b2a!important;color:#f1eaf2!important;
+}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) {
+ background:#221b2a!important;color:#efe7f0!important;
+}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity {
+ background:linear-gradient(115deg,#31253b,#211927)!important;border:1px solid #4b3a53;padding:16px;border-radius:6px;
+}
+html[data-viewer-theme=vampire] #content .ink-profile-identity .detail-hero:not(.team-profile-art) {background:transparent!important}
+html[data-viewer-theme=vampire] #content .detail-hero:not(.team-profile-art) img {outline:1px solid #b8a7bd;outline-offset:4px;box-shadow:-4px -3px 0 6px #57455f}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) :is(h1,h2,.profile-core strong,.result-name-line a,.viewer-place,.raw-score) {color:#f4ecf4!important}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) :is(.eyebrow,.detail-hero p,.profile-core span,.viewer-score-labels span,.viewer-person small,.viewer-media-pending,.match-meta>span:first-child) {color:#d3c4d7!important}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) :is(.viewer-result,.viewer-score-labels,.viewer-score-row,.match-meta,.result-card-footer) {background:#2b2132!important;border-color:#59465f!important;color:#f1e9f2!important}
+html[data-viewer-theme=vampire] #content:has(.detail-hero:not(.team-profile-art)) .viewer-score-row.is-winner {background:#413048!important}
+.coach-schedule .day-caption {display:inline-flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.coach-schedule details[open] .day-caption b {font:600 clamp(25px,2.3vw,37px) Georgia,serif}
+.coach-schedule details[open] .day-caption span {font-size:13px}
+.coach-schedule .coach-schedule-list .match-row {align-items:center}
+.coach-schedule .match-row>strong {font-variant-numeric:tabular-nums;font-size:17px}
+.coach-schedule .match-row>span:nth-child(2) {padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open]>summary {background:#1b373c url('/assets/night-matchday-ridge.webp') center/100% 100% no-repeat!important;color:#dbf4ed;padding:12px 20px;border-radius:7px 7px 0 0}
+html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content .match-row a {background:transparent!important;color:#b6ddd8!important;border:1px solid #597678!important}
+html[data-viewer-theme=night] .match-row .own-team {color:#ade1d3}
+html[data-viewer-theme=celadon] body #content .overview-heading:has(+.overview-dashboard) {background:#eef6ef url('/assets/celadon-eaves.webp') center/100% 100% no-repeat!important}
+.overview-dashboard .stage-progress {display:block;width:min(100%,190px);height:4px;margin:5px 0;border:0;border-radius:8px;accent-color:var(--ink);grid-column:2/-1}
+.stage-progress::-webkit-progress-bar {background:var(--line);border-radius:6px}
+.stage-progress::-webkit-progress-value {background:var(--muted);border-radius:6px}
+html[data-viewer-theme=celadon] #content .workspace-todo:has([data-task]:enabled) {border-color:#729b89!important}
+html[data-viewer-theme=celadon] #content .workspace-todo [data-task]:enabled {background:#2c6052!important;color:white!important}
+html[data-viewer-theme=celadon] #content .workspace-todo [data-task]:disabled {background:transparent!important;border-color:transparent!important}
+html[data-viewer-theme=vampire] body:has(.ink-profile-identity .detail-hero:not(.team-profile-art))::before,
+html[data-viewer-theme=vampire] body:has(.ink-profile-identity .detail-hero:not(.team-profile-art))::after {display:none!important}
+html[data-viewer-theme=vampire]:has(.ink-profile-identity .detail-hero:not(.team-profile-art)),
+html[data-viewer-theme=vampire] body:has(.ink-profile-identity .detail-hero:not(.team-profile-art)) main {background:#221b2a!important}
+html[data-viewer-theme=vampire] #content .detail-hero:not(.team-profile-art) img {border-radius:50%!important;border:1px solid #bda9c2!important}
+
+html[data-viewer-theme=night] #coach-schedule-content details[open] {padding:0;overflow:hidden}
+html[data-viewer-theme=night] #coach-schedule-content details[open]>summary {min-height:72px;box-sizing:border-box;align-items:center}
+html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption {gap:14px;align-items:center}
+html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption b {font:700 clamp(40px,4.5vw,64px)/1 "Times New Roman","Noto Serif",serif!important;color:#daf3ef}
+html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption span {border-right:1px solid #8eafac;padding-right:12px}
+html[data-viewer-theme=night] #coach-schedule-content .match-row {margin:0 16px;padding:12px 4px;gap:14px}
+html[data-viewer-theme=night] #coach-schedule-content .match-row>strong {font:700 clamp(21px,2.05vw,29px)/1.15 "Times New Roman","Noto Serif",serif!important}
+html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(2) {background:#213d43;color:#d0e5de;min-width:36px;text-align:center}
+@media(max-width:700px){html[data-viewer-theme=night] #coach-schedule-content .match-row {margin:0 8px;gap:8px}}
+
+html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption span {font:700 clamp(15px,1.5vw,21px)/1 "Times New Roman",serif}
+html[data-viewer-theme=night] #coach-schedule-content details[open]>summary {padding-inline:clamp(16px,3vw,44px)}
+html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(2),
+html[data-viewer-theme=night] #coach-schedule-content details[open]>summary>span {font:600 clamp(14px,1.15vw,17px)/1.4 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+html[data-viewer-theme=night] #coach-schedule-content details[open]>summary>span {font-size:clamp(17px,1.6vw,23px)}
+@media(min-width:701px){html[data-viewer-theme=night] #coach-schedule-content .match-row {margin-inline:clamp(18px,2.4vw,36px);min-height:64px;box-sizing:border-box}}
+
+@media(min-width:701px){
+ html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open]>summary {padding-inline:44px}
+ html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption {gap:20px}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row {gap:24px}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>strong {font-size:32px!important}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(2) {min-width:68px;text-align:center;box-sizing:border-box}
+}
+html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open] {border:1px solid #577176;border-radius:9px;background:#152a31!important}
+html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open]>summary {border-bottom:1px solid #617b7d}
+html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(2) {
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 34' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='j' x2='.9' y2='1'%3E%3Cstop stop-color='%23345255'/%3E%3Cstop offset='1' stop-color='%231b393f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 1H73Q74 5 79 7V27Q74 29 73 33H7Q6 29 1 27V7Q6 5 7 1Z' fill='url(%23j)' stroke='%2392afad'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+ border:0;border-radius:0;color:#d4e8e6;padding:3px 8px
+}
+@media(min-width:900px){
+ html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open]>summary {padding-inline:44px 26px}
+ html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption {gap:24px}
+ html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption span {font-size:24px;padding-right:20px}
+ html[data-viewer-theme=night] #coach-schedule-content details[open] .day-caption b {letter-spacing:.035em}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row {
+ display:grid;grid-template-columns:92px 104px minmax(0,1fr) auto;gap:24px;
+ margin:0 20px;padding:10px 20px 10px 24px;min-height:68px;background:transparent!important;border-color:#456066!important
+ }
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(2) {width:78px;height:32px;font-size:18px;align-content:center}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>span:nth-child(3) {font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>a {font-size:15px;padding:7px 16px}
+}
+
+@media(min-width:900px){
+ html[data-viewer-theme=night] #coach-schedule-content .match-row .opponent-divider {display:inline-block;padding-inline:.45em;color:#a4baba}
+ html[data-viewer-theme=night] body.coach-schedule #coach-schedule-content details[open]>summary>span {font:600 24px/1.4 "STSong","SimSun",serif!important;letter-spacing:.04em;border-bottom:1px solid #688180;padding:0 8px 4px}
+ html[data-viewer-theme=night] #coach-schedule-content .match-row>a {min-width:104px;text-align:center;box-sizing:border-box}
+}
+
+/* Player dossiers: shared layout with theme-specific palette and portrait engraving. */
+html[data-viewer-theme=ink] {
+ --dossier-bg:#f6f2e8;
+ --dossier-paper:#fffdf7;
+ --dossier-ink:#252d28;
+ --dossier-muted:#665f52;
+ --dossier-line:#d6ccba;
+ --dossier-accent:#a24332;
+ --dossier-surface:url("/assets/highlight-paper.webp");
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Cpath%20d%3D%22M15%2099Q42%2084%2053%2018%20M34%2073Q16%2052%2017%2042Q34%2050%2034%2073%20M43%2052Q61%2034%2065%2034Q62%2050%2043%2052%22%20fill%3D%22none%22%20stroke%3D%22%23a24332%22%2F%3E%3C%2Fsvg%3E");
+}
+html[data-viewer-theme=celadon] {
+ --dossier-bg:#eaf3ed;
+ --dossier-paper:#f7fbf6;
+ --dossier-ink:#193e36;
+ --dossier-muted:#48665b;
+ --dossier-line:#c1d3c8;
+ --dossier-accent:#276f61;
+ --dossier-surface:linear-gradient(90deg,rgba(247,251,246,.08),rgba(247,251,246,.29)),url("/assets/celadon-eaves.webp");
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2260%22%20r%3D%2247%22%20fill%3D%22none%22%20stroke%3D%22%23276f61%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2260%22%20r%3D%2251%22%20fill%3D%22none%22%20stroke%3D%22%23276f61%22%20stroke-dasharray%3D%2260%20260%22%2F%3E%3C%2Fsvg%3E");
+}
+html[data-viewer-theme=wood] {
+ --dossier-bg:#f4ead9;
+ --dossier-paper:#fff9ef;
+ --dossier-ink:#432e23;
+ --dossier-muted:#765943;
+ --dossier-line:#dbc7ab;
+ --dossier-accent:#94502b;
+ --dossier-surface:url("/assets/coach-emboss.webp");
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Cpath%20d%3D%22M9%2090Q31%2068%2033%2027M13%2097Q43%2066%2044%2021M18%20103Q55%2071%2057%2016%22%20fill%3D%22none%22%20stroke%3D%22%2394502b%22%2F%3E%3C%2Fsvg%3E");
+}
+html[data-viewer-theme=cloud] {
+ --dossier-bg:#edf2f7;
+ --dossier-paper:#fafcff;
+ --dossier-ink:#283a50;
+ --dossier-muted:#52657a;
+ --dossier-line:#cbd6e1;
+ --dossier-accent:#40648a;
+ --dossier-surface:none;
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Cpath%20d%3D%22M8%2035V12H31%20M84%20108H108V85%22%20fill%3D%22none%22%20stroke%3D%22%2340648a%22%2F%3E%3C%2Fsvg%3E");
+}
+html[data-viewer-theme=night] {
+ --dossier-bg:#101e27;
+ --dossier-paper:#192e37;
+ --dossier-ink:#f2f5ed;
+ --dossier-muted:#b6cdcd;
+ --dossier-line:#405c64;
+ --dossier-accent:#addbd1;
+ --dossier-surface:url("/assets/team-twill.webp");
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2260%22%20r%3D%2251%22%20fill%3D%22none%22%20stroke%3D%22%23addbd1%22%20stroke-dasharray%3D%22102%20219%22%2F%3E%3C%2Fsvg%3E");
+}
+html[data-viewer-theme=vampire] {
+ --dossier-bg:#231b29;
+ --dossier-paper:#302335;
+ --dossier-ink:#f6ecf1;
+ --dossier-muted:#d3c1d2;
+ --dossier-line:#56445b;
+ --dossier-accent:#e6aabd;
+ --dossier-surface:none;
+ --dossier-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%20120%22%3E%3Cg%20fill%3D%22%23e6aabd%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2258%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2247%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M17%2031a5%205%200%201%200%205%208a5%205%200%200%201-5-8%20M28%2019a6%206%200%201%200%207%209a6%206%200%200%201-7-9%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2217%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+main:has(#content.has-profile:has(.detail-hero:not(.team-profile-art))),#content.has-profile:has(.detail-hero:not(.team-profile-art)){background:var(--dossier-bg)!important;color:var(--dossier-ink)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity{box-sizing:border-box;min-height:142px;padding:16px 24px!important;border:1px solid var(--dossier-line);border-radius:6px;background-color:var(--dossier-paper)!important;background-image:var(--dossier-surface)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity .detail-hero{position:relative;padding-left:18px!important;background:transparent!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .detail-hero::before{content:"";background:var(--dossier-engraving) center/contain no-repeat;position:absolute;left:0;top:50%;transform:translateY(-50%);width:108px;height:114px;color:var(--dossier-accent);pointer-events:none}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .detail-hero img{border-radius:50%!important;width:70px;height:70px;object-fit:cover;outline:1px solid var(--dossier-line);outline-offset:3px;z-index:1}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity :is(h1,.profile-core strong){color:var(--dossier-ink)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity :is(p,.eyebrow,.profile-core span){color:var(--dossier-muted)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .profile-core{background:none!important}#content.has-profile:has(.detail-hero:not(.team-profile-art)) .profile-core strong{font-family:Georgia,serif;font-variant-numeric:lining-nums}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) :is(.section-head h2,.profile-tabs button,.viewer-result .result-name-line a,.viewer-place,.raw-score){color:var(--dossier-ink)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) :is(.viewer-result.card,.viewer-score-row,.result-card-footer,.viewer-score-labels,.match-meta){background:var(--dossier-paper)!important;color:var(--dossier-ink)!important;border-color:var(--dossier-line)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .viewer-score-row.is-winner{background:color-mix(in srgb,var(--dossier-accent) 11%,var(--dossier-paper))!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .viewer-result :is(.viewer-score-labels span,.viewer-person small,.match-meta>span:first-child,.viewer-media-pending){color:var(--dossier-muted)!important}
+
+@media(max-width:700px){
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity{display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .profile-core{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;min-width:0}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .profile-core>div{min-width:0;padding-inline:2px}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .profile-core strong{font-size:clamp(16px,4.2vw,22px)!important}
+#content.has-profile:has(.detail-hero:not(.team-profile-art)) .detail-hero::before{width:94px;height:96px}
+}
+@media(max-width:700px){
+ html[data-viewer-theme] #content.has-profile:has(.detail-hero:not(.team-profile-art)) .ink-profile-identity .profile-core>div {
+ background:var(--dossier-paper)!important;border:1px solid var(--dossier-line)!important;color:var(--dossier-ink)!important
+ }
+}
+
+html[data-viewer-theme]:not([data-viewer-theme=ink]) body[data-public-page] :is(.context-bar,.site-footer) {
+ background:transparent!important;
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) body[data-public-page] .site-footer .site-credit {
+ color:var(--muted)!important;
+}
+
+/* Team dossier palettes and banner artwork. */
+html[data-viewer-theme=ink] #content:has(.team-profile-art) {
+ --team-sheet-bg:#f6f2e9;
+ --team-sheet-ink:#272e2a;
+ --team-sheet-muted:#6e685c;
+ --team-sheet-line:#cbbfa8;
+ --team-sheet-accent:#9d4935;
+ --team-sheet-surface:linear-gradient(90deg,#f6f2e999,transparent 65%,#f6f2e977),url(/assets/highlight-paper.webp);
+ --team-sheet-score:#9d4935;
+}
+html[data-viewer-theme=celadon] #content:has(.team-profile-art) {
+ --team-sheet-bg:#eef6f0;
+ --team-sheet-ink:#203f35;
+ --team-sheet-muted:#49685c;
+ --team-sheet-line:#bccfc4;
+ --team-sheet-accent:#43826d;
+ --team-sheet-surface:linear-gradient(90deg,#eef6f099,transparent 65%,#eef6f0bb),url(/assets/celadon-eaves.webp);
+ --team-sheet-score:#43826d;
+}
+html[data-viewer-theme=wood] #content:has(.team-profile-art) {
+ --team-sheet-bg:#f9efdf;
+ --team-sheet-ink:#452e21;
+ --team-sheet-muted:#785b41;
+ --team-sheet-line:#d8bea0;
+ --team-sheet-accent:#97532e;
+ --team-sheet-surface:linear-gradient(90deg,#f9efdf99,transparent 65%,#f9efdf77),url(/assets/coach-emboss.webp);
+ --team-sheet-score:#97532e;
+}
+html[data-viewer-theme=cloud] #content:has(.team-profile-art) {
+ --team-sheet-bg:#f6f9fc;
+ --team-sheet-ink:#263c51;
+ --team-sheet-muted:#546a7e;
+ --team-sheet-line:#ccd9e4;
+ --team-sheet-accent:#5380a5;
+ --team-sheet-surface:linear-gradient(110deg,#f6f9fc,color-mix(in srgb,#5380a5 12%,#f6f9fc));
+ --team-sheet-score:#5380a5;
+}
+html[data-viewer-theme=night] #content:has(.team-profile-art) {
+ --team-sheet-bg:#182c36;
+ --team-sheet-ink:#f3f2e8;
+ --team-sheet-muted:#b5cacd;
+ --team-sheet-line:#415c62;
+ --team-sheet-accent:#9acdc6;
+ --team-sheet-surface:linear-gradient(90deg,#182c3655,transparent 65%,#182c3677),url(/assets/team-twill.webp);
+ --team-sheet-score:#ff967f;
+}
+html[data-viewer-theme=vampire] #content:has(.team-profile-art) {
+ --team-sheet-bg:#302539;
+ --team-sheet-ink:#f5edf5;
+ --team-sheet-muted:#cdbed3;
+ --team-sheet-line:#65546c;
+ --team-sheet-accent:#d7a2bc;
+ --team-sheet-surface:linear-gradient(110deg,#302539,color-mix(in srgb,#d7a2bc 12%,#302539));
+ --team-sheet-score:#d7a2bc;
+}
+#content .ink-profile-identity:has(.team-profile-art){background-color:var(--team-sheet-bg)!important;background-image:var(--team-sheet-surface)!important;background-size:cover!important;background-position:center!important;border:1px solid var(--team-sheet-line);border-inline-start:3px solid var(--team-sheet-accent);border-radius:6px;padding:20px 24px!important}
+#content .ink-profile-identity .team-profile-art{background:transparent!important;min-width:0}
+#content .team-profile-art :is(h1,p,.eyebrow),#content .ink-profile-identity:has(.team-profile-art) .profile-core strong{color:var(--team-sheet-ink)!important}
+#content .team-profile-art :is(p,.eyebrow),#content .ink-profile-identity:has(.team-profile-art) .profile-core span{color:var(--team-sheet-muted)!important}
+#content .ink-team-overview :is(.ink-upcoming,.card){background:var(--team-sheet-bg)!important;color:var(--team-sheet-ink)!important;border-color:var(--team-sheet-line)!important}
+#content .ink-team-overview .section-head h2{color:var(--team-sheet-ink)!important}
+#content .ink-profile-identity:has(.team-profile-art) .profile-core>div:nth-child(2) strong{color:var(--team-sheet-score)!important}
+#content .ink-team-overview a{color:var(--team-sheet-ink)!important}
+html[data-viewer-theme=vampire]:has(.team-profile-art),html[data-viewer-theme=vampire] body:has(.team-profile-art),html[data-viewer-theme=vampire] body:has(.team-profile-art) main,html[data-viewer-theme=vampire] #content:has(.team-profile-art){background:#241d2b!important;color:#eee8f0!important}html[data-viewer-theme=vampire] body:has(.team-profile-art)::before,html[data-viewer-theme=vampire] body:has(.team-profile-art)::after{display:none!important}html[data-viewer-theme=vampire] #content:has(.team-profile-art) .profile-tabs button{color:#eee8f0!important}
+@media(max-width:700px){
+ #content .ink-profile-identity:has(.team-profile-art){display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px!important}
+ #content .team-profile-art h1{overflow-wrap:anywhere;white-space:normal}
+ #content .ink-profile-identity:has(.team-profile-art) .profile-core{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;min-width:0}
+ #content .ink-profile-identity:has(.team-profile-art) .profile-core>div{min-width:0;padding-inline:2px;background:var(--team-sheet-bg)!important;border:1px solid var(--team-sheet-line)!important}
+ #content .ink-team-overview>.card:has(.rank-row){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Shared tournament page treatments; leave existing page and table artwork intact. */
+:root {
+  --folio-paper: #f9f3e8;
+  --folio-ink: #322f28;
+  --folio-accent: #98402f;
+  --folio-art: url(/assets/folio-ink.webp);
+}
+html[data-viewer-theme=celadon] { --folio-paper:#f1f7ef; --folio-ink:#233e32; --folio-accent:#386b59; --folio-art:url(/assets/folio-celadon.webp) }
+html[data-viewer-theme=wood] { --folio-paper:#fbf1df; --folio-ink:#482f24; --folio-accent:#87502f; --folio-art:url(/assets/wood-maple-v2.png) }
+html[data-viewer-theme=cloud] { --folio-paper:#f5f9ff; --folio-ink:#223b53; --folio-accent:#4e708e; --folio-art:url(/assets/folio-cloud.webp) }
+html[data-viewer-theme=night] { --folio-paper:#142732; --folio-ink:#edf3ed; --folio-accent:#b2dace; --folio-art:url(/assets/folio-night.webp) }
+html[data-viewer-theme=vampire] { --folio-paper:#281f30; --folio-ink:#f5e9f0; --folio-accent:#dda6bd; --folio-art:url(/assets/vampire-scene.png) }
+html[data-viewer-theme] :is(#content .result-head,#coach-schedule-content details[open]>summary,#content .overview-heading:has(+.overview-dashboard),.folio-tool main>h1:first-of-type,.folio-tool .draft-ink-header,.folio-tool #content .page-head),
+html[data-viewer-theme] .login-page .login::before {
+  background-color:var(--folio-paper)!important;
+  background-image:linear-gradient(90deg,var(--folio-paper) 25%,transparent 75%),var(--folio-art)!important;
+  background-position:center,right center!important;
+  background-size:100% 100%,cover!important;
+  background-repeat:no-repeat!important;
+  color:var(--folio-ink)!important;
+}
+html[data-viewer-theme] #content .result-head {padding:clamp(14px,2vw,24px) clamp(16px,2.5vw,30px); min-height:116px; border-bottom:3px double var(--folio-accent);border-radius:4px}
+html[data-viewer-theme] #content .result-head :is(h1,p),html[data-viewer-theme] #content .overview-heading :is(h1,p){color:var(--folio-ink)!important}
+#content .result-head h1{font:600 clamp(23px,2.4vw,32px)/1.25 STSong,serif;margin:5px 0}
+#content:has(.result-head) .table-scroll {border-top:2px solid var(--folio-accent)}
+#content .overview-heading:has(+.overview-dashboard){min-height:145px;padding:clamp(16px,2vw,22px);border-radius:5px}
+.workspace-todo:has(button:enabled),.resource-match.selected{border-inline-start:3px solid var(--folio-accent)}
+html[data-viewer-theme] .resource-match.selected,html[data-viewer-theme] .workspace-match.selected{background:color-mix(in srgb,var(--folio-accent) 12%,var(--folio-paper))}
+.rules-workspace{align-items:start}.rules-versions{min-height:0;height:auto;align-self:start}
+.feature-dashboard .feature-grid,.resource-table-head,.resource-editor-head,.poster-preview-panel{background-color:var(--folio-paper)}
+.viewer-rank-scroll .viewer-rank thead th,#content .table-scroll:has(.roster-identity) thead th,.resource-editor-head,.resource-table-head{color:var(--folio-ink);background-color:color-mix(in srgb,var(--folio-accent) 12%,var(--folio-paper))}
+html:not([data-viewer-theme=night]):not([data-viewer-theme=ink]) .viewer-result :is(.viewer-score-row,.viewer-score-labels,.result-card-footer){background-color:var(--folio-paper)}
+.highlight-management-card>:is(img,video){background:#2b302f}
+#coach-schedule-content details[open]>summary{padding:12px clamp(14px,2vw,28px);min-height:66px}
+#coach-schedule-content details[open] .day-caption b{font:700 clamp(34px,4vw,54px)/1 Georgia,serif;color:var(--folio-ink)}
+#coach-schedule-content .match-row>strong{font:700 clamp(20px,2vw,27px)/1.2 Georgia,serif}
+#coach-schedule-content .match-row>span:nth-child(2){border:1px solid var(--folio-accent);border-radius:3px;text-align:center}
+@media(min-width:900px){
+ #coach-schedule-content .match-row{display:grid;grid-template-columns:90px 72px minmax(0,1fr) auto;align-items:center;gap:18px;padding:13px 22px;margin-inline:14px}
+ .profile-grid:has(>.profile-summary:nth-child(9)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+ .profile-summary:has(.profile-fields:not([hidden])){grid-column:1/-1}
+}
+.login-page .login::before{content:"";display:block;height:clamp(56px,9vw,90px);border-radius:5px;margin-bottom:20px}
+.folio-tool main>h1:first-of-type,.folio-tool .draft-ink-header{padding:clamp(16px,3vw,36px);border-radius:6px}
+@media(max-width:640px){#content .overview-heading:has(+.overview-dashboard){min-height:0}.folio-tool main{max-width:100%;box-sizing:border-box}.folio-tool :is(input,select,textarea){max-width:100%}}
+
+html:is([data-viewer-theme=ink],[data-viewer-theme=celadon],[data-viewer-theme=cloud],[data-viewer-theme=night]) :is(#content .result-head,#coach-schedule-content details[open]>summary,#content .overview-heading:has(+.overview-dashboard)){
+ background-image:var(--folio-art)!important;background-size:100% 100%!important
+}
+
+html[data-viewer-theme] .viewer-rank-scroll .viewer-rank thead th,
+html[data-viewer-theme] #content .table-scroll:has(.roster-identity) thead th{
+ background:color-mix(in srgb,var(--folio-accent) 12%,var(--folio-paper))!important;
+ color:var(--folio-ink)!important
+}
+html[data-viewer-theme] #content:has(.result-head) .table-scroll :is(th,td){background:var(--folio-paper)}
+html[data-viewer-theme] #content .overview-heading:has(+.overview-dashboard){padding:clamp(16px,2vw,22px)!important}
+html[data-viewer-theme] #content .workspace-todo button:enabled{background:var(--folio-ink);color:var(--folio-paper)}
+
+html[data-viewer-theme] body #content .overview-heading:has(+.overview-dashboard){
+ background-color:var(--folio-paper)!important;
+ background-image:var(--folio-art)!important;
+ background-position:right center!important;background-size:100% 100%!important
+}
+html:is([data-viewer-theme=wood],[data-viewer-theme=vampire]) body #content .overview-heading:has(+.overview-dashboard){
+ background-image:linear-gradient(90deg,var(--folio-paper) 25%,transparent 75%),var(--folio-art)!important;
+ background-size:100% 100%,cover!important
+}
+
+html[data-viewer-theme] #coach-schedule-content details[open]{padding:0!important;overflow:hidden;background:var(--folio-paper)!important}
+html[data-viewer-theme] #coach-schedule-content details[open]>summary{padding:12px clamp(14px,2vw,28px)!important;min-height:66px}
+html[data-viewer-theme] #coach-schedule-content details[open] .day-caption b{font:700 clamp(34px,4vw,54px)/1 "Times New Roman",serif!important;color:var(--folio-ink)!important}
+html[data-viewer-theme] #coach-schedule-content .match-row{background:var(--folio-paper)!important;color:var(--folio-ink)!important}
+html[data-viewer-theme] #coach-schedule-content .match-row>a{background:transparent!important;color:var(--folio-ink)!important}
+@media(min-width:900px){html[data-viewer-theme] #coach-schedule-content .match-row{display:grid!important;grid-template-columns:90px 72px minmax(0,1fr) auto!important;gap:18px!important;padding:13px 22px!important;margin:0 14px!important;min-height:0}}
+html[data-viewer-theme] #content:has(.result-head) .table-scroll :is(th,td){background:var(--folio-paper)!important}
+
+/* Six compact phone views. The regular workspace stays active above the phone breakpoint. */
+html body .mobile-six{display:none!important}
+@media(max-width:640px){
+ html body .mobile-detail-toggle,html body .score-summary{display:block!important;width:100%}
+ .score-summary{background:var(--theme-surface,var(--folio-paper));color:var(--folio-ink);border:1px solid var(--theme-border,#bbb8);border-radius:9px;padding:0 12px}
+ .score-summary header,.score-summary article{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .score-summary header{font-size:12px;padding:12px 0}
+ .score-summary article{min-height:64px;padding:7px 0;border-top:1px solid var(--theme-border,#aaa5)}
+ .score-summary .identity{display:flex;align-items:center;min-width:0;gap:7px;flex:1}
+ .score-summary .identity>div{min-width:0;overflow-wrap:anywhere}
+ .score-summary .identity img{width:36px;height:36px;object-fit:cover}.score-summary small{display:block;font-size:11px}
+ .score-summary .score-figures{text-align:right;flex:none}.score-summary .score-figures b{font:700 22px Georgia,serif}
+ #content .mobile-detail-toggle{margin:8px 0 14px;min-height:42px}.mobile-detail-toggle[aria-expanded=false]+#result-score-details{display:none!important}
+ #content:has(.score-summary) .back-link{margin-block:8px!important}#content:has(.score-summary) .result-head{margin-block:8px 14px!important}
+ body:has(.workspace-schedule) .workspace>aside{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 14px!important}
+ body:has(.workspace-schedule) .workspace>aside>label{padding:0!important;margin:0!important;font-size:0;background:none!important;border:none!important}
+ body:has(.workspace-schedule) #events{font-size:14px;margin:0;min-height:40px}
+ html body:has(.workspace-schedule) .schedule-navigation,html body:has(.workspace-schedule) .schedule-more{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px}
+ body:has(.workspace-schedule) aside>nav{grid-column:1/-1}body:has(.workspace-schedule) .schedule-navigation[aria-expanded=false]~nav{display:none!important}
+ body:has(.workspace-schedule) #content .admin-page-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:10px 0!important;margin:0 0 10px!important;min-height:0!important}
+ body:has(.workspace-schedule) .admin-page-heading>small{display:none}body:has(.workspace-schedule) .admin-page-heading h1{font-size:24px!important;margin:0!important}
+ body:has(.workspace-schedule) #content .admin-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0!important;margin:0!important;border:0!important}
+ .admin-page-actions:has(.schedule-more[aria-expanded=false])>:not(.schedule-more):not(.schedule-main-action):not(:has(#match-form)):not([open]){display:none!important}
+ .lineup-page #lineup-form:not(.lineup-dirty) .lineup-savebar,.lineup-page .lineup-publication>[data-withdraw]{display:none!important}
+ html .lineup-page .lineup-row-menu{display:block!important;position:relative;margin:0}.lineup-team-head .lineup-row-menu summary{list-style:none;cursor:pointer;min-width:40px;text-align:center;font-size:20px;line-height:40px}
+ .lineup-row-menu button{position:absolute;right:0;top:100%;z-index:5;white-space:nowrap;min-height:42px}
+ .lineup-page .lineup-team-head h2{margin-right:auto}.lineup-page .lineup-team-head{justify-content:flex-start;gap:6px}
+ .lineup-page main:has(#lineup-poster-link)>h1{padding-right:110px!important;min-height:56px;font-size:clamp(18px,5vw,24px)!important}
+ .lineup-page main:has(#lineup-poster-link){position:relative}.lineup-page #lineup-poster-link{position:absolute!important;right:14px!important;top:12px!important;margin:0!important}
+ html .coach-schedule .team-hero{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:12px 18px!important;min-height:88px!important;height:auto!important;text-align:left!important}
+ html .coach-schedule #team-emblem,html .coach-schedule #team-emblem img{width:48px!important;height:48px!important;min-width:48px!important;margin:0!important}
+ html .coach-schedule .team-hero-copy{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:3px;min-width:0}
+ html .coach-schedule #team-name{order:-1;margin:0!important;font-size:20px!important;text-align:left}
+ html .coach-schedule .team-hero-actions,html .coach-schedule #team-bio{display:none!important}
+ html .coach-schedule .season-picker{margin:0!important}.coach-schedule .season-picker select{min-height:32px!important;margin:0!important}
+ html .coach-schedule #coach-schedule-content::before{content:'本队赛程';display:block;margin:14px 0 10px;font:600 24px/1.3 SimSun,serif}
+ html[data-viewer-theme] .coach-schedule #coach-schedule-content .match-row{display:grid!important;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:6px 9px;padding:10px 12px!important;margin:0!important;min-height:0!important}
+ #coach-schedule-content .match-row>span:nth-child(3){grid-row:2;grid-column:1/-1;overflow-wrap:anywhere}
+ #coach-schedule-content .match-row>a{grid-row:1;grid-column:3;justify-self:end;margin:0!important}
+ body:has(#resource-editor:not([hidden]) #resource-form) .theme-switch,body:has(#resource-editor:not([hidden]) #resource-form) .theme-trigger{display:none!important}
+ html #resource-editor .resource-savebar{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;bottom:0;background:var(--theme-surface,var(--folio-paper));padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:2}
+ #resource-editor #resource-cancel{display:none!important}
+ html #resource-editor .resource-savebar :is(div,button){width:100%;max-width:none;box-sizing:border-box}
+ html #resource-editor .resource-savebar button{min-height:43px;text-align:center;justify-content:center}
+ #resource-editor #resource-form:has(.resource-savebar){min-height:calc(100dvh - 165px);display:flex!important;flex-direction:column}
+ #resource-editor .resource-savebar{margin-top:auto}
+ .poster-page:has(.daily-preview)>header{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:nowrap!important;min-height:52px!important;padding:5px 12px!important;gap:5px}
+ .poster-page:has(.daily-preview)>header img{width:54px!important;height:auto!important}.poster-page:has(.daily-preview)>header strong{font-size:14px!important}
+ .poster-page:has(.daily-preview) .poster-heading{min-height:0!important;background:none!important;padding:0!important;margin:4px 0!important}.poster-page:has(.daily-preview) .poster-heading h1,.poster-page:has(.daily-preview) .poster-heading>a{display:none!important}
+ .poster-page:has(.daily-preview) .poster-layout{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .poster-page:has(.daily-preview) .poster-controls{display:contents!important}
+ .poster-page:has(.daily-preview) label:has(#poster-day){grid-column:1;grid-row:1;margin:0}
+ html .poster-page:has(.daily-preview) .report-settings{display:block!important;grid-column:2;grid-row:1;align-self:end}
+ .report-settings[aria-expanded=false]+label:has(#poster-event){display:none!important}
+ .poster-page:has(.daily-preview) :is(label:has(#poster-event),#poster-warning,#poster-status,.daily-preview,.poster-actions){grid-column:1/-1}
+ .poster-page:has(.daily-preview) .daily-preview{order:4;padding:8px!important;min-height:0!important}
+ .poster-page:has(.daily-preview) .daily-preview canvas{width:auto!important;height:auto!important;max-width:100%!important;max-height:55dvh!important;margin:0 auto;display:block}
+ .poster-page:has(.daily-preview) .poster-actions{order:5;display:flex;gap:8px}.poster-page:has(.daily-preview) #poster-download{flex:1}
+}
+
+@media(max-width:640px){
+ html .coach-schedule .team-hero{flex-direction:row!important}
+ html body:has(.workspace-schedule) #content .admin-page-actions{width:auto!important;max-width:100%}
+ html body:has(.workspace-schedule) #content .admin-page-actions:has(.schedule-more[aria-expanded=true]){width:100%!important}
+ html body #content .mobile-detail-toggle{border:1px solid var(--theme-border,#aaa7);border-radius:7px;background:var(--theme-surface,var(--folio-paper));color:var(--folio-ink)}
+ html .lineup-page .lineup-team-head .tag{margin-inline-start:auto}
+ html .coach-schedule #coach-schedule-content .match-row>span:nth-child(3){min-width:0;line-height:1.55}
+}
+
+@media(max-width:640px){
+ html .lineup-page .other-matchdays[open] .mobile-reload{display:block!important;min-height:40px}
+ html .lineup-page .coach-workspace main>.grid:has(#lineup-event){padding:8px 12px!important;gap:4px!important}
+ html .lineup-page #next-lineup-reminder{margin-block:8px!important;padding:10px 14px!important}
+ html .poster-page:has(.daily-preview) .report-event-name{display:block!important;grid-column:1/-1;color:var(--folio-ink)}
+}
+@media(max-width:640px){
+ html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) body :is(.schedule-navigation,.schedule-more,.report-settings,.mobile-reload,#lineup-poster-link),
+ html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) body:has(.workspace-schedule) :is(.admin-page-actions summary,.batch-schedule-link,.workspace-schedule button.secondary){
+   background:var(--folio-paper)!important;color:var(--folio-ink)!important;border:1px solid var(--folio-accent)!important
+ }
+}
+
+/* Phone hierarchy for task pages */
+@media(max-width:640px){
+ html[data-viewer-theme] body:has(.workspace-schedule) #content .admin-page-actions .schedule-main-action>summary{
+  color:var(--folio-paper)!important;background:var(--folio-ink)!important;border:1px solid transparent!important;border-radius:6px;padding:8px 12px!important}
+ html[data-viewer-theme] body:has(.workspace-schedule) #content :is(.schedule-more,.schedule-toolbar button:not(.primary)){
+  background:transparent!important;color:var(--folio-ink)!important;border-color:transparent!important;box-shadow:none!important}
+ html[data-viewer-theme] #workspace-fixtures .workspace-fixture{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:7px 10px!important;padding:13px 15px!important;text-align:left}
+ #workspace-fixtures .workspace-fixture .fixture-time{display:flex!important;align-items:baseline;gap:10px;grid-column:1;grid-row:1}
+ #workspace-fixtures .workspace-fixture .fixture-time strong{font:700 23px/1.1 Georgia,serif}
+ #workspace-fixtures .workspace-fixture .fixture-names{grid-column:1/-1;grid-row:2;min-width:0}
+ #workspace-fixtures .workspace-fixture .fixture-names strong{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+ #workspace-fixtures .workspace-fixture>span:last-child{grid-column:2;grid-row:1;align-self:center}
+ html[data-viewer-theme] .lineup-page .coach-workspace main>h1{background:transparent!important;border:0!important;margin:0!important;padding:13px 114px 8px 0!important;min-height:44px!important}
+ html[data-viewer-theme] .lineup-page #lineup-poster-link{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--folio-ink)!important;font-size:12px!important;min-height:40px;padding:8px!important}
+ html[data-viewer-theme] .lineup-page .coach-workspace main>.grid:has(#lineup-event){border:0!important;background:transparent!important;border-radius:0!important;padding:4px 0!important;margin:0!important}
+ html[data-viewer-theme] .lineup-page #next-lineup-reminder{background:none!important;border:0!important;border-bottom:1px solid var(--theme-border,#aaa7)!important;border-radius:0!important;padding:10px 0 13px!important;margin:2px 0 12px!important}
+ html[data-viewer-theme] .lineup-page #next-lineup-reminder strong{font:700 29px/1.2 Georgia,serif!important;color:var(--folio-ink)}
+ html[data-viewer-theme] .lineup-page #next-lineup-reminder strong span{display:inline-block!important;font:13px/1.5 system-ui!important;margin-left:8px!important}
+ .lineup-page #next-lineup-reminder p{font-size:14px!important;font-weight:600}
+ html .lineup-page .lineup-team-head,html .lineup-page .lineup-team-body{padding-inline:14px!important}
+ html[data-viewer-theme] .coach-schedule #coach-schedule-content .coach-schedule-tabs{display:flex;gap:18px;margin:0 0 12px;padding:0;border-bottom:1px solid var(--theme-border,#aaa6)}
+ html[data-viewer-theme] .coach-schedule #coach-schedule-content .coach-schedule-tabs button{
+  background:transparent!important;color:var(--folio-ink)!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:8px 1px!important;min-height:42px}
+ html[data-viewer-theme] .coach-schedule #coach-schedule-content .coach-schedule-tabs button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--folio-accent)!important}
+ html[data-viewer-theme] #resource-editor #resource-form:has(.resource-savebar){min-height:0!important}
+ html[data-viewer-theme] #resource-editor .resource-savebar{position:static!important;margin:12px 0 0!important;gap:3px;border:0!important;box-shadow:none!important}
+ html[data-viewer-theme] #resource-editor .resource-savebar button[name=next]{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--folio-ink)!important;font-size:13px;text-align:center}
+ html[data-viewer-theme] .poster-page:has(.daily-preview) .poster-heading{min-height:0!important;line-height:1.2!important;background:transparent!important;border:0!important;padding:0!important}
+ html[data-viewer-theme] .poster-page:has(.daily-preview) .poster-workspace{padding-top:6px!important}
+ html .poster-page:has(.daily-preview) .poster-tabs{margin-block:4px 9px!important}
+ html .poster-page:has(.daily-preview) .poster-layout{gap:5px 8px}
+ html .poster-page:has(.daily-preview) label:has(#poster-day){font-size:0!important;align-self:center}
+ html[data-viewer-theme] .poster-page:has(.daily-preview) #poster-day{font:600 21px/1.3 Georgia,serif!important;color:var(--folio-ink)!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:3px 18px 3px 0!important;margin:0!important;min-height:42px}
+ html[data-viewer-theme] .poster-page:has(.daily-preview) .report-settings{background:transparent!important;color:var(--folio-ink)!important;border-color:transparent!important;box-shadow:none!important}
+ html .poster-page:has(.daily-preview) #poster-status.ready-single{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html .poster-page:has(.daily-preview) .report-event-name{margin:0 0 5px!important}
+}
+
+/* Resource table title, current match and editor use separate surface levels. */
+html[data-viewer-theme] .resource-workspace{
+ --resource-paper:var(--theme-surface,#fffdf8);
+ --resource-mark:var(--folio-accent);
+ --resource-title:color-mix(in srgb,var(--folio-ink) 5%,var(--resource-paper));
+ --resource-current:color-mix(in srgb,var(--resource-mark) 14%,var(--resource-paper));
+}
+html[data-viewer-theme=ink] .resource-workspace{--resource-mark:#496652}
+html[data-viewer-theme] body #content .resource-workspace .resource-table .resource-table-head{
+ background:var(--resource-title)!important;color:var(--folio-ink);border-bottom:1px solid var(--line,#ded8cb)
+}
+html[data-viewer-theme] #content .resource-workspace .resource-match.selected{
+ background:var(--resource-current)!important;border-inline-start:3px solid var(--resource-mark)!important
+}
+html[data-viewer-theme] #content .resource-workspace #resource-editor .resource-editor-head{
+ background:var(--resource-paper)!important;color:var(--folio-ink);border-bottom:1px solid var(--line,#ded8cb)
+}
+
+/* Management section titles share each theme's existing tournament artwork. */
+html[data-viewer-theme] body :is(#content .admin-page-heading,#content .feature-head,.highlight-manager .highlight-heading,.poster-workspace .poster-heading,main>.admin-tool-title,.folio-tool .workspace #content>h1:first-of-type){
+ background-color:var(--folio-paper)!important;
+ background-image:linear-gradient(90deg,var(--folio-paper) 10%,color-mix(in srgb,var(--folio-paper) 86%,transparent) 42%,transparent 84%),var(--folio-art)!important;
+ background-position:center,right center!important;background-size:100% 100%,cover!important;background-repeat:no-repeat!important;
+ color:var(--folio-ink)!important;border-bottom:1px solid var(--line,#d8d1bf)
+}
+html[data-viewer-theme] :is(.highlight-manager .highlight-heading,main>.admin-tool-title,.folio-tool .workspace #content>h1:first-of-type){padding:clamp(12px,2vw,24px);border-radius:6px}
+@media(max-width:640px){
+ html[data-viewer-theme] body.poster-page:has(#poster-day):has(.daily-preview) .poster-workspace .poster-heading{background:none!important;border:0!important}
+ html[data-viewer-theme] body:has(.workspace-schedule) #content .admin-page-heading{padding-inline:8px!important}
+}
+
+/* Compact page titles below the public event banner and above the coach lineup. */
+html[data-viewer-theme] body #content :is(.schedule-heading,.page-title):has(>h1),
+html[data-viewer-theme] body.coach-studio.lineup-page .coach-workspace main:has(#lineup-content)>h1{
+ background-color:var(--folio-paper)!important;
+ background-image:linear-gradient(90deg,var(--folio-paper) 15%,color-mix(in srgb,var(--folio-paper) 90%,transparent) 52%,transparent 95%),var(--folio-art)!important;
+ background-position:center,right center!important;background-size:100% 100%,cover!important;background-repeat:no-repeat!important;
+ color:var(--folio-ink)!important;padding-inline:clamp(12px,2vw,24px)!important;box-sizing:border-box;
+}
+@media(max-width:640px){
+ html[data-viewer-theme] body.coach-studio.lineup-page .coach-workspace main:has(#lineup-poster-link)>h1{padding-right:112px!important}
+ html[data-viewer-theme] body.lineup-page #lineup-poster-link{background:var(--folio-paper)!important;color:var(--folio-ink)!important}
+}
+
+/* Match-day ornaments and labels follow the selected spectator theme. */
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2::before,
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2::after{
+ background-image:var(--folio-art);background-position:right center;background-size:cover;
+ mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent);
+}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2 small{color:var(--folio-ink)}
+html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2 em{color:var(--folio-accent)}

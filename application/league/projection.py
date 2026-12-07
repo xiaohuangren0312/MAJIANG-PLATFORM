@@ -121,6 +121,8 @@ def rank_metrics(payload):
 def public_event(event):
     from .match_resources import project
     result=project(_public_event(event),event.document)
+    from .highlights import public_items
+    result['highlights']=public_items(event.document)
     from .matchday_live import project as live_project
     result=live_project(result,event.document)
     if getattr(event,'pk',None):result['logoUrl']=f'/brand/events/{event.pk}/logo'

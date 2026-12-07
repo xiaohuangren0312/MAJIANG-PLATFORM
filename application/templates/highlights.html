@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛事名场面 · {{ event.name }}</title>
+<link rel="stylesheet" href="/assets/manager.css"><link rel="stylesheet" href="/assets/viewer-themes.css?v=portal-review">
+<link rel="stylesheet" href="/assets/highlights.css?v=media-paper"><script src="/assets/viewer-themes.js"></script></head>
+<body class="management-page"><header class="manage-header"><strong>{{ event.name }}</strong>
+<a href="/manage/?event={{ event.pk }}">返回赛事管理</a>{% include "account-identity.html" %}</header>
+<main class="highlight-manager" data-event="{{ event.pk }}">
+<div class="highlight-heading"><h1>赛事名场面</h1><a href="/#home?event={{ event.pk }}" target="_blank" rel="noopener">查看首页 ↗</a></div>
+<p id="highlight-status" role="status" aria-live="polite">正在加载…</p>
+<div class="highlight-workspace"><section class="highlight-editor">
+<form id="highlight-form" enctype="multipart/form-data">{% csrf_token %}
+<h2 id="highlight-form-title">上传名场面</h2>
+<div id="highlight-file-fields"><label>图片或视频<input id="highlight-file" name="file" type="file" accept=".png,.jpg,.jpeg,.webp,.mp4,.webm" required></label>
+<small>图片 PNG / JPEG / WebP，最多15MB；视频 MP4（H.264）/ WebM，最多100MB。</small></div>
+<div id="highlight-upload-preview" hidden></div>
+<label>标题<input name="title" required maxlength="80" placeholder="例如：飞之一杠"></label>
+<label>描述（选填）<textarea name="description" maxlength="1000" rows="4"></textarea></label>
+<div class="highlight-actions"><button id="highlight-save" type="submit">上传并保存</button><button id="highlight-cancel" type="button" class="secondary" hidden>取消编辑</button></div>
+<progress id="highlight-progress" max="100" value="0" hidden aria-label="上传进度"></progress>
+</form></section><section class="highlight-library"><h2>已上传 <span id="highlight-count"></span></h2><div id="highlight-items"></div></section></div>
+</main><dialog id="highlight-discard" aria-labelledby="highlight-discard-title"><h2 id="highlight-discard-title">放弃未保存的修改？</h2><form method="dialog" class="highlight-actions"><button value="keep" autofocus>继续编辑</button><button value="discard" class="secondary">放弃修改</button></form></dialog><script src="/assets/highlights-manager.js?v=batch7"></script></body></html>

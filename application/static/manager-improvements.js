@@ -1,20 +1,28 @@
 /* Shared management interactions: no automatic retries or business writes. */
 function workspaceTaskMatches(m,key,today){
+ if(key==='dailyMatches')return m.date===today&&m.state!=='cancelled';
  if(m.state!=='draft')return false;
  const stage=event.document.stages.find(s=>s.id===m.stageId);if(stage?.locked||m.readOnly)return false;
+ if(Object.hasOwn(dashboardTaskLabels,key)){
+  if(!stage||event.archived||!m.seats.length)return false;
+  if(m.seats.some(s=>!s.playerId))return key==='needRoster';
+  if(m.seats.every(s=>s.score!=null))return key==='needPublish';
+  return key==='needScore'&&m.date<=today&&!(Date.parse(m.date+'T'+m.time+'+08:00')>Date.now());
+ }
  if(key==='today')return m.date===today;
  if(key==='overdue')return m.date<today;
  const end=new Date(today+'T00:00:00+08:00');end.setDate(end.getDate()+6);
  const until=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(end);
  return key==='comment'&&m.date>=today&&m.date<=until&&!resourceData(m).commentators?.length;
 }
+const dashboardTaskLabels={dailyMatches:'今日比赛',needRoster:'待补名单',needScore:'待录分',needPublish:'待发布'};
 const workspaceTaskLabels={today:'今日待录分 / 发布',overdue:'逾期待录分 / 发布',comment:'近 7 日待安排解说'};
 function workspaceTodoMarkup(matches,today){return Object.entries(workspaceTaskLabels)
  .map(([key,label])=>({key,label,n:matches.filter(m=>workspaceTaskMatches(m,key,today)).length}))
  .sort((a,b)=>Number(b.n>0)-Number(a.n>0))
  .map(({key,label,n})=>{return `<div class="workspace-todo task-${key}"><strong>${n}</strong><span>${label}<small>${key==='today'?today:key==='overdue'?'今天之前的未完成对局':'含今天，按每半庄安排'}</small></span><button class="secondary" data-task="${key}" ${n?'':'disabled'}>${key==='comment'?'安排解说':'查看对局'} →</button></div>`}).join('')+'<p class="task-footnote">未来未开赛场次不计入录分待办</p>'}
 function bindWorkspaceTodos(){document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{scheduleFilter={date:'',query:'',state:'draft',task:b.dataset.task};workspaceUI.scheduleVisited=true;workspaceUI.matchId=null;workspaceUI.tab=b.dataset.task==='comment'?'resources':'detail';workspaceGo('schedule');if(b.dataset.task==='comment'){workspaceUI.tab='resources';workspaceMatch(workspaceVisibleMatches())}})}
-function workspaceFilterChips(){const host=$('#workspace-filter-chips');if(!host)return;const f=scheduleFilter;host.innerHTML=[f.task?['task',workspaceTaskLabels[f.task]]:null,f.date?['date',f.date]:null,f.state!=='all'?['state',f.state==='draft'?'待赛 / 未完成':f.state==='published'?'已完赛':'已取消']:null].filter(Boolean).map(([key,label])=>`<button type="button" class="filter-chip" data-clear-filter="${key}">${esc(label)} <span aria-hidden="true">×</span><span class="sr-only-resource">移除此筛选</span></button>`).join('');host.querySelectorAll('button').forEach(b=>b.onclick=async()=>{if(!await resourceCanLeave())return;const k=b.dataset.clearFilter;scheduleFilter[k]=k==='state'?'all':'';schedule()})}
+function workspaceFilterChips(){const host=$('#workspace-filter-chips');if(!host)return;const f=scheduleFilter;host.innerHTML=[f.task?['task',workspaceTaskLabels[f.task]||dashboardTaskLabels[f.task]]:null,f.date?['date',f.date]:null,f.state!=='all'?['state',f.state==='draft'?'待赛 / 未完成':f.state==='published'?'已完赛':'已取消']:null].filter(Boolean).map(([key,label])=>`<button type="button" class="filter-chip" data-clear-filter="${key}">${esc(label)} <span aria-hidden="true">×</span><span class="sr-only-resource">移除此筛选</span></button>`).join('');host.querySelectorAll('button').forEach(b=>b.onclick=async()=>{if(!await resourceCanLeave())return;const k=b.dataset.clearFilter;scheduleFilter[k]=k==='state'?'all':'';schedule()})}
 function workspaceCompactFilters(){const toolbar=$('.schedule-toolbar');if(!toolbar||toolbar.dataset.compact)return;toolbar.dataset.compact='1';const query=$('#schedule-query'),search=query.closest('label'),reset=toolbar.querySelector(':scope>button'),filters=document.createElement('details');filters.className='workspace-filter-menu';filters.innerHTML='<summary>筛选</summary><div class="workspace-filter-popover"></div>';const body=filters.lastElementChild;[$('#schedule-day'),$('#match-state')].forEach(el=>body.append(el.closest('label')));toolbar.append(filters);if(reset){reset.className='secondary';toolbar.append(reset)}const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='刷新';refresh.onclick=async()=>{if(!await resourceCanLeave())return;try{await load(event.id);notice('赛程已刷新')}catch(e){notice(e.message,true)}};toolbar.append(refresh);search.firstChild.textContent='';query.setAttribute('aria-label','搜索队伍、选手');const chips=document.createElement('div');chips.id='workspace-filter-chips';toolbar.after(chips);workspaceFilterChips()}
 function workspaceContextBar(){
  if(document.querySelector('.workspace-contextbar')||page!=='resources'||!workspaceUI.returnContext||workspaceUI.returnContext.eventId!==event.id)return;
@@ -46,7 +54,7 @@ function workspaceRestorePosterContext(){
  try{const key='hql-poster-return:'+token,ctx=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);
  if(!ctx||ctx.eventId!==event.id||Date.now()-ctx.at>7200000||!Object.hasOwn(pages,ctx.page))return;
  workspaceContext();page=ctx.page;opened=event.document.matches.some(m=>m.id===ctx.opened)?ctx.opened:null;
- scheduleFilter={date:String(ctx.filter?.date||''),query:String(ctx.filter?.query||''),state:['all','draft','published','cancelled'].includes(ctx.filter?.state)?ctx.filter.state:'all',task:Object.hasOwn(workspaceTaskLabels,ctx.filter?.task)?ctx.filter.task:''};
+ scheduleFilter={date:String(ctx.filter?.date||''),query:String(ctx.filter?.query||''),state:['all','draft','published','cancelled'].includes(ctx.filter?.state)?ctx.filter.state:'all',task:(Object.hasOwn(workspaceTaskLabels,ctx.filter?.task)||Object.hasOwn(dashboardTaskLabels,ctx.filter?.task))?ctx.filter.task:''};
  workspaceUI.scheduleVisited=true;workspaceUI.matchId=ctx.matchId;workspaceUI.tab=['detail','resources','poster'].includes(ctx.tab)?ctx.tab:'detail';
  requestAnimationFrame(()=>window.scrollTo(0,Math.max(0,Number(ctx.scroll)||0)));
  }catch(_){}

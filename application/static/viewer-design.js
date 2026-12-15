@@ -50,11 +50,16 @@ function scheduleLineup(m,home=false){
  if(tournament.type!=='team')return scheduleLineupView(m,'player');
  const mode=fixtureView(m);return `<div class="fixture-lineup-views">${['team','player'].map(view=>scheduleLineupView(m,view).replace('class="schedule-lineup"',`class="schedule-lineup" aria-hidden="${view!==mode}" ${view!==mode?'inert':''}`)).join('')}</div>`;
 }
+function revealViewerChange(target){
+ if(!target?.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ target.animate([{opacity:.4,translate:'0 4px'},{opacity:1,translate:'0 0'}],
+  {duration:170,easing:'cubic-bezier(.2,.75,.25,1)'});
+}
 function bindFixtureCards(){
  if(tournament.type!=='team')return;
  document.querySelectorAll('[data-fixture-id]').forEach(card=>{const m=tournament.schedule.find(x=>x.id===card.dataset.fixtureId);if(!m||card.dataset.bound)return;card.dataset.bound='true';card.tabIndex=0;
  const update=()=>{const mode=fixtureView(m);card.dataset.view=mode;card.setAttribute('aria-label',`${m.date} ${m.time} ${tableName(m.table)}，当前${mode==='team'?'队伍':'选手'}，按回车切换`);button.setAttribute('aria-label',mode==='team'?'切换至选手':'切换至队伍');button.title=button.getAttribute('aria-label')};
- const toggle=()=>{fixtureViews.set(tournament.id+':'+m.id,fixtureView(m)==='player'?'team':'player');card.querySelectorAll('.fixture-lineup-views>.schedule-lineup').forEach(view=>{const inactive=view.dataset.lineupMode!==fixtureView(m);view.setAttribute('aria-hidden',String(inactive));view.inert=inactive});update()};
+ const toggle=()=>{fixtureViews.set(tournament.id+':'+m.id,fixtureView(m)==='player'?'team':'player');card.querySelectorAll('.fixture-lineup-views>.schedule-lineup').forEach(view=>{const inactive=view.dataset.lineupMode!==fixtureView(m);view.setAttribute('aria-hidden',String(inactive));view.inert=inactive;if(!inactive)revealViewerChange(view)});update()};
  card.querySelectorAll('.fixture-view-toggle').forEach(b=>b.remove());const button=document.createElement('button');button.type='button';button.className='fixture-view-toggle';button.textContent='⇄';button.onclick=e=>{e.stopPropagation();toggle()};card.append(button);update();
  card.onclick=e=>{if(e.target.closest('a,button,input,select,textarea')||window.getSelection()?.toString())return;toggle()};card.onkeydown=e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}};
  });
@@ -72,11 +77,19 @@ function home(){if(tournament.historical){historyHome();return}const latest=sort
 }
 function alignSchedulePreview(){
  if(!['schedule','results'].includes(route))return;
- document.querySelectorAll(route==='results'?'.viewer-result-day':'.refined-schedule').forEach(group=>{const old=group.querySelector(':scope > .card');if(!old)return;const cards=[...old.querySelectorAll('[data-fixture-id]')],groups=new Map();cards.forEach(card=>{const m=tournament.schedule.find(x=>x.id===card.dataset.fixtureId),key=m.stageId+':'+m.table;if(!groups.has(key))groups.set(key,{m,cards:[]});groups.get(key).cards.push(card)});const wrap=document.createElement('div');wrap.className='viewer-tables';groups.forEach(({m,cards})=>{const section=document.createElement('section');section.className='viewer-table';section.dataset.table=displayTable(m.table);section.innerHTML=`<header><h3>${esc(tableName(m.table))}</h3><span class="viewer-table-note">${esc(stageName(m.stageId))} · ${cards.length} 场半庄</span></header>`;cards.forEach((c,i)=>{const fixture=tournament.schedule.find(x=>x.id===c.dataset.fixtureId);const order=tournament.schedule.filter(x=>x.date===fixture.date&&x.table===fixture.table&&x.stageId===fixture.stageId).sort((a,b)=>a.time.localeCompare(b.time)).findIndex(x=>x.id===fixture.id)+1;const time=c.querySelector('.schedule-time');if(time)time.insertAdjacentHTML('beforeend',`<small>第 ${order} 场</small>`);const badge=c.querySelector('.schedule-main h3 .badge');if(badge&&time)time.append(badge);const result=c.querySelector('.schedule-result-link');if(result&&time){result.textContent='查看赛果 ›';time.append(result)}const actions=c.querySelector('.schedule-actions');if(actions&&!actions.textContent.trim())actions.remove();section.append(c)});wrap.append(section)});old.replaceWith(wrap)});
+ document.querySelectorAll(route==='results'?'.viewer-result-day':'.refined-schedule').forEach(group=>{const old=group.querySelector(':scope > .card');if(!old)return;const cards=[...old.querySelectorAll('[data-fixture-id]')],groups=new Map();cards.forEach(card=>{const m=tournament.schedule.find(x=>x.id===card.dataset.fixtureId),key=m.stageId+':'+m.table;if(!groups.has(key))groups.set(key,{m,cards:[]});groups.get(key).cards.push(card)});const wrap=document.createElement('div');wrap.className='viewer-tables';groups.forEach(({m,cards})=>{const section=document.createElement('section');section.className='viewer-table';section.dataset.table=displayTable(m.table);section.innerHTML=`<header><h3>${esc(tableName(m.table))}</h3><span class="viewer-table-note">${esc(stageName(m.stageId))}</span></header>`;cards.forEach((c,i)=>{const fixture=tournament.schedule.find(x=>x.id===c.dataset.fixtureId);const order=tournament.schedule.filter(x=>x.date===fixture.date&&x.table===fixture.table&&x.stageId===fixture.stageId).sort((a,b)=>a.time.localeCompare(b.time)).findIndex(x=>x.id===fixture.id)+1;const time=c.querySelector('.schedule-time');if(time)time.insertAdjacentHTML('beforeend',`<small>第 ${order} 场</small>`);const badge=c.querySelector('.schedule-main h3 .badge');if(badge&&time)time.append(badge);const result=c.querySelector('.schedule-result-link');if(result&&time){result.textContent='查看赛果 ›';time.append(result)}const actions=c.querySelector('.schedule-actions');if(actions&&!actions.textContent.trim())actions.remove();section.append(c)});wrap.append(section)});old.replaceWith(wrap)});
 }
 function refineViewerDesignBase(){
  if(route==='results'){
-  const grid=document.querySelector('.results-grid');if(grid){const days=new Map();const resultById=new Map(tournament.results.map(m=>[m.id,m]));[...grid.children].sort((a,b)=>{const x=resultById.get(a.dataset.resultCard),y=resultById.get(b.dataset.resultCard);return (x?.date||'').localeCompare(y?.date||'')||(x?.time||'').localeCompare(y?.time||'')}).forEach(card=>{const m=tournament.results.find(m=>m.id===card.dataset.resultCard);if(!m)return;if(!days.has(m.date))days.set(m.date,new Map());const tables=days.get(m.date),key=m.stageId+':'+m.table;if(!tables.has(key))tables.set(key,{m,cards:[]});tables.get(key).cards.push(card)});grid.className='viewer-result-days';days.forEach((tables,date)=>{const section=document.createElement('section');section.className='viewer-result-day';section.innerHTML=`<h2>${esc(date)}</h2><div class="viewer-tables"></div>`;tables.forEach(({m,cards})=>{const table=document.createElement('section');table.className='viewer-results-table';table.dataset.table=displayTable(m.table);table.innerHTML=`<h3>${esc(tableName(m.table))} <small>${esc(stageName(m.stageId))}</small></h3>`;cards.forEach(c=>table.append(c));section.lastElementChild.append(table)});grid.append(section)})}
+  const grid=document.querySelector('.results-grid');if(grid){const days=new Map();const resultById=new Map(tournament.results.map(m=>[m.id,m]));[...grid.children].sort((a,b)=>{const x=resultById.get(a.dataset.resultCard),y=resultById.get(b.dataset.resultCard);return (x?.date||'').localeCompare(y?.date||'')||(x?.time||'').localeCompare(y?.time||'')}).forEach(card=>{const m=tournament.results.find(m=>m.id===card.dataset.resultCard);if(!m)return;if(!days.has(m.date))days.set(m.date,new Map());const tables=days.get(m.date),key=m.stageId+':'+m.table;if(!tables.has(key))tables.set(key,{m,cards:[]});tables.get(key).cards.push(card)});grid.className='viewer-result-days';days.forEach((tables,date)=>{const section=document.createElement('section');section.className='viewer-result-day';section.innerHTML=`<h2>${esc(date)}</h2><div class="viewer-tables"></div>`;tables.forEach(({m,cards})=>{const table=document.createElement('section');table.className='viewer-results-table';table.dataset.table=displayTable(m.table);table.innerHTML=`<h3>${esc(tableName(m.table))} <small>${esc(stageName(m.stageId))}</small></h3>`;cards.forEach(c=>{
+    const meta=c.querySelector('.match-meta > span:first-child');
+    const time=meta?.querySelector('b');
+    if(time){
+     if(!time.textContent.trim())time.textContent='时间待定';
+     meta.replaceChildren(time);
+    }
+    table.append(c);
+   });section.lastElementChild.append(table)});grid.append(section)})}
  }
  if(route==='player'){
   const core=document.querySelector('.profile-core');
@@ -122,9 +135,10 @@ function refinePlayerStatistics(){
 
 const viewerResultDates=new Map();
 const viewerScheduleDates=new Map();
-let resultDatesObserver;
+let viewerDatesObserver;
 function refineViewerDesign(){
- resultDatesObserver?.disconnect();
+ setupTeamFollows();
+ viewerDatesObserver?.disconnect();
  decorateRankingRice();
  refineViewerDesignBase();
  refinePlayerStatistics();
@@ -141,6 +155,8 @@ function refineViewerDesign(){
  const scheduleDate=fixtures.some(m=>m.date===previous)?previous:
    (fixtures.find(m=>m.date>=today&&m.state==='scheduled')||fixtures.find(m=>m.date>=today)||fixtures.at(-1))?.date;
  const activeDate=route==='schedule'?scheduleDate:resultDays.includes(requestedDate)?requestedDate:[...resultDays].sort().at(-1);
+ // The day heading carries the visible count. Keep the live region for date changes.
+ document.querySelector('#content .filter-feedback')?.classList.add('matchday-announcement');
  const showScheduleDay=date=>{
   groups.forEach(group=>group.hidden=group.dataset.scheduleDate!==date);
   const feedback=document.querySelector('#content .filter-feedback');
@@ -148,20 +164,116 @@ function refineViewerDesign(){
  };
 
  const showResultDay=date=>{viewerResultDates.set(resultKey,date);groups.forEach(g=>{g.hidden=g.dataset.resultDate!==date});const feedback=document.querySelector('#content .filter-feedback');if(feedback){const n=groups.filter(g=>!g.hidden).reduce((n,g)=>n+g.querySelectorAll('[data-result-card]').length,0);feedback.textContent=date+' · 共 '+n+' 场已发布对局'}};
- groups.forEach(group=>{const card=group.querySelector(route==='results'?'[data-result-card]':'[data-fixture-id]'),m=route==='results'?tournament.results.find(x=>x.id===card?.dataset.resultCard):tournament.schedule.find(x=>x.id===card?.dataset.fixtureId);if(!m)return;if(route==='results')group.dataset.resultDate=m.date;else group.dataset.scheduleDate=m.date;const b=document.createElement('button');b.type='button';const weekday=new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(new Date(m.date+'T12:00:00'));const heading=group.querySelector(':scope > h2');if(heading&&route==='schedule')heading.innerHTML=`${esc(m.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,mo,d)=>y+'年'+Number(mo)+'月'+Number(d)+'日'))} <small><em>${esc(weekday)}</em> · ${group.querySelectorAll('[data-fixture-id]').length} 场半庄</small>`;if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(m.date.slice(5).replace('-','.'))}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(m.date===activeDate));b.onclick=()=>{window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else {viewerScheduleDates.set(scheduleKey,m.date);showScheduleDay(m.date)}};window.append(b)});
- [-1,1].forEach(dir=>{const b=document.createElement('button');b.type='button';b.className='viewer-date-arrow';b.textContent=dir<0?'‹':'›';b.setAttribute('aria-label',dir<0?'查看更早比赛日':'查看更晚比赛日');b.onclick=()=>window.scrollBy({left:dir*window.clientWidth*.8,behavior:'smooth'});nav.append(b);if(dir<0)nav.append(window)});
+ groups.forEach(group=>{const card=group.querySelector(route==='results'?'[data-result-card]':'[data-fixture-id]'),m=route==='results'?tournament.results.find(x=>x.id===card?.dataset.resultCard):tournament.schedule.find(x=>x.id===card?.dataset.fixtureId);if(!m)return;if(route==='results')group.dataset.resultDate=m.date;else group.dataset.scheduleDate=m.date;const b=document.createElement('button');b.type='button';const weekday=new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(new Date(m.date+'T12:00:00'));const heading=group.querySelector(':scope > h2');if(heading){
+   const count=group.querySelectorAll(route==='results'?'[data-result-card]':'[data-fixture-id]').length;
+   heading.classList.add('matchday-summary');
+   heading.innerHTML=`<span>${esc(m.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,mo,d)=>y+'年'+Number(mo)+'月'+Number(d)+'日'))}</span><em>${esc(weekday)}</em><small>共 ${count} 场半庄</small>`;
+  }
+  if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(m.date.slice(5).replace('-','.'))}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(m.date===activeDate));b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else {viewerScheduleDates.set(scheduleKey,m.date);showScheduleDay(m.date)}revealViewerChange(group)};window.append(b)});
+ [-1,1].forEach(dir=>{const b=document.createElement('button');b.type='button';b.className='viewer-date-arrow';b.textContent=dir<0?'‹':'›';b.setAttribute('aria-label',dir<0?'查看更早比赛日':'查看更晚比赛日');b.onclick=()=>window.scrollBy({left:dir*window.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});nav.append(b);if(dir<0)nav.append(window)});
  const filters=document.querySelector('#content .search-toolbar');if(filters)filters.before(nav);else groups[0].before(nav);
- if(route==='results'){
-  const arrows=nav.querySelectorAll('.viewer-date-arrow');
-  const updateArrows=()=>{
+ if(route==='results')showResultDay(activeDate);else showScheduleDay(activeDate);
+ const arrows=nav.querySelectorAll('.viewer-date-arrow');
+ function centerActiveDay(){
+  const selected=window.querySelector('[aria-pressed=true]');
+  if(!selected||!window.clientWidth)return;
+  const bounds=window.getBoundingClientRect(),button=selected.getBoundingClientRect();
+  const left=window.scrollLeft+button.left-bounds.left+(button.width-bounds.width)/2;
+  // Scroll only the date strip. The browser clamps the first and last days.
+  window.scrollTo({left,behavior:'instant'});
+ }
+ function layoutDates(){
+  if(route==='results'){
    const fits=window.scrollWidth<=window.clientWidth+1;
    arrows.forEach(arrow=>{arrow.style.display=fits?'none':''});
-  };
-  updateArrows();
-  resultDatesObserver=new ResizeObserver(updateArrows);
-  resultDatesObserver.observe(window);
-  resultDatesObserver.observe(document.querySelector('#content'));
+  }
+  centerActiveDay();
  }
- {if(route==='results')showResultDay(activeDate);else showScheduleDay(activeDate);const selected=window.querySelector('[aria-pressed=true]');if(selected)window.scrollLeft=Math.max(0,selected.offsetLeft-window.offsetLeft-(window.clientWidth-selected.clientWidth)/2);}
+ window.addEventListener('click',e=>{
+  if(e.target.closest('button[aria-pressed=true]'))centerActiveDay();
+ });
+ layoutDates();
+ viewerDatesObserver=new ResizeObserver(layoutDates);
+ viewerDatesObserver.observe(window);
+ viewerDatesObserver.observe(window.querySelector('button')||nav);
 }
 fetch('./data.json').then(r=>{if(!r.ok)throw Error('无法获取公开赛事');return r.json()}).then(value=>{data=value;if(!data.tournaments.length){$('content').innerHTML=empty('暂无公开赛事。');return}render()}).catch(error=>{console.error('Public page render failed',error);$('content').innerHTML=empty('赛事数据暂时无法加载。请刷新页面重试。')});
+
+// Preferences stay on this browser and never change public standings.
+const localFollows = new Map();
+function setupTeamFollows(){
+ if(tournament.type!=='team'||tournament.historical||!tournament.teams.length||!['home','team','teams'].includes(route))return;
+ const root=$('content'),key='hql.follow.v1.'+tournament.id;
+ if(root.querySelector('.follow-panel'))return;
+ let ids=localFollows.get(key)||[];
+ try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))ids=saved}catch{}
+ const chosen=new Set(ids.filter(id=>team(id)));
+ const panel=document.createElement('div');
+ panel.className='follow-panel';
+ if(route==='team'){
+  const link=root.querySelector('.back-link');
+  if(!link||!team(params.get('id')))return;
+  link.after(panel);
+ }else if(route==='teams'){
+  const filters=root.querySelector('.search-toolbar');
+  if(!filters)return;
+  filters.append(panel);
+ }else root.prepend(panel);
+ const notice=document.createElement('small');
+ notice.setAttribute('role','status');
+ function save(id){
+  if(chosen.has(id))chosen.delete(id);else chosen.add(id);
+  localFollows.set(key,[...chosen]);
+  try{localStorage.setItem(key,JSON.stringify([...chosen]));notice.textContent=''}
+  catch{notice.textContent='浏览器限制存储，仅本次页面有效'}
+ }
+ function list(){
+  const ctx=teamBoardContext(tournament),results=sortedResults();
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+  const pending=tournament.archived?[]:tournament.schedule.filter(m=>m.state==='scheduled'&&m.date>=today)
+   .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+  return [...chosen].map(id=>{
+   const row=ctx.rows.find(r=>r.id===id),rank=row&&1+ctx.rows.filter(r=>r.total>row.total).length;
+   const next=pending.find(m=>m.players.some(p=>p.teamId===id));
+   const last=results.find(m=>m.seats.some(s=>s.teamId===id));
+   const link=next?href('schedule',{team:id,from:next.date,to:next.date}):last?href('result',{id:last.id}):'';
+   const match=next||last;
+   return `<article class="follow-card"><a href="${href('team',{id})}">${teamMark(id)}<strong>${esc(team(id).name)}</strong></a>
+   <div>${esc(stageName(ctx.stage))} · ${row?.games?`第 ${rank} 名　<b class="${cl(row.total)}">${fmt(row.total)} PT</b>`:row?'暂未出战':'本阶段未参赛'}</div>
+   ${match?`<a class="follow-match" href="${link}">${next?'下一场':'最近赛果'} · ${esc(match.date.slice(5))} ${esc(match.time)} · ${esc(tableName(match.table||''))} →</a>`:'<small>暂无赛程</small>'}</article>`;
+  }).join('');
+ }
+ const action=document.createElement('button');
+ action.type='button';action.className='follow-action';
+ function draw(){
+  if(route==='team'){
+   const id=params.get('id'),on=chosen.has(id);
+   action.textContent=on?'★ 已关注':'☆ 关注队伍';
+   action.setAttribute('aria-pressed',String(on));
+   action.onclick=()=>{save(id);draw()};
+   panel.append(action,notice);return;
+  }
+  const show=route==='home'&&chosen.size;
+  panel.innerHTML=show?`<div class="section-head"><h2>我的关注</h2></div><div class="follow-grid">${list()}</div>`:'';
+  action.textContent=chosen.size?'★ 管理关注（'+chosen.size+'）':'☆ 关注队伍';
+  if(route==='teams'){action.title=chosen.size?'管理关注':'关注队伍';action.setAttribute('aria-label',action.title);action.textContent=chosen.size?'★':'☆'}
+  action.onclick=manage;
+  (panel.querySelector('.section-head')||panel).append(action,notice);
+ }
+ function manage(){
+  const dialog=document.createElement('dialog');
+  dialog.className='follow-picker';dialog.setAttribute('aria-label','关注队伍');
+  dialog.innerHTML='<header><strong>关注队伍</strong><button type="button">完成</button></header><small>仅保存在当前浏览器，按赛事分别记录</small><div></div>';
+  const options=dialog.querySelector('div');
+  for(const t of tournament.teams){
+   const btn=document.createElement('button');btn.type='button';
+   btn.innerHTML=teamMark(t.id)+'<span>'+esc(t.name)+'</span><b aria-hidden="true"></b>';
+   const update=()=>{btn.setAttribute('aria-pressed',String(chosen.has(t.id)));btn.lastChild.textContent=chosen.has(t.id)?'★':'☆'};
+   btn.onclick=()=>{save(t.id);update();btn.classList.toggle('just-followed',chosen.has(t.id))};update();options.append(btn);
+  }
+  dialog.querySelector('header button').onclick=()=>dialog.close();
+  dialog.onclose=()=>{dialog.remove();if(panel.isConnected){draw();action.focus({preventScroll:true})}};
+  panel.append(dialog);dialog.showModal();
+ }
+ draw();
+}

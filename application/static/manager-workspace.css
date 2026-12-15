@@ -375,3 +375,58 @@ html:has(#roster-editor[open]),body:has(#roster-editor[open]){overflow:hidden}
   box-sizing:border-box;
   min-height:max(70px,calc(var(--feature-copy-height, 44px) + 26px));
 }
+
+/* Dashboard match picker: keep each table and its four seats together. */
+dialog.feature-match-picker {
+  width:min(740px,95vw); max-width:95vw; box-sizing:border-box;
+}
+.feature-match-picker .feature-match-list {
+  grid-template-columns:minmax(0,1fr); gap:8px; max-height:55dvh;
+}
+.feature-match-picker .feature-match-list button.secondary {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  width:100%; min-width:0; height:auto; max-height:none;
+  padding:12px 14px; gap:8px 12px; white-space:normal;
+  text-align:left; line-height:1.5; align-items:center; overflow-wrap:anywhere;
+}
+.feature-match-picker .picker-roster {
+  grid-column:1/-1; grid-row:2; display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 14px;
+  font-size:13px; font-weight:400;
+}
+.feature-match-picker .picker-status {font-size:12px; font-weight:400}
+.feature-match-picker .feature-match-list strong {font-size:16px}
+@media(max-width:600px){
+  dialog.feature-match-picker {
+    margin:auto auto 0; width:100%;max-width:100%;border-radius:18px 18px 0 0;
+    padding:16px 14px calc(14px + env(safe-area-inset-bottom)); max-height:94dvh;
+  }
+  .feature-match-picker .feature-match-list {max-height:calc(94dvh - 224px)}
+}
+
+.management-page .dashboard-tasks{margin:16px 0 20px}
+.dashboard-tasks .task-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.dashboard-tasks .task-heading h2{margin:0;font-size:20px}
+.dashboard-tasks .task-heading button{min-height:34px;padding:4px 8px;font-size:13px;background:none!important;border:0!important;color:inherit!important}
+.dashboard-tasks .task-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+html body.management-page #content .task-cards button[data-dashboard-task]{
+ display:grid;grid-template-columns:1fr auto auto 12px;align-items:center;gap:6px;
+ padding:12px 16px;min-width:0;min-height:74px;text-align:left;
+ background:var(--theme-surface,#fffdf8)!important;border:1px solid var(--line)!important;
+ border-radius:10px;color:var(--ink)!important;font-size:14px;opacity:1;
+}
+html body.management-page #content .task-cards button[data-dashboard-task]:enabled{
+ background:color-mix(in srgb,var(--theme-surface,#fffdf8) 93%,var(--ink))!important;
+ border-color:color-mix(in srgb,var(--ink) 36%,transparent)!important;
+}
+.task-cards button strong{font:600 26px Georgia,serif;font-variant-numeric:tabular-nums}
+.task-cards button small{font-size:12px}
+.task-cards button:disabled :is(strong,small){opacity:.62}
+.task-cards button:enabled span:last-child{font-size:20px;text-align:right}
+.task-cards button:enabled:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
+@media(max-width:900px){
+ .dashboard-tasks .task-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body.management-page #content .task-cards button[data-dashboard-task]{padding:8px;gap:3px;min-height:58px;font-size:13px;grid-template-columns:1fr auto auto 8px}
+ .task-cards button strong{font-size:21px}
+ .task-cards button small{font-size:11px}
+}

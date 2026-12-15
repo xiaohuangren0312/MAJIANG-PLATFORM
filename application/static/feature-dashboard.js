@@ -42,13 +42,27 @@ function chooseMatch(matches) {
         dates.forEach(d=>date.add(new Option(d,d)));
         date.value=dates.find(d=>d>=scheduleToday())||dates.at(-1)||'';
         function drawMatches(){
-            list.replaceChildren();
+            list.replaceChildren();list.scrollTop=0;
             for(const m of matches.filter(m=>m.date===date.value).sort((a,b)=>a.time.localeCompare(b.time)||a.number-b.number)){
                 const button=document.createElement('button');
                 button.type='button';button.className='secondary';
                 const seats=m.seats.map(s=>event.kind==='team'?team(s.teamId):player(s.playerId));
-                button.textContent=m.time+' · '+tableName(m.number)+'　'+seats.join(' / ');
-                button.onclick=()=>{dialog.close();workspaceGo('schedule',m.id)};
+                const title=document.createElement('strong'), roster=document.createElement('span');
+                title.textContent=m.time+' · '+tableName(m.number);
+                roster.className='picker-roster';
+                for(const name of seats){
+                    const entry=document.createElement('span');
+                    entry.textContent=name||'待定';
+                    roster.append(entry);
+                }
+                const status=document.createElement('span');
+                status.className='picker-status';
+                status.textContent=m.state==='published'?'已发布 ›':'待录分 ›';
+                button.append(title,roster,status);
+                button.onclick=async()=>{
+                    if(!await settingsCanLeave()||!await workspaceCanLeave()||!await resourceCanLeave())return;
+                    dialog.close();workspaceGo('schedule',m.id);
+                };
                 list.append(button);
             }
             if(!matches.length)list.textContent='暂无符合条件的对局。';
@@ -129,11 +143,50 @@ function catalog() {
     return cards;
 }
 
+export function openScorePicker(){
+    catalog().find(card=>card.title==='录入比分')?.action();
+}
+
+function dashboardTasks(host){
+    if(!event||event.archived||!event.document.stages.some(s=>!s.locked))return;
+    const allowed={dailyMatches:true,needRoster:can('lineup'),needScore:can('score'),needPublish:can('publish')};
+    if(!allowed.needRoster&&!allowed.needScore&&!allowed.needPublish)return;
+    const section=document.createElement('section');
+    section.className='dashboard-tasks';
+    section.innerHTML='<div class="task-heading"><h2>赛事待办</h2><button type="button" aria-label="刷新赛事待办">↻ 刷新</button></div><div class="task-cards"></div>';
+    const refresh=section.querySelector('button');
+    refresh.onclick=async()=>{
+        refresh.disabled=true;
+        try{await load(event.id)}catch(err){notice(err.message,true)}finally{refresh.disabled=false}
+    };
+    const today=scheduleToday();
+    for(const [key,label] of Object.entries(dashboardTaskLabels)){
+        if(!allowed[key])continue;
+        const count=event.document.matches.filter(m=>workspaceTaskMatches(m,key,today)).length;
+        const card=document.createElement('button');
+        card.type='button';card.disabled=!count;card.dataset.dashboardTask=key;
+        card.innerHTML='<span>'+label+'</span><strong>'+count+'</strong><small>场</small>';
+        if(count)card.insertAdjacentHTML('beforeend','<span aria-hidden="true">›</span>');
+        card.onclick=()=>{
+            workspaceContext();
+            scheduleFilter={date:'',query:'',state:key==='dailyMatches'?'all':'draft',task:key};
+            workspaceUI.scheduleVisited=true;
+            workspaceUI.matchId=null;
+            workspaceUI.tab='detail';
+            workspaceGo('schedule');
+        };
+        section.lastElementChild.append(card);
+    }
+    host.querySelector('.feature-head').after(section);
+    return section;
+}
+
 export function showDashboard(host) {
     const cards=catalog();
     host.className='feature-dashboard';
     host.innerHTML='<section class="feature-head"><small></small><h1>功能总览</h1><label><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg></span><input type="search" aria-label="搜索功能" placeholder="搜索功能，例如：排赛程、录分、海报"></label></section><p class="feature-count" role="status"></p><div class="feature-groups"></div>';
     host.querySelector('small').textContent=event?event.name+'　/　'+(event.kind==='team'?'团体赛':'个人赛'):'场馆管理';
+    const tasks=dashboardTasks(host);
     const search=host.querySelector('input');
     const sizes=new ResizeObserver(() => {
         const blocks=host.querySelectorAll('.feature-copy');
@@ -144,6 +197,7 @@ export function showDashboard(host) {
     function draw() {
         sizes.disconnect();
         const query=search.value.trim().toLocaleLowerCase();
+        if(tasks)tasks.hidden=!!query;
         const found=cards.filter(c=>[c.group,c.title,c.description,c.keywords].join(' ').toLocaleLowerCase().includes(query));
         host.querySelector('.feature-count').textContent=query?'找到 '+found.length+' 项功能':'';
         const groups=host.querySelector('.feature-groups');

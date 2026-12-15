@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN" data-viewer-theme="ink"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI 设计基线 · 开发环境</title>
+<link rel="stylesheet" href="/assets/public.css"><link rel="stylesheet" href="/assets/red-white.css"><link rel="stylesheet" href="/assets/ink-ivory.css"><link rel="stylesheet" href="/assets/viewer-design.css"><link rel="stylesheet" href="/assets/viewer-themes.css">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0}body.lab{background:#f5f3ed!important;color:#233c32!important;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+.bar,.tools,.buttons,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{background:#1e382f;color:white;padding:15px 3%;justify-content:space-between;border-bottom:2px solid #b79867}.bar strong{font:600 21px SimSun,serif}.board{max-width:1580px;margin:auto;padding:24px 3%}.tools{justify-content:space-between}.tools h1{font:600 28px SimSun,serif;margin:0}.lab select,.lab button,.lab input{border:1px solid #cfcbbc;background:#fffefa;color:#253f33;padding:8px 12px;border-radius:6px;font:inherit}.lab button{cursor:pointer}.tabs{display:flex;overflow:auto;border-bottom:1px solid #d5d1c6;margin:20px 0 16px;gap:12px}.tabs button{border:0;white-space:nowrap;background:transparent;border-radius:0;padding:10px 14px}.tabs [aria-selected=true]{color:#21583d;border-bottom:3px solid;font-weight:700}.lab .primary{background:#28553f;color:white}.sheet{overflow:auto}.sheet iframe{border:0;display:block;margin:auto;width:100%;background:transparent}.panel{padding:20px;border:1px solid #ddd7ca;border-radius:12px;background:#fffefa}.panel h2,.grid h2{font:600 20px SimSun,serif;margin:0 0 16px}.line{justify-content:space-between;padding:12px 0;border-bottom:1px solid #dfded733}.lab .line{border-color:#e8e5dc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid>*{min-width:0}.grid .panel{background:var(--paper,#fffdf8);color:var(--ink,#27382e)}.grid .line{border-bottom:1px solid #94897642;flex-wrap:nowrap}.grid .line b{margin-left:auto;font-variant-numeric:tabular-nums}.grid .line small{min-width:52px;text-align:right}.grid .line span{overflow-wrap:anywhere}.grid .line i{font-style:normal;color:#967233}
+.sample{margin:0!important;background:transparent!important;padding:0!important}.sample #content{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}.sample .viewer-result{margin:0!important;width:100%;border-radius:12px!important}.sample #content .viewer-result .viewer-score-row{--seat-spacing:6px;min-height:60px;font-size:14px}.sample #content .viewer-person a{font-size:14px}.sample #content .viewer-person small,.sample #content .viewer-score-labels{font-size:12px}.sample #content .viewer-score-row>.viewer-place{width:24px}.sample #content .viewer-person small{line-height:1.3;overflow-wrap:anywhere;text-wrap:pretty}.sample .result-name-line{flex-wrap:wrap}.sample #content .viewer-person{min-width:0}
+.sample .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1314px;margin:auto;align-items:start}.sample #content .viewer-score-labels span{white-space:nowrap}.sample #content .viewer-score-labels,.sample #content .viewer-score-row{grid-template-columns:28px minmax(0,1fr) 84px 74px 28px}.sample .grid .panel{align-self:stretch}.sample #ranking .line{padding-block:8px}.sample .grid .panel:nth-child(2){padding-bottom:12px}.sample .grid .line b,.sample .grid .line small{white-space:nowrap}.sample .grid .line span{min-width:0}.sample .panel{background:color-mix(in srgb,var(--bg,#faf8f3) 90%,transparent)}.sample .audit{padding:10px;border-radius:6px;background:#e6f0e5;color:#27573a;margin-top:8px}.sample details{background:#fff2d9;color:#825913;padding:10px;border-radius:6px;margin-top:8px}.sample summary{cursor:pointer}.metrics{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;color:#675f54;font-size:13px}.metrics b{color:#254a38}.sample .demo-action{border:1px solid #9daea1;border-radius:6px;padding:8px 14px;background:white;color:#234432}.sample .demo-action:first-child{background:#28543f;color:white}.sample .demo-state{padding:4px 9px;border-radius:5px;background:#f9eed7;color:#7b531c}
+@media(max-width:960px){.sample .grid,.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.board{padding:16px 12px}.buttons{gap:5px}.lab select{padding:7px 4px;font-size:12px}.tabs{gap:0}.tabs button{padding:8px;font-size:13px}.sample #content .viewer-result .viewer-score-row,.sample #content .viewer-result .viewer-score-labels{grid-template-columns:24px minmax(0,1fr) 54px 48px 22px;gap:4px}.sample #content .viewer-result .viewer-score-row{min-height:56px;font-size:12px;--seat-spacing:4px}.sample #content .viewer-person a{font-size:12px}.sample #content .viewer-person small{font-size:11px}.sample #content .viewer-score-labels{font-size:10px}.sample #content .viewer-score-row>.viewer-place{width:20px}.sample #content .viewer-result{padding:12px!important}.sample #content .viewer-person{padding-left:4px}.sample .grid{gap:12px;margin-inline:12px}.panel{padding:14px}}
+</style></head>
+{% if request.GET.sample %}
+<body class="sample"><div id="content"><div class="grid">
+<article class="card match-card viewer-result"><header class="match-meta"><span>2026-12-06 · 半决赛 · 黑八 <b>19:30</b></span><span class="badge">已完赛</span></header>
+<div class="viewer-score-labels"><span>座次</span><span>选手 / 所属队伍</span><span>终局点数</span><span>积分 PT</span><span>名次</span></div>
+<div id="rows"></div><footer class="result-card-footer"><div class="result-media"><span class="viewer-media-pending">视频未上传</span><span class="viewer-media-pending">牌谱未上传</span></div><span>对局详情 →</span></footer></article>
+<div class="panel"><h2>队伍积分榜</h2><div class="line"><span>排名 / 队伍</span><b>积分 PT</b><small>当日变动</small></div><div id="ranking"></div></div>
+<div class="panel"><h2>核对提示</h2><div class="audit">✓　每队出战次数一致</div><details><summary>!　两队同桌次数有差异　 ·　 查看差异</summary>甲队与乙队同桌 5 次，甲队与丙队同桌 4 次。</details></div>
+<div class="panel"><h2>操作与状态</h2><div class="buttons"><span class="demo-action">确认导入</span><span class="demo-action">交换比赛日</span><span class="demo-state">待录分</span><span class="badge">已完赛</span></div></div>
+</div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.documentElement.dataset.viewerTheme=q.get('theme')||'ink';
+const stress=q.get('data')==='stress';
+const seats=[
+ ['东','洛知秋','都成为麻将糕手了谁还做何切啊','9,200','-50.8',4,'#429397'],
+ ['南','鸡打の王','中个里三🙏','50,300','+70.3',1,'#c43c2c'],
+ ['西','jybb','Big Bat Boom Boom💥','21,300','+1.3',2,'#a35268'],
+ ['北','咖啡','羊帆起航新能源','19,200','-20.8',3,'#272620']
+];
+for(const [wind,name,team,score,pt,place,color] of seats){
+ const row=document.createElement('div');
+ row.className='viewer-score-row'+(place===1?' is-winner':'');
+ const tags=stress&&place===1?'<span class="result-bond">羁绊</span><span class="result-yakuman-badge">大三元</span>':'';
+ row.innerHTML='<span class="seat-wind">'+wind+'</span><div class="viewer-person" style="--team:'+color+'"><span class="result-name-line"><a>'+name+'</a>'+tags+'</span><small>'+team+'</small></div><span class="raw-score">'+score+'</span><strong class="'+(pt.startsWith('+')?'positive':'negative')+'">'+pt+'</strong><span class="viewer-place">'+place+'</span>';
+ document.querySelector('#rows').append(row);
+}
+const teams=[['中个里三🙏','+163.0','▲ +48.0'],['AuV啊','+136.9','—'],['Big Bat Boom Boom💥','+127.2','—'],['羊帆起航新能源','+76.9','▲ +72.5'],['都成为麻将糕手了谁还做何切啊','+33.9','▼ -50.1'],['一飞队伍','-124.7','▼ -70.4']];
+teams.forEach(([name,pt,delta],i)=>{
+ const line=document.createElement('div');line.className='line';
+ line.innerHTML='<i>'+(i+1)+'</i><span>'+name+'</span><b class="'+(pt.startsWith('+')?'positive':'negative')+'">'+pt+'</b><small>'+delta+'</small>';
+ document.querySelector('#ranking').append(line);
+});
+</script>
+{% else %}
+<body class="lab"><div class="bar"><strong>赛事管理系统</strong><span>开发环境　 /　 组件预览</span></div>
+<div class="board"><div class="tools"><h1>UI 设计基线 <small style="font:14px system-ui;color:#806f54">V1.0</small></h1>
+<div class="buttons"><select aria-label="主题" id="theme"><option value="ink">水墨雅韵</option><option value="celadon">青瓷雅白</option><option value="wood">暖木和风</option><option value="cloud">云白简约</option><option value="night">墨夜青瓷</option><option value="vampire">月夜吸血鬼</option></select>
+<select id="size" aria-label="预览宽度"><option value="0">自适应宽度</option><option>320</option><option>375</option><option>390</option><option>430</option><option>768</option><option>1280</option><option>1440</option><option>1920</option><option>2560</option></select>
+<select id="data" aria-label="示例场景"><option value="regular">常规数据</option><option value="stress">役满与羁绊</option></select></div></div>
+<div class="tabs" role="tablist"><button>赛事组件</button><button>基础样式</button><button>表单与按钮</button><button>布局与断点</button></div>
+<section><div class="sheet"><iframe title="赛事组件预览" id="frame"></iframe></div><div class="metrics"><b>赛果卡片</b><span>圆角 12px</span><span>桌面行高 60px</span><span>手机最小行高 56px</span><span>名次条 24 / 20px</span><span>数据为示例</span></div></section>
+<section hidden class="grid"><div class="panel"><h2>文字层级</h2><div style="font-size:24px">页面标题　24px</div><h3>模块标题　20px</h3><p>正文　14px</p><small>辅助说明　12px</small></div><div class="panel"><h2>间距尺度</h2><div id="spacing"></div></div></section>
+<section hidden class="panel"><h2>筛选与操作</h2><div class="buttons"><input placeholder="搜索队伍" aria-label="搜索队伍"><button class="primary">搜索</button><button>重置</button><button disabled>已归档</button></div><p id="found"></p></section>
+<section hidden class="panel"><h2>页面宽度与导航</h2><div class="line">320–479px　手机<span>抽屉导航 · 12–16px 边距</span></div><div class="line">480–1023px　横屏与平板<span>抽屉导航 · 16–20px 边距</span></div><div class="line">1024–1279px　小屏桌面<span>收起导航 · 20px 边距</span></div><div class="line">1280px 以上　桌面<span>可展开导航 · 24–32px 边距</span></div></section></div>
+<script>
+const frame=document.querySelector('#frame'),size=document.querySelector('#size');
+function refresh(){
+ frame.style.width=Number(size.value)?size.value+'px':'100%';
+ frame.src='?sample=1&theme='+document.querySelector('#theme').value+'&data='+document.querySelector('#data').value;
+}
+frame.onload=()=>{
+ const doc=frame.contentDocument;
+ new ResizeObserver(()=>{frame.style.height=doc.querySelector('#content').offsetHeight+4+'px'}).observe(doc.querySelector('#content'));
+};
+document.querySelectorAll('select').forEach(s=>s.onchange=refresh);
+const sections=document.querySelectorAll('.board>section');
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach((b,i)=>{b.setAttribute('role','tab');b.onclick=()=>{
+ sections.forEach((panel,j)=>panel.hidden=i!==j);
+ tabs.forEach(t=>t.setAttribute('aria-selected',String(t===b)));
+ document.querySelector('.tools .buttons').hidden=i!==0;
+}});
+tabs[0].click();refresh();
+for(const n of [4,8,12,16,20,24,32,40,48,64]){
+ const row=document.createElement('div');row.className='line';row.innerHTML=n+'px <span style="background:#35614c;height:8px;width:'+n+'px"></span>';document.querySelector('#spacing').append(row);
+}
+const field=document.querySelector('input'),buttons=sections[2].querySelectorAll('button');
+buttons[0].onclick=()=>{document.querySelector('#found').textContent=[...frame.contentDocument.querySelectorAll('#ranking .line span')].map(e=>e.textContent).filter(n=>n.includes(field.value)).join('、')||'未找到队伍'};
+buttons[1].onclick=()=>{field.value='';document.querySelector('#found').textContent=''};
+</script>{% endif %}</body></html>

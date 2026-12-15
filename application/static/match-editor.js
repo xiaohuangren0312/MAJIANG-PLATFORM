@@ -22,7 +22,7 @@ function matchDetail(){
  form('lineup-form',async f=>{
  const nextSeats=m.seats.map((s,i)=>({teamId:s.teamId,playerId:f.get('p'+i)}));
  const result=await api('/api/events/'+event.id+'/',{action:'lineup',revision:event.revision,id:m.id,seats:nextSeats});event.revision=result.revision;
- m.seats=nextSeats;document.querySelectorAll('.workspace-score-pt').forEach(el=>el.textContent='名单已更新，比分待保存');const saved=event.document.matches.find(x=>x.id===m.id);saved.seats=m.seats;
+ m.seats=nextSeats;document.querySelectorAll('.workspace-score-pt').forEach(el=>{el.classList.remove('score-no-pt');el.textContent='名单已更新，比分待保存'});const saved=event.document.matches.find(x=>x.id===m.id);saved.seats=m.seats;
  contestants.splice(0,contestants.length,...m.seats.filter(s=>s.playerId).map(s=>({id:s.playerId,name:player(s.playerId)})));
  document.querySelectorAll('#score-form [data-field=playerId]').forEach(select=>{const previous=select.value;select.innerHTML=options([{id:'',name:'请选择'},...contestants],previous)});
  $('.workspace-lineup-actions').hidden=true;workspaceUI.dirty=true;$('#score-dirty').textContent='名单已公布；请核对并保存比分。';if($('#publish'))$('#publish').disabled=true;notice('出战名单已保存并公布，比分编辑内容已保留');

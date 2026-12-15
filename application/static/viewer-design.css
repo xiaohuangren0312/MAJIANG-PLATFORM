@@ -434,3 +434,177 @@ body[data-public-page=schedule] .viewer-date-window {
   pointer-events: none;
   background: url("yakuman-diamond-background.png?v=20261118") center / 100% 100% no-repeat;
 }
+
+.ranking-table .identity .team-games{display:none}
+/* Compact standings: numbers stay intact, names may wrap. */
+@media(max-width:640px){
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) tbody>tr:not(.qualification-divider){
+  grid-template-columns:repeat(6,minmax(0,1fr));
+ }
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td:is([data-column="2"],[data-column="3"],[data-column="4"]){
+  grid-row:2;white-space:nowrap;font-variant-numeric:tabular-nums;
+ }
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td[data-column="2"]{grid-column:1/3;text-align:left}
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td[data-column="3"]{grid-column:3/5;text-align:center}
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td[data-column="4"]{grid-column:5/7;text-align:right}
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td:is([data-column="2"],[data-column="3"],[data-column="4"])::before{
+  display:block;margin:0 0 2px;font-size:11px;
+ }
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) td.team-games-column{display:none}
+ body[data-public-page=teams] #content .ranking-table:not(.ranking-expanded) .identity > strong .team-games{
+  display:block;margin-top:3px;font-size:11px;font-weight:400;line-height:16px;
+  white-space:nowrap;font-variant-numeric:tabular-nums;color:inherit;opacity:.76;
+ }
+ body[data-public-page=players] #content .ranking-table:not(.ranking-expanded) td:is([data-column="6"],[data-column="7"]){white-space:nowrap;font-variant-numeric:tabular-nums}
+}
+
+/* Keep event switching alongside the title on public list pages. */
+html body.compact-event-page :is(#event-banner,.context-bar){display:none!important}
+html body.compact-event-page #content .compact-event-heading{
+ display:flex!important;align-items:center;gap:16px;position:relative;
+ min-height:64px!important;height:auto!important;padding:10px 20px!important;
+ margin:0 0 8px!important;box-sizing:border-box;
+}
+html body.compact-event-page #content .compact-event-heading h1{
+ flex:none;margin:0!important;font-size:26px!important;line-height:1.3!important;
+}
+html body.compact-event-page #content .compact-event-heading p{margin:0!important}
+html body.compact-event-page #content .compact-event-heading .eyebrow{display:none!important}
+html body.compact-event-page #content .compact-event-heading #event-select{
+ position:relative;z-index:1;margin:0 0 0 auto!important;min-width:0;
+ width:clamp(210px,22vw,300px);max-width:65%;height:38px;min-height:38px;
+ font:inherit;font-size:14px;padding:0 12px;white-space:nowrap;text-overflow:ellipsis;
+ background-color:var(--theme-surface,#fffdf8);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+}
+@media(max-width:700px){
+ html body.compact-event-page #content .compact-event-heading{
+  min-height:48px!important;padding:4px 6px 4px 10px!important;gap:8px;margin-bottom:4px!important;
+ }
+ html body.compact-event-page #content .compact-event-heading h1{font-size:22px!important}
+ html body.compact-event-page #content .compact-event-heading p{display:none!important}
+ html body.compact-event-page #content .compact-event-heading #event-select{
+  width:auto;max-width:calc(100% - 80px);padding:0 6px;font-size:13px;
+ }
+}
+
+/* Grouped schedule and results share one visible summary per day. */
+#content .filter-feedback.matchday-announcement {
+ position:absolute!important;width:1px;height:1px;overflow:hidden;
+ clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important;
+}
+html body #content :is(.viewer-result-day,.refined-schedule)>h2.matchday-summary {
+ display:flex;align-items:baseline;justify-content:flex-start;gap:12px;
+ margin:16px 0 12px;min-height:0;font:600 22px/1.45 Georgia,'Songti SC',serif;
+ white-space:nowrap;
+}
+html body #content .refined-schedule>h2.matchday-summary::before,
+html body #content .refined-schedule>h2.matchday-summary::after{content:none}
+html body #content h2.matchday-summary em{font:normal 14px system-ui;color:var(--red)}
+html body #content :is(.refined-schedule,.viewer-result-day)>h2.matchday-summary small{
+ margin-left:auto;font:normal 14px system-ui;color:inherit;opacity:.8;
+}
+#content .viewer-result-day .match-meta b{font-size:17px;margin:0;font-variant-numeric:tabular-nums}
+#content .viewer-result-day .viewer-results-table>h3{margin:0 0 8px}
+@media(max-width:600px){
+ html body #content :is(.viewer-result-day,.refined-schedule)>h2.matchday-summary{
+  margin:12px 0 10px;gap:7px;font-size:18px;
+ }
+ html body #content h2.matchday-summary em,
+ html body #content :is(.refined-schedule,.viewer-result-day)>h2.matchday-summary small{font-size:12px}
+}
+
+#content .cut-summary{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+ margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:9px;
+ font-size:14px;background:color-mix(in srgb,#659270 10%,transparent);
+}
+#content .cut-summary b{font-size:16px;font-variant-numeric:tabular-nums}
+#content .cut-summary small{margin-left:14px;font-size:12px}
+#content .cut-summary #gap-mode{background:var(--theme-surface,#fffdf8);color:var(--ink);border:1px solid var(--line);border-radius:7px;font-size:13px;min-height:36px;padding:5px 10px}
+#content .ranking-table tbody tr.in-range{background:rgba(89,144,102,.065)}
+#content .ranking-table tbody tr.at-cut{background:rgba(89,144,102,.15)}
+#content .ranking-table tbody tr.qualification-divider{background:color-mix(in srgb,#b99b5e 16%,var(--theme-surface,#fffdf8));border-top:2px solid #a48a53}
+#content .ranking-table tbody tr.qualification-divider td{padding:9px 14px;color:var(--ink);font-size:13px;text-align:left;white-space:nowrap}
+#content .ranking-table tbody tr.qualification-divider b{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ #content .cut-summary{margin:8px 0;padding:7px 8px;font-size:12px}
+ #content .cut-summary b{font-size:14px}
+ #content .cut-summary small{display:block;margin:3px 0 0;font-size:11px}
+ #content .cut-summary #gap-mode{font-size:12px;padding:5px 7px}
+ #content .ranking-table:not(.ranking-expanded) tbody tr.qualification-divider{display:block;padding:0}
+ #content .ranking-table:not(.ranking-expanded) tbody tr.qualification-divider td{padding:8px 12px}
+}
+@media(min-width:641px){
+ #content .ranking-table tbody tr.in-range [data-column="0"]{box-shadow:inset 0 0 0 100vmax rgba(89,144,102,.065)}
+ #content .ranking-table tbody tr.at-cut [data-column="0"]{box-shadow:inset 0 0 0 100vmax rgba(89,144,102,.15)}
+}
+
+#content .follow-panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#content .follow-panel:has(.follow-grid){display:block;margin:0 0 20px}
+#content .follow-panel .section-head{display:flex;justify-content:space-between;align-items:center}
+#content .follow-action,.follow-picker header button{
+ font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--theme-surface,#fffdf8);
+ border:1px solid var(--line);border-radius:20px;padding:6px 14px;min-height:36px;cursor:pointer
+}
+#content .follow-action:hover,.follow-picker button:hover{background:color-mix(in srgb,#b59955 14%,transparent)}
+.follow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+#content .follow-card{padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(110deg,#b5995517,transparent),var(--theme-surface,#fffdf8);font-size:13px;line-height:1.7}
+#content .follow-card a,.follow-picker button{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;color:inherit}
+#content .follow-card strong{font-size:16px}
+#content .follow-card div{margin:5px 0;font-variant-numeric:tabular-nums}
+#content .follow-card .follow-match{color:var(--red,#963727);width:fit-content}
+#content .follow-card a:hover{text-decoration:underline}
+#content .follow-panel .team-mark{width:30px;height:30px;flex:none}
+#content .follow-picker{margin:auto;width:min(420px,92vw);max-height:85dvh;padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--theme-surface,#fffdf8)}
+.follow-picker::backdrop{background:#131f1c66}
+.follow-picker header{display:flex;justify-content:space-between;align-items:center}
+.follow-picker small{display:block;margin:8px 0;font-size:12px}
+.follow-picker>div{overflow:auto;max-height:calc(85dvh - 124px)}
+.follow-picker div button{width:100%;padding:9px 4px;text-align:left;font:inherit;font-size:14px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer}
+.follow-picker b{margin-left:auto;font-size:21px;color:#987222}
+.follow-panel>small:empty,.follow-panel .section-head>small:empty{display:none}
+#content .search-toolbar .follow-panel{margin:0;flex:none}
+#content .search-toolbar .follow-action{padding:0;width:36px;font-size:21px;border:0;border-radius:8px;color:#977229;background:transparent}
+@media(min-width:760px){
+ #content .follow-card:only-child{display:flex;align-items:center;gap:24px}
+ #content .follow-card:only-child .follow-match{margin-left:auto}
+}
+@media(max-width:759px){
+ #content .follow-grid{grid-auto-flow:column;grid-auto-columns:90%;grid-template-columns:none;overflow:auto;scroll-snap-type:x proximity}
+ #content .follow-grid:has(:only-child.follow-card){grid-auto-columns:100%}
+ #content .follow-card{scroll-snap-align:start}
+}
+
+/* Public interactions — keep hit areas and table geometry stable. */
+html body #content [data-fixture-id][data-bound] .fixture-view-toggle{
+ opacity:1;color:var(--green,#325c49)!important;background:var(--theme-surface,#fffdf8)!important;
+ box-shadow:inset 0 0 0 1px var(--line);border-radius:7px;width:32px!important;
+ min-height:28px!important;font-size:17px!important;cursor:pointer
+}
+html body #content :is([data-fixture-id],[data-result-card],.follow-picker button,.viewer-date-jump button,.follow-action,#gap-mode):focus-visible{
+ outline:2px solid var(--green,#325c49);outline-offset:-3px
+}
+#content .follow-picker button[aria-pressed=true]{background:color-mix(in srgb,#be9536 11%,transparent);border-radius:7px}
+#content .follow-picker button b{display:inline-block}
+@media(hover:hover) and (pointer:fine){
+ html body #content [data-fixture-id][data-bound]:hover .fixture-view-toggle,
+ #content .viewer-date-window button[aria-pressed=false]:hover,#content #gap-mode:hover{
+  box-shadow:inset 0 0 0 1px var(--green,#325c49)
+ }
+ #content .follow-card:hover,#content .viewer-result:hover{box-shadow:0 4px 14px #453a2921;border-color:#bcab8e}
+}
+@keyframes viewer-star{from{transform:scale(.8)}55%{transform:scale(1.24)}to{transform:scale(1)}}
+@keyframes viewer-picker{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ #content :is(.viewer-date-jump button,.fixture-view-toggle,.follow-action,.follow-picker button,#gap-mode){
+  transition:background-color .15s,color .15s,box-shadow .15s,scale .1s
+ }
+ #content :is(.viewer-date-jump button,.fixture-view-toggle,.follow-action,#gap-mode):active{scale:.96}
+ #content .follow-picker[open]{animation:viewer-picker .18s ease-out}
+ #content .follow-picker button.just-followed b{animation:viewer-star .22s ease-out}
+ #content :is(.follow-card,.viewer-result){transition:box-shadow .16s,border-color .16s}
+}
+#content .viewer-result:hover{transform:none}
+@media(prefers-reduced-motion:reduce){
+ #content :is(.match-card,.follow-picker,.viewer-date-window,.fixture-view-toggle){animation:none;transition:none;scroll-behavior:auto}
+}

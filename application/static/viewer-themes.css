@@ -839,3 +839,31 @@ html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>
 }
 html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2 small{color:var(--folio-ink)}
 html[data-viewer-theme]:not([data-viewer-theme=ink]) #content .refined-schedule>h2 em{color:var(--folio-accent)}
+
+/* Management header uses a dark background even in the default light theme. */
+html body .manage-header .theme-switch > .theme-trigger {
+  color:var(--ink)!important;
+  border:1px solid color-mix(in srgb,currentColor 50%,transparent)!important;
+  border-radius:8px;
+  opacity:1;
+  background:transparent!important;
+  font-size:13px;
+  line-height:20px;
+  padding:8px 10px;
+}
+html[data-viewer-theme=ink] body .manage-header .theme-switch > .theme-trigger {
+  color:#fffaf0!important;
+}
+html body .manage-header .theme-switch > .theme-trigger:is(:hover,[aria-expanded=true]) {
+  background:color-mix(in srgb,currentColor 12%,transparent)!important;
+}
+html body .manage-header .theme-switch > .theme-trigger:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+.manage-header .theme-short {display:none}
+@media(max-width:900px){
+  .manage-header .theme-current {display:none}
+  .manage-header .theme-short {display:inline}
+  html body .manage-header .theme-switch > .theme-trigger {padding-inline:8px}
+}

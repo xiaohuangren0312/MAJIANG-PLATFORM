@@ -22,12 +22,66 @@ function choices(id,items,key){
 function changeStage(){choices('entries',stage()?.entries||[],'id');choices('tables',stage()?.tables||[],'number')}
 for(const s of stages)$('stage').add(new Option(s.name,s.id));
 $('stage').onchange=changeStage;changeStage();
+const currentDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+let month=currentDay.slice(0,7);
+const timeSlots=()=>[...new Set($('times').value.trim().split(/[\s,，、]+/))];
+function updatePlan(){
+ const times=timeSlots(),tables=chosen('tables').length;
+ const valid=times.every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t));
+ $('plan-count').textContent=chosen('entries').length+' 支队伍 · '+tables+' 桌 · '+(valid?'预计 '+days.size*tables*times.length+' 场半庄':'请检查开赛时间');
+}
+function calendar(){
+ const grid=$('month-grid'),[year,num]=month.split('-').map(Number);
+ const offset=(new Date(year,num-1,1).getDay()+6)%7;
+ const dates=Array.from({length:new Date(year,num,0).getDate()},(_,i)=>month+'-'+String(i+1).padStart(2,'0'));
+ const weekday=i=>(offset+i)%7;
+ $('month-name').textContent=year+' 年 '+num+' 月';
+ const focused=grid.contains(document.activeElement)?document.activeElement.dataset.key:null;
+ grid.replaceChildren();
+ function toggle(key,label,items,description){
+  const b=el('button',label),all=items.every(d=>days.has(d));
+  b.type='button';b.dataset.key=key;b.setAttribute('aria-label',description);
+  b.setAttribute('aria-pressed',String(all));
+  b.onclick=()=>{for(const d of items)all?days.delete(d):days.add(d);paintDays()};
+  grid.append(b);return b;
+ }
+ [...'一二三四五六日'].forEach((name,i)=>{
+  toggle('week'+i,name,dates.filter((d,j)=>weekday(j)===i),'本月全部周'+name).className='weekday';
+ });
+ dates.forEach((d,i)=>{
+  const b=toggle(d,i+1,[d],d+' 周'+'一二三四五六日'[weekday(i)]);
+  if(!i)b.style.gridColumnStart=offset+1;
+  if(d===currentDay)b.setAttribute('aria-current','date');
+ });
+ if(focused)grid.querySelector('[data-key="'+focused+'"]')?.focus({preventScroll:true});
+ $('day-count').textContent='已选 '+days.size+' 个比赛日';
+ $('clear-days').disabled=!days.size;
+ $('clear-month').disabled=!dates.some(d=>days.has(d));
+ $('clear-month').onclick=()=>{dates.forEach(d=>days.delete(d));paintDays()};
+ $('weekends').onclick=()=>{dates.forEach((d,i)=>{if(weekday(i)>=5)days.add(d)});paintDays()};
+ updatePlan();
+}
 function paintDays(){
+ if(!personal)calendar();
  $('days').replaceChildren();
  for(const d of [...days].sort()){const b=el('button',d+' ×');b.onclick=()=>{days.delete(d);paintDays()};$('days').append(b)}
 }
-function addDate(){if($('date').value){if(personal)days.clear();days.add($('date').value);$('date').value='';paintDays()}}
+function addDate(){if($('date').value){if(personal)days.clear();days.add($('date').value);month=$('date').value.slice(0,7);$('date').value='';paintDays()}}
 $('addDate').onclick=addDate;
+if(!personal){
+ for(const [id,delta] of [['prev-month',-1],['next-month',1]]){
+  $(id).onclick=()=>{
+   const [y,m]=month.split('-').map(Number);
+   const next=new Date(Date.UTC(y,m-1+delta,1));
+   if(next.getUTCFullYear()>=1000&&next.getUTCFullYear()<=9999)month=next.toISOString().slice(0,7);
+   calendar();
+  };
+ }
+ $('clear-days').onclick=()=>{days.clear();$('date').value='';paintDays()};
+ for(const id of ['stage','entries','tables'])$(id).addEventListener('change',updatePlan);
+ $('times').addEventListener('input',updatePlan);
+ paintDays();
+}
 async function request(data,blob=false){
  const response=await fetch(location.pathname,{method:'POST',headers:{'X-CSRFToken':csrf},body:data});
  if(!response.ok){const body=await response.json().catch(()=>({}));throw Error(body.error||'请求失败，请重试')}
@@ -38,11 +92,11 @@ async function run(fn,output=$('message')){
  try{await fn()}catch(e){output.textContent=e.message}finally{main.inert=false;busy=false}
 }
 $('prepare').onclick=()=>run(async()=>{
- addDate();const s=stage(),times=[...new Set($('times').value.trim().split(/[\s,，、]+/))];
+ addDate();const s=stage(),times=timeSlots();
  const ids=chosen('entries'),tables=chosen('tables');
  if(!s||ids.length<4||!days.size||!tables.length||!times.every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))throw Error('请选择至少四名参赛方、比赛日、比赛用桌，并填写 HH:MM 格式的时间。');
  const data=new FormData();data.set('ajax','1');data.set('mode','template');data.set('stage',s.id);
- for(const [k,list] of Object.entries({entries:ids,tables,days:[...days],times}))for(const v of list)data.append(k,v);
+ for(const [k,list] of Object.entries({entries:ids,tables,days:[...days].sort(),times}))for(const v of list)data.append(k,v);
  workbook=await request(data,true);
  $('file-name').textContent=main.querySelector('small').textContent.split(' / ')[0]+' · '+s.name+'排程.xlsx';
  $('file-size').textContent='Excel 文件 · '+Math.ceil(workbook.size/1024)+' KB';

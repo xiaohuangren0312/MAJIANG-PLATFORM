@@ -1,0 +1,40 @@
+<style>
+#match-calendar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin:6px 0}
+#match-calendar .month-board,#match-calendar .day-basket{padding:14px;border-radius:12px;border:1px solid var(--line,#ded9cc);min-width:0;background:var(--theme-surface,#fffdf8)}
+#match-calendar .month-top,#match-calendar .day-tools{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#match-calendar button{padding:4px 8px;min-width:0;min-height:34px;height:auto;margin:0;border-radius:7px;font-size:13px;line-height:1.4}
+#match-calendar .month-top button{font-size:21px;width:38px;line-height:24px}
+#match-calendar .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+#match-calendar .month-grid button{padding:0;min-height:36px;border:1px solid transparent!important;background:transparent!important;color:inherit!important;font-variant-numeric:tabular-nums}
+#match-calendar .month-grid .weekday{font-size:12px;background:color-mix(in srgb,currentColor 5%,transparent)!important}
+#match-calendar .month-grid button[aria-current=date]{border-color:currentColor!important}
+#match-calendar .month-grid button[aria-pressed=true]{background:#285942!important;color:white!important}
+#match-calendar .month-grid .weekday[aria-pressed=true]{background:#e0ecdf!important;color:#234936!important}
+#match-calendar button:focus-visible,#match-calendar .month-grid button:hover{outline:2px solid currentColor;outline-offset:-2px}
+#match-calendar .day-tools small{font-size:12px}
+#match-calendar #days{display:flex;flex-wrap:wrap;gap:6px;max-height:204px;overflow:auto;margin:10px 0}
+#match-calendar #days button{background:color-mix(in srgb,currentColor 6%,transparent)!important;color:inherit!important;border:none!important}
+#match-calendar #days:empty:after{content:'点选日期，或点星期列批量选择';font-size:13px;padding:10px 0}
+#match-calendar .date-entry{display:flex;gap:6px;margin:10px 0 0}
+#match-calendar #date{min-width:0;flex:1;width:0;font-size:14px}
+#match-calendar #plan-count{font-size:13px;line-height:1.8;border-top:1px solid var(--line,#ded9cc);padding-top:8px}
+@media(max-width:760px){
+ #match-calendar{grid-template-columns:minmax(0,1fr);gap:10px}
+ #match-calendar .month-board,#match-calendar .day-basket{padding:8px}
+ #match-calendar .month-grid{gap:2px}
+ #match-calendar .day-tools{flex-wrap:wrap}
+}
+</style>
+<div id="match-calendar">
+ <div class="month-board">
+  <div class="month-top"><button type="button" id="prev-month" aria-label="上个月">‹</button><strong id="month-name" aria-live="polite"></strong><button type="button" id="next-month" aria-label="下个月">›</button></div>
+  <div class="month-grid" id="month-grid"></div>
+  <div class="day-tools"><small>点星期选整列</small><button type="button" id="weekends">选本月周末</button><button type="button" id="clear-month">清本月</button></div>
+ </div>
+ <div class="day-basket">
+  <div class="day-tools"><strong id="day-count" aria-live="polite"></strong><button type="button" id="clear-days">清空全部</button></div>
+  <div id="days" class="choices"></div>
+  <div id="plan-count"></div>
+  <div class="date-entry"><input type="date" id="date" aria-label="单独添加比赛日"><button type="button" id="addDate">添加比赛日</button></div>
+ </div>
+</div>

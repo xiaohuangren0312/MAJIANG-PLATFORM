@@ -323,7 +323,7 @@ def asset(request,name):
     response['Cache-Control']='no-cache';return response
 
 @require_GET
-def index(request):return render(request,'public.html')
+def index(request):return render(request,'public.html',{'preview_result_baseline':settings.ENV_ROOT.name == 'dev'})
 
 @require_GET
 def health(request):

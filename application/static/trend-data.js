@@ -60,6 +60,14 @@ function teamBoardContext(t,requested='live',requestedMetric){
    if(row){eliminated.push({...row,stageId:id,stageName:t.stages.find(s=>s.id===id).name});break;}
   }
  }
+ // Later stages outrank earlier ones. Equal totals tie only within a stage.
+ eliminated.sort((a,b)=>ids.indexOf(b.stageId)-ids.indexOf(a.stageId)||b.total-a.total||
+  (a.name||a.id).localeCompare(b.name||b.id,'zh-CN'));
+ eliminated.forEach((row,i)=>{
+  const previous=eliminated[i-1];
+  row.displayRank=previous&&previous.stageId===row.stageId&&previous.total===row.total
+   ?previous.displayRank:rows.length+i+1;
+ });
  const finished=Boolean(t.archived||(t.historical&&current===ids.at(-1)&&(t.schedule||[]).length&&(t.schedule||[]).every(m=>m.state==='completed'||m.state==='cancelled')));
  return {stage,metric,rows,live,eliminated,finished};
 }

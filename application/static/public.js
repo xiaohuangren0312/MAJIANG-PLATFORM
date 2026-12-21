@@ -172,7 +172,7 @@ function board(){const kind=route==='teams'?'team':'player';if(kind==='team'&&to
    });
   };
  }else toggle?.remove();
- if(teamContext?.live&&teamContext.eliminated.length)$('content').insertAdjacentHTML('beforeend',`<section class="card table-scroll" style="padding:18px" id="eliminated-teams"><h2>已止步队伍</h2><p>止步阶段及积分</p><table><tr><th>队伍</th><th>止步阶段</th><th>阶段结算积分</th></tr>${teamContext.eliminated.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.stageName)}</td><td class="${cl(r.total)}">${fmt(r.total)}</td></tr>`).join('')}</table></section>`);
+ if(teamContext?.live&&teamContext.eliminated.length)$('content').insertAdjacentHTML('beforeend',`<section class="card table-scroll" style="padding:18px" id="eliminated-teams"><h2>已止步队伍</h2><table><thead><tr><th scope="col">排名</th><th scope="col">队伍</th><th scope="col">止步阶段</th><th scope="col">阶段结算积分</th></tr></thead><tbody>${teamContext.eliminated.map(r=>`<tr><td>${r.displayRank}</td><td>${esc(r.name)}</td><td>${esc(r.stageName)}</td><td class="${cl(r.total)}">${fmt(r.total)}</td></tr>`).join('')}</tbody></table></section>`);
  document.querySelectorAll('[data-trend-id]').forEach(b=>b.onclick=()=>openScoreTrend(b.dataset.trendKind,b.dataset.trendId,selected));
  if($('all-team-trend'))$('all-team-trend').onclick=()=>openTeamTrend(selected,metric);
  $('apply').onclick=()=>{const n=Number($('min')?.value||0);if(!Number.isInteger(n)||n<0){$('filter-message').textContent='最少场数应为非负整数';return}navigate(route,{stage:(teamContext?.live||(kind==='player'&&playerLive))?'live':selected,metric:'competitive',sort:$('sort')?.value||'total',min:n,search:$('search').value.trim(),team:$('team')?.value||''})};$('reset').onclick=()=>navigate(route);bindStages();

@@ -11,3 +11,13 @@ assert.equal(scoreSeries(t,'team','b',live.stage,live.metric).total,9);
 assert.equal(context({...t,archived:true}).finished,true);assert.equal(live.finished,false);
 const pending=structuredClone(t);pending.results=[];pending.statistics.f.competitive.team[0]={id:'a',carry:137,total:137,games:0};assert.equal(context(pending).rows[0].total,137);
 assert.equal(JSON.stringify(t),before);console.log('Live standings: actual override/negative carry, penalties, eliminated separation, pre-play carry, cumulative mode, finished state and source immutability passed');
+
+const finals=structuredClone(t);
+finals.teams.push({id:'d'},{id:'e'},{id:'f'},{id:'g'});
+finals.stages.splice(1,0,{id:'semi',name:'半决赛'});
+finals.statistics.semi={competitive:{team:[{id:'d',total:-200},{id:'e',total:-10},{id:'f',total:-10}]}};
+finals.statistics.r.competitive.team.push({id:'d',total:900},{id:'g',total:-200});
+const snapshot=JSON.stringify(finals);
+assert.deepEqual(context(finals).eliminated.map(r=>[r.id,r.displayRank]),[['e',3],['f',3],['d',5],['c',6],['g',7]]);
+assert.deepEqual(context(finals,'semi').eliminated,[]);
+assert.equal(JSON.stringify(finals),snapshot);

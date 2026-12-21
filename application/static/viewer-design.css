@@ -608,3 +608,18 @@ html body #content :is([data-fixture-id],[data-result-card],.follow-picker butto
 @media(prefers-reduced-motion:reduce){
  #content :is(.match-card,.follow-picker,.viewer-date-window,.fixture-view-toggle){animation:none;transition:none;scroll-behavior:auto}
 }
+
+#eliminated-teams table{width:100%;min-width:0;margin-top:12px;table-layout:fixed}
+#eliminated-teams :is(th,td){padding:12px 8px;text-align:left;overflow-wrap:anywhere}
+#eliminated-teams :is(th,td):first-child{width:60px;text-align:center}
+#content #eliminated-teams tbody td:nth-child(2){white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#eliminated-teams td:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+#eliminated-teams :is(th,td):nth-child(3){width:22%}
+#eliminated-teams :is(th,td):last-child{width:132px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ #content #eliminated-teams{padding:12px!important}
+ #eliminated-teams :is(th,td){padding:10px 3px;font-size:12px}
+ #eliminated-teams :is(th,td):first-child{width:34px}
+ #eliminated-teams :is(th,td):nth-child(3){width:54px}
+ #eliminated-teams :is(th,td):last-child{width:80px}
+}

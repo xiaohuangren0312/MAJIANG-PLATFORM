@@ -28,3 +28,15 @@ html body #content .ranking-table .identity small{font-weight:400}
 @media(max-width:700px){
  html body #content .ranking-table td.points-large{font-size:20px!important}
 }
+@container(max-width:360px){
+ html body #content .viewer-spotlight-person{grid-template-columns:minmax(0,1fr)}
+ html body #content .viewer-spotlight-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html body #content .viewer-spotlight-stats .spotlight-placements{padding-inline-start:0;border:0}
+ html body #content .viewer-spotlight-stats .spotlight-placements strong{font-size:18px}
+}
+@media(max-width:360px){
+ html body #mobile-nav{gap:2px;padding-inline:4px}
+ html body #mobile-nav a{min-width:0;padding-inline:2px}
+ html body #content .viewer-result .result-name-line:has(.result-yakuman-badge){gap:3px;padding-right:3px}
+ html body #content .viewer-result .result-yakuman-badge{padding-inline:7px;flex:0 1 auto}
+}

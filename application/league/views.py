@@ -306,9 +306,23 @@ def event_detail(request,id):
     return JsonResponse({'revision':e.revision+1})
 
 @require_GET
+def font_asset(request, name):
+    folder = settings.BASE_DIR / 'static' / 'fonts'
+    content_types = {'faces.css': 'text/css; charset=utf-8', 'inter-LICENSE.txt': 'text/plain',
+                     'noto-sans-sc-LICENSE.txt': 'text/plain'}
+    content_type = content_types.get(name)
+    if name.endswith('.woff2') and name.startswith(('inter-', 'noto-sans-sc-')):
+        content_type = 'font/woff2'
+    if not content_type or Path(name).name != name or not (folder / name).is_file():
+        raise Http404
+    response = FileResponse((folder / name).open('rb'), content_type=content_type)
+    response['Cache-Control'] = 'public, max-age=31536000, immutable'
+    return response
+
+@require_GET
 def asset(request,name):
     # Deliberate allowlist; no directory traversal or app source exposure.
-    require_names={'password-visibility.js','viewer-themes.js','viewer-themes.css','event-tables.js','manager-improvements.js','manager-improvements.css','viewer-design.js','viewer-design.css','coach-navigation.js','manager-workspace.js','manager-workspace.css','manager-resources.js','manager-resources.css','coach-studio.css','daily-poster-renderer.js','daily-posters.js','posters.js','posters.css','coach-profile.js','coach-lineups.js','manager-controls.js','pairing.js','lifecycle.js','public.js','trend-data.js','public.css','history-ui.js','ink-ivory.css','red-white.css','manager.js','manager.css','roster.js','match-editor.js','access.js','history-review.js','history-editor.js'}
+    require_names={'typography.css','password-visibility.js','viewer-themes.js','viewer-themes.css','event-tables.js','manager-improvements.js','manager-improvements.css','viewer-design.js','viewer-design.css','coach-navigation.js','manager-workspace.js','manager-workspace.css','manager-resources.js','manager-resources.css','coach-studio.css','daily-poster-renderer.js','daily-posters.js','posters.js','posters.css','coach-profile.js','coach-lineups.js','manager-controls.js','pairing.js','lifecycle.js','public.js','trend-data.js','public.css','history-ui.js','ink-ivory.css','red-white.css','manager.js','manager.css','roster.js','match-editor.js','access.js','history-review.js','history-editor.js'}
     require_names.update({'error-banner.js','error-banner.css','highlights.js','highlights-manager.js','highlights.css','feature-dashboard.js','batch-schedule.js','batch-schedule.css'})
     require_names.update({'schedule-wizard.js','bulma-o-steps-1.1.0.css'})
     if name in {'history-editor.js','history-review.js','history-backfill.js'}:

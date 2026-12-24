@@ -40,3 +40,5 @@ if settings.ENV_ROOT.name == 'dev':
     from django.views.generic import TemplateView
     from django.views.decorators.clickjacking import xframe_options_sameorigin
     urlpatterns += [path('manage/ui-baseline/', xframe_options_sameorigin(TemplateView.as_view(template_name='ui_baseline.html')))]
+
+urlpatterns += [path("assets/fonts/5.3.2/<str:name>", views.font_asset)]

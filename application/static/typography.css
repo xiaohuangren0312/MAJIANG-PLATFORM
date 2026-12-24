@@ -1,0 +1,30 @@
+/* UI typography. The display faces on ink artwork, wordmarks and posters stay independent. */
+:root{
+ --ui-type:"Inter Variable","Noto Sans SC","Noto Sans SC Variable","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html body :is(main,aside,nav,footer,section,article,dialog,form,fieldset,table,thead,tbody,th,td,ul,li,div,p,span,em,strong,small,b,a,label,button,input,select,option,textarea,summary,legend,dt,dd,output,time):not(:where(
+ .brand,.manage-brand,.coach-brand,.event-banner-seal,.site-footer>strong,body>header>strong,.draft-title-main,.draft-title-season,
+ .brand *,.manage-brand *,.coach-brand *,svg *,pre *,code *,h1 *,h2 *,h3 *,
+ .poster-preview,.poster-preview *,.workspace-score-wind
+)){
+ font-family:var(--ui-type)!important;
+ font-variant-numeric:tabular-nums;
+}
+html:not([data-viewer-theme=ink]) body :is(h1,h2,h3,h4,h5,h6),
+html body #content .feature-dashboard .feature-groups h2,
+html body :is(dialog,.feature-dashboard .feature-groups) :is(h2,h3){
+ font-family:var(--ui-type)!important;
+}
+html body #content .feature-dashboard .feature-copy strong{font-weight:600!important;font-size:15px!important}
+html body #content .feature-dashboard .feature-copy small{font-size:13px!important;font-weight:400!important}
+html body #content .feature-dashboard h1{font-size:26px!important}
+html:not([data-viewer-theme=ink]) body #content .feature-dashboard h1{font-weight:700!important}
+html body #content .feature-dashboard h2{font-weight:600!important;font-size:19px!important}
+html body #content .ranking-table tbody td{font-weight:500}
+html body #content .ranking-table .identity strong{font-weight:600!important}
+html body #content .ranking-table td.points-large{font-size:16px!important;font-weight:700!important;letter-spacing:-.02em}
+html body #content .ranking-table thead th{font-size:13px;font-weight:500}
+html body #content .ranking-table .identity small{font-weight:400}
+@media(max-width:700px){
+ html body #content .ranking-table td.points-large{font-size:20px!important}
+}

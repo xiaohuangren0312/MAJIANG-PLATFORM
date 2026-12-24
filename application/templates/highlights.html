@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>赛事名场面 · {{ event.name }}</title>
 <link rel="stylesheet" href="/assets/manager.css"><link rel="stylesheet" href="/assets/viewer-themes.css?v=portal-review">
-<link rel="stylesheet" href="/assets/highlights.css?v=media-paper"><script src="/assets/viewer-themes.js"></script></head>
+<link rel="stylesheet" href="/assets/highlights.css?v=media-paper"><script src="/assets/viewer-themes.js"></script>{% include 'typography.html' %}</head>
 <body class="management-page"><header class="manage-header"><strong>{{ event.name }}</strong>
 <a href="/manage/?event={{ event.pk }}">返回赛事管理</a>{% include "account-identity.html" %}</header>
 <main class="highlight-manager" data-event="{{ event.pk }}">

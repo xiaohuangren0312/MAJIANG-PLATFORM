@@ -169,7 +169,7 @@ function refineViewerDesign(){
    heading.classList.add('matchday-summary');
    heading.innerHTML=`<span>${esc(m.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,mo,d)=>y+'年'+Number(mo)+'月'+Number(d)+'日'))}</span><em>${esc(weekday)}</em><small>共 ${count} 场半庄</small>`;
   }
-  if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(m.date.slice(5).replace('-','.'))}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(m.date===activeDate));b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else {viewerScheduleDates.set(scheduleKey,m.date);showScheduleDay(m.date)}revealViewerChange(group)};window.append(b)});
+  if(dateButtons.has(m.date))return;dateButtons.add(m.date);b.innerHTML=`<strong>${esc(Number(m.date.slice(5,7))+'月'+Number(m.date.slice(8))+'日')}</strong><small>${esc(weekday)}</small>`;b.setAttribute('aria-pressed',String(m.date===activeDate));b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;window.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(route==='results')showResultDay(m.date);else {viewerScheduleDates.set(scheduleKey,m.date);showScheduleDay(m.date)}revealViewerChange(group)};window.append(b)});
  [-1,1].forEach(dir=>{const b=document.createElement('button');b.type='button';b.className='viewer-date-arrow';b.textContent=dir<0?'‹':'›';b.setAttribute('aria-label',dir<0?'查看更早比赛日':'查看更晚比赛日');b.onclick=()=>window.scrollBy({left:dir*window.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});nav.append(b);if(dir<0)nav.append(window)});
  const filters=document.querySelector('#content .search-toolbar');if(filters)filters.before(nav);else groups[0].before(nav);
  if(route==='results')showResultDay(activeDate);else showScheduleDay(activeDate);
@@ -183,10 +183,11 @@ function refineViewerDesign(){
   window.scrollTo({left,behavior:'instant'});
  }
  function layoutDates(){
-  if(route==='results'){
-   const fits=window.scrollWidth<=window.clientWidth+1;
-   arrows.forEach(arrow=>{arrow.style.display=fits?'none':''});
-  }
+  const compact=matchMedia('(max-width:760px)').matches;
+  const available=Math.min(nav.clientWidth,compact?760:718);
+  const fits=dateButtons.size*(compact?90:110)-8<=available;
+  nav.classList.toggle('dates-fit',fits);
+  arrows.forEach(arrow=>{arrow.style.display=fits?'none':''});
   centerActiveDay();
  }
  window.addEventListener('click',e=>{
@@ -194,6 +195,7 @@ function refineViewerDesign(){
  });
  layoutDates();
  viewerDatesObserver=new ResizeObserver(layoutDates);
+ viewerDatesObserver.observe(nav);
  viewerDatesObserver.observe(window);
  viewerDatesObserver.observe(window.querySelector('button')||nav);
 }

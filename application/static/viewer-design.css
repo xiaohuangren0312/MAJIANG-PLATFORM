@@ -353,23 +353,16 @@ html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) .spotlight-placem
 }
 
 /* Schedule navigation shows seven 94px dates with six 10px gaps on desktop. */
-body[data-public-page=schedule] .viewer-date-window {
-  box-sizing: content-box;
-  max-width: 718px;
-  min-width: 0;
+#content .viewer-date-window{min-width:0;max-width:718px;gap:8px;box-sizing:border-box;padding:0}
+#content .viewer-date-window button{min-width:102px;box-sizing:border-box;white-space:nowrap;padding-inline:5px}
+#content .viewer-date-jump.dates-fit .viewer-date-window{width:100%}
+#content .viewer-date-jump.dates-fit .viewer-date-window button{flex:1 1 0}
+@media(max-width:760px){
+ #content .viewer-date-jump{width:100%;margin:9px 0}
+ #content .viewer-date-window button{min-width:82px;height:54px}
+ #content .viewer-date-window button strong{font-size:16px;line-height:20px;font-weight:600}
+ #content .viewer-date-window button small{font-size:11px;line-height:16px;margin-top:2px}
 }
-@media (max-width: 760px) {
-  body[data-public-page=schedule] .viewer-date-window {
-    max-width: 282px;
-  }
-  body[data-public-page=schedule] .viewer-date-window > button {
-    box-sizing: border-box;
-    min-width: 0;
-    flex: 0 0 calc((100% - 18px) / 4);
-    padding-inline: 2px;
-  }
-}
-
 
 /* Let the rank fill the grid row while keeping the score content inset. */
 #content .viewer-result .viewer-score-row {
@@ -622,4 +615,35 @@ html body #content :is([data-fixture-id],[data-result-card],.follow-picker butto
  #eliminated-teams :is(th,td):first-child{width:34px}
  #eliminated-teams :is(th,td):nth-child(3){width:54px}
  #eliminated-teams :is(th,td):last-child{width:80px}
+}
+
+#content .final-progress{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:9px 0 10px;padding:11px 12px;border:1px solid #dbc9a8;border-radius:10px;
+ background:linear-gradient(110deg,#fbf1d9,#fffaf0);color:#6e5733;font-size:12px;line-height:1.6
+}
+#content .final-progress b{font-size:15px;font-weight:650;color:#503917}
+#content .final-progress span:last-child{text-align:right;max-width:58%;overflow-wrap:anywhere}
+#content .final-progress em{font-size:17px;font-weight:700;font-style:normal}
+#content .search-count{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:16px 1px 10px}
+#content .search-count b{font-size:14px;color:var(--ink)}
+#content .stopped-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:16px}
+#content .ranking-table+.stopped-grid{margin-top:16px}
+#content .stopped-card{background:var(--theme-surface,#fffdf8);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:560px}
+#content .stopped-card .team-mark{width:40px;height:40px;flex:none;object-fit:contain}
+#content .stopped-top{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650;overflow-wrap:anywhere}
+#content .stopped-top mark{color:#a43a29;background:#f8e5de;border-radius:3px}
+#content .stopped-top small{margin-left:auto;white-space:nowrap;color:#7d6040;font-size:12px;background:#f4ebdc;padding:3px 9px;border-radius:6px;font-weight:500}
+#content .stopped-meta{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:5px;margin:15px 0;border-block:1px solid var(--line);padding:12px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#content .stopped-meta b{display:block;font-size:17px;margin-top:4px}
+#content .stopped-meta span:not(:last-child) b{color:var(--ink)}
+#content .stopped-meta span:last-child{text-align:right}
+#content .stopped-links{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--red,#973627);font-weight:500}
+#content .stopped-links a{color:inherit}
+#content .stopped-links a:last-child{white-space:nowrap}
+#content .ranking-table tbody tr.qualification-divider td{text-align:center}
+@media(max-width:360px){
+ #content .stopped-card{padding:12px}
+ #content .stopped-meta b{font-size:15px}
+ #content .ranking-table tbody tr.qualification-divider td{white-space:normal}
 }

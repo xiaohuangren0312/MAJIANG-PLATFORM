@@ -132,6 +132,37 @@ function schedule(){
  addFilterFeedback(rows.filter(m=>m.date.startsWith(month)).length,'场对局');bindQuery(false);const move=i=>navigate('schedule',{...Object.fromEntries(params),month:months[i]});$('month-prev').onclick=()=>move(index-1);$('month-next').onclick=()=>move(index+1);$('schedule-month').onchange=e=>navigate('schedule',{...Object.fromEntries(params),month:e.target.value});$('toggle-schedule-filters').onclick=()=>{const panel=$('schedule-filter-panel');panel.hidden=!panel.hidden;$('toggle-schedule-filters').setAttribute('aria-expanded',String(!panel.hidden))};if(['from','to','search','state'].some(k=>params.get(k))){$('schedule-filter-panel').hidden=false;$('toggle-schedule-filters').setAttribute('aria-expanded','true')}
 }
 
+function finalBanner(progress){
+ if(!progress)return '';
+ const {played,total,ended,gap,leader}=progress;
+ const status=ended?'决赛已结束':played?'决赛进行中':'决赛未开始';
+ const note=total?'已赛 '+played+' / '+total+' 半庄':'赛程待公布';
+ const detail=gap===null?'':gap===0?'并列第一':ended?'积分第一<br><em>'+esc(leader)+'</em>':'榜首领先第二名<br><em>'+(gap/10).toFixed(1)+'</em> PT';
+ return `<div class="final-progress"><span><b>${status}</b><br>${note}</span><span>${detail}</span></div>`;
+}
+function highlightTeamName(name,words){
+ const lower=name.toLowerCase(),hits=new Set();
+ for(const term of words){
+  const word=term.toLowerCase();
+  for(let i=lower.indexOf(word);i!==-1;i=lower.indexOf(word,i+word.length)){
+   for(let k=i;k<i+word.length;k++)hits.add(k);
+  }
+ }
+ let html='';
+ for(let i=0;i<name.length;i++){
+  if(hits.has(i)&&!hits.has(i-1))html+='<mark>';
+  html+=esc(name[i]);
+  if(hits.has(i)&&!hits.has(i+1))html+='</mark>';
+ }
+ return html;
+}
+function stoppedTeamCard(r,words){
+ return `<article class="stopped-card">
+  <div class="stopped-top">${teamMark(r.id)}<span>${highlightTeamName(r.name,words)}</span><small>已止步</small></div>
+  <div class="stopped-meta"><span>赛季排名<b>第 ${r.displayRank} 名</b></span><span>止步阶段<b>${esc(r.stageName)}</b></span><span>结算积分 PT<b class="${cl(r.total)}">${fmt(r.total)}</b></span></div>
+  <div class="stopped-links"><a href="${href('teams',{stage:r.stageId})}">查看${esc(r.stageName)}榜单</a><a href="${href('team',{id:r.id,stage:r.stageId})}">队伍详情 →</a></div>
+ </article>`;
+}
 function board(){const kind=route==='teams'?'team':'player';if(kind==='team'&&tournament.type!=='team'){$('content').innerHTML=title('个人赛事','本赛事以个人参赛，请查看个人榜。')+`<a class="button" href="${href('players')}">前往个人榜</a>`;return}
  const teamContext=kind==='team'?teamBoardContext(tournament,params.get('stage')||'live',params.get('metric')):null;
  const playerStages=tournament.stages.map(s=>s.id),playerLive=!params.get('stage')||['all','live'].includes(params.get('stage')),playerCurrent=playerStages.includes(tournament.currentStage)?tournament.currentStage:[...playerStages].reverse().find(id=>(tournament.statistics[id]?.competitive?.player||[]).length)||playerStages[0];
@@ -147,14 +178,19 @@ function board(){const kind=route==='teams'?'team':'player';if(kind==='team'&&to
   field.slice(0,qualification.count).every(r=>qualification.rows[r.id]?.qualified)&&Number.isFinite(line.total);
  const atLine=r=>hasLine&&r.total===line.total;
  const qualifyClass=r=>hasLine&&qualification.rows[r.id]?.qualified?(atLine(r)?'in-range at-cut':'in-range'):'';
+ const nextStage=tournament.stages[tournament.stages.findIndex(s=>s.id===selected)+1];
  const qualificationBoundary=(r,i)=>hasLine&&!search&&!params.get('team')&&min<=1&&i>0&&atLine(rows[i-1])&&r.total<line.total?
-  `<tr class="qualification-divider"><td colspan="${kind==='team'?10:15}"><span>晋级线 · 前 ${qualification.count} 名</span>　<b>${fmt(line.total)} PT</b></td></tr>`:'';
+  `<tr class="qualification-divider"><td colspan="${kind==='team'?10:15}"><span>前 ${qualification.count} 名晋级${esc(nextStage?.name||'')}</span>　<b>晋级线 ${fmt(line.total)} PT</b></td></tr>`:'';
  const gapText=r=>!r.games?'—':atLine(r)?'压线':fmt(r.total-line.total);
+ const words=searchWords(search);
+ const searching=teamContext?.live&&words.length>0;
+ const matchesName=r=>words.every(word=>r.name.toLowerCase().includes(word.toLowerCase()));
+ const stopped=searching?teamContext.eliminated.filter(matchesName):[];
  const summary=hasLine?`<div class="cut-summary"><span>晋级线 · 前 ${qualification.count} 名　<b>${fmt(line.total)} PT</b><small>同分并列</small></span>${kind==='team'?'<button type="button" id="gap-mode" aria-label="切换分差参照" aria-pressed="true">距晋级线 ⇄</button>':''}</div>`:'';
- const rows=stats.filter(r=>searchWords(search).every(word=>r.name.toLowerCase().includes(word.toLowerCase()))&&(!params.get('team')||(player(r.id)?.bondStages?.[selected]||player(r.id)?.teamId)===params.get('team')));
- $('content').innerHTML=title(kind==='team'?(teamContext.live?(teamContext.finished?'最终排名':'实时排行'):metric==='raw'?'队伍累计得分':'阶段实时排行'):(playerLive?(tournament.archived||tournament.historical?'个人最终排名':'个人实时排行'):'阶段个人榜'),kind==='team'?(metric==='competitive'?`${stageName(selected)}`: '未经阶段折算的净得分累计，仅作统计。'):`${stageName(selected)} · 阶段竞技分`)+stages()+`<div class="filters">${kind==='player'?`<label>排名指标<select id="sort">${opts([{id:'total',name:'总积分'},{id:'best',name:'最高终局点数'},{id:'avgRank',name:'平均顺位'},{id:'topRate',name:'头名率'},{id:'topTwo',name:'连对率'},{id:'avoidLast',name:'避四率'}],sort)}</select></label><label>至少出场<input id="min" type="number" min="0" step="1" value="${Number.isFinite(min)?min:1}"></label>${tournament.type==='team'?`<label>当前所属队伍<select id="team">${opts([{id:'',name:'全部队伍'},...tournament.teams],params.get('team')||'')}</select></label>`:''}`:''}<label>名称搜索<input id="search" placeholder="选手或队伍名" value="${esc(search)}"></label><button class="button filter-icon-button" id="apply" title="筛选" aria-label="筛选"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="filter-action-label">筛选</span></button><button class="button filter-icon-button" style="background:#e8eedf;color:var(--green)" id="reset" title="重置" aria-label="重置"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg><span class="filter-action-label">重置</span></button></div>${summary}<p class="note">${qualification&&!hasLine?`晋级线：前 ${qualification.count} 名（同分并列）`:''}</p><p class="note" id="filter-message" role="status"></p>`;
+ const rows=stats.filter(r=>matchesName(r)&&(!params.get('team')||(player(r.id)?.bondStages?.[selected]||player(r.id)?.teamId)===params.get('team')));
+ $('content').innerHTML=title(kind==='team'?(teamContext.live?(teamContext.finished?'最终排名':'实时排行'):metric==='raw'?'队伍累计得分':'阶段实时排行'):(playerLive?(tournament.archived||tournament.historical?'个人最终排名':'个人实时排行'):'阶段个人榜'),kind==='team'?(metric==='competitive'?`${stageName(selected)}`: '未经阶段折算的净得分累计，仅作统计。'):`${stageName(selected)} · 阶段竞技分`)+stages()+`<div class="filters">${kind==='player'?`<label>排名指标<select id="sort">${opts([{id:'total',name:'总积分'},{id:'best',name:'最高终局点数'},{id:'avgRank',name:'平均顺位'},{id:'topRate',name:'头名率'},{id:'topTwo',name:'连对率'},{id:'avoidLast',name:'避四率'}],sort)}</select></label><label>至少出场<input id="min" type="number" min="0" step="1" value="${Number.isFinite(min)?min:1}"></label>${tournament.type==='team'?`<label>当前所属队伍<select id="team">${opts([{id:'',name:'全部队伍'},...tournament.teams],params.get('team')||'')}</select></label>`:''}`:''}<label>名称搜索<input id="search" placeholder="选手或队伍名" value="${esc(search)}"></label><button class="button filter-icon-button" id="apply" title="筛选" aria-label="筛选"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="filter-action-label">筛选</span></button><button class="button filter-icon-button" style="background:#e8eedf;color:var(--green)" id="reset" title="重置" aria-label="重置"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg><span class="filter-action-label">重置</span></button></div>${searching?'<div class="search-count"><b>全部阶段</b><span>找到 '+(rows.length+stopped.length)+' 支队伍</span></div>'+(rows.length?summary:''):summary||finalBanner(teamContext&&finalProgress(tournament,selected))}<p class="note">${!searching&&qualification&&!hasLine?`晋级线：前 ${qualification.count} 名（同分并列）`:''}</p><p class="note" id="filter-message" role="status"></p>`;
  if(metric==='competitive'&&selected==='all')$('content').insertAdjacentHTML('beforeend',empty('请选择一个阶段查看竞技分；全赛事请使用原始累计。'));
- else if(!rows.length)$('content').insertAdjacentHTML('beforeend',empty('暂无符合条件的排名数据。'));
+ else if(!rows.length){if(!stopped.length)$('content').insertAdjacentHTML('beforeend',empty('暂无符合条件的排名数据。'))}
  else if(kind==='team')$('content').insertAdjacentHTML('beforeend',`<div class="section-head"><h2>队伍积分</h2><button class="button" id="all-team-trend">▥ 全部队伍积分走势</button></div><div class="leader-banner"><div><small>TEAM RANKING / 当前领先</small><h2>${esc(stats[0].name)}</h2></div><strong class="${cl(stats[0].total)}">${fmt(stats[0].total)} <small style="font-size:12px">pt</small></strong></div><div class="card table-scroll"><table><thead><tr><th>排名 / 队伍</th><th>积分</th><th>名次变化</th><th>最近比赛日变动</th><th id="gap-label">${hasLine?'距晋级线':'距前一名'}</th><th>距榜首</th><th>本阶段半庄<br><small>已完成 / 总数</small></th><th>罚分</th><th>带入</th></tr></thead><tbody>${rows.map((r,i)=>`${qualificationBoundary(r,i)}<tr class="${qualifyClass(r)}"><td><a class="identity" href="${href('team',{id:r.id,stage:selected})}"><span class="rank">${r.displayRank}</span>${teamMark(r.id)}<strong>${esc(r.name)} ${r.bond?'<span class="badge">羁绊</span>':''}${qualificationBadge(r)}${team(r.id)?.coach?'<small style="display:block;font-weight:normal">'+coachLabel(team(r.id))+'</small>':''}</strong></a></td><td class="num points-large ${cl(r.total)}">${fmt(r.total)}</td><td>${rankChangeLabel(rankChanges[r.id])}</td><td>${trendControl('team',r.id,selected)}</td><td class="rank-gap">${hasLine?gapText(r):r.displayRank===1?'—':(r.gap/10).toFixed(1)}</td><td>${((stats[0].total-r.total)/10).toFixed(1)}</td><td>${r.games} / ${tournament.schedule.filter(m=>(selected==='all'||m.stageId===selected)&&m.state!=='cancelled'&&m.players.some(p=>p.teamId===r.id)).length}</td><td>${fmt(r.penalty)}</td><td>${fmt(r.carry)}</td></tr>`).join('')}</tbody></table></div>`);
  else{const display=r=>sort==='total'?fmt(r.total):sort==='best'?(r.best===null?'—':r.best.toLocaleString()+' 点'):sort==='avgRank'?fixed(r.avgRank):pct(r[sort]);$('content').insertAdjacentHTML('beforeend',`<a class="leader-banner player-mobile-leader" href="${href('player',{id:rows[0].id,stage:selected})}"><div><small>PLAYER RANKING / 当前领先</small><div class="identity">${avatar(rows[0].id)}<h2>${esc(rows[0].name)}</h2></div></div><strong class="${sort==='total'?cl(rows[0].total):''}">${display(rows[0])}${sort==='total'?'<small style="font-size:12px"> PT</small>':''}</strong></a><div class="player-top">${rows.slice(0,3).map(r=>`<a class="card" href="${href('player',{id:r.id,stage:selected})}"><div class="eyebrow">RANK ${r.displayRank}</div><div class="identity">${avatar(r.id)}<h3>${esc(r.name)}</h3></div><small>${r.games} 场 · ${esc(team(player(r.id).teamId)?.name||'队伍待核对')}</small><strong class="${sort==='total'?cl(r.total):''}">${display(r)}</strong></a>`).join('')}</div><div class="card table-scroll"><table><thead><tr><th>排名 / 选手</th><th>积分</th><th>积分名次变化</th><th>上次半庄变动</th><th>带入</th><th>本阶段得分</th><th>场数</th><th title="依次为一、二、三、四位次数">顺位数</th><th>平均顺位</th><th>头名率</th><th>连对率</th><th>避四率</th><th>最高点数</th><th>役满</th></tr></thead><tbody>${rows.map((r,i)=>`${qualificationBoundary(r,i)}<tr class="${qualifyClass(r)}"><td><a href="${href('player',{id:r.id,stage:selected})}" class="identity"><span class="rank">${r.displayRank}</span>${avatar(r.id)}<strong>${esc(r.name)} ${r.bond?'<span class="badge">羁绊</span>':''}${qualificationBadge(r)}<small class="ranking-team">${esc(team(player(r.id)?.bondStages?.[selected]||player(r.id)?.teamId)?.name||'')}</small></strong></a></td><td class="num ${cl(r.total)}">${fmt(r.total)}</td><td>${rankChangeLabel(rankChanges[r.id])}</td><td>${trendControl('player',r.id,selected)}</td><td>${fmt(r.carry??0)}</td><td class="${cl(r.total-(r.carry??0))}">${fmt(r.total-(r.carry??0))}</td><td>${r.games}</td><td class="placement-counts" data-column="placements" title="依次为一、二、三、四位次数">${r.places.map(n=>Number.isInteger(n)?n:n.toFixed(2)).join('-')}</td><td>${fixed(r.avgRank)}</td><td>${pct(r.topRate)}</td><td>${pct(r.topTwo)}</td><td>${pct(r.avoidLast)}</td><td>${r.best===null?'—':r.best.toLocaleString()}</td><td>${r.yakuman===null?'未采集':r.yakuman}</td></tr>`).join('')}</tbody></table></div>`)}
  const toggle=$('gap-mode');
@@ -172,7 +208,8 @@ function board(){const kind=route==='teams'?'team':'player';if(kind==='team'&&to
    });
   };
  }else toggle?.remove();
- if(teamContext?.live&&teamContext.eliminated.length)$('content').insertAdjacentHTML('beforeend',`<section class="card table-scroll" style="padding:18px" id="eliminated-teams"><h2>已止步队伍</h2><table><thead><tr><th scope="col">排名</th><th scope="col">队伍</th><th scope="col">止步阶段</th><th scope="col">阶段结算积分</th></tr></thead><tbody>${teamContext.eliminated.map(r=>`<tr><td>${r.displayRank}</td><td>${esc(r.name)}</td><td>${esc(r.stageName)}</td><td class="${cl(r.total)}">${fmt(r.total)}</td></tr>`).join('')}</tbody></table></section>`);
+ if(stopped.length)$('content').insertAdjacentHTML('beforeend',`<div class="stopped-grid">${stopped.map(r=>stoppedTeamCard(r,words)).join('')}</div>`);
+ if(!searching&&teamContext?.live&&teamContext.eliminated.length)$('content').insertAdjacentHTML('beforeend',`<section class="card table-scroll" style="padding:18px" id="eliminated-teams"><h2>已止步队伍</h2><table><thead><tr><th scope="col">排名</th><th scope="col">队伍</th><th scope="col">止步阶段</th><th scope="col">阶段结算积分</th></tr></thead><tbody>${teamContext.eliminated.map(r=>`<tr><td>${r.displayRank}</td><td>${esc(r.name)}</td><td>${esc(r.stageName)}</td><td class="${cl(r.total)}">${fmt(r.total)}</td></tr>`).join('')}</tbody></table></section>`);
  document.querySelectorAll('[data-trend-id]').forEach(b=>b.onclick=()=>openScoreTrend(b.dataset.trendKind,b.dataset.trendId,selected));
  if($('all-team-trend'))$('all-team-trend').onclick=()=>openTeamTrend(selected,metric);
  $('apply').onclick=()=>{const n=Number($('min')?.value||0);if(!Number.isInteger(n)||n<0){$('filter-message').textContent='最少场数应为非负整数';return}navigate(route,{stage:(teamContext?.live||(kind==='player'&&playerLive))?'live':selected,metric:'competitive',sort:$('sort')?.value||'total',min:n,search:$('search').value.trim(),team:$('team')?.value||''})};$('reset').onclick=()=>navigate(route);bindStages();
@@ -302,7 +339,11 @@ function refinePublicLayout(){
  if(!['teams','players'].includes(route))return;
  const content=$('content');
  const heading=content.querySelector('.page-title h1');if(heading)heading.textContent=route==='teams'?'队伍榜':'个人榜';
- const table=content.querySelector('.table-scroll');
+ const table=content.querySelector('.table-scroll:not(#eliminated-teams)');
+ if(!table){
+  const stages=content.querySelector('.stage-nav');
+  if(stages){const controls=document.createElement('div');controls.className='ranking-controls';stages.before(controls);controls.append(stages)}
+ }
  if(table){
   const tools=document.createElement('div');tools.className='ranking-view-tools';
   const detail=document.createElement('button');detail.type='button';detail.className='ranking-detail-toggle';detail.textContent='详细数据';detail.setAttribute('aria-expanded','false');

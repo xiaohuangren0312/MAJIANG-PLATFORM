@@ -46,3 +46,15 @@ assert.equal(stageProgress(event,'f').ended,false);
 assert.equal(stageProgress(event,'f').total,0);
 assert.equal(stageProgress(event,'unknown'),null);
 console.log('Custom stage progress, ties, cancellations and configured cutoffs passed');
+
+// Actual settlements override a stale quota, including non-ranked selections.
+const confirmed=ids=>q({...event,stages:[{id:'s',advanceCount:1,advancedIds:ids}]},'team','s');
+assert.equal(confirmed(['a','b']).count,2);
+assert.equal(confirmed(['a','b']).special,false);
+assert.equal(confirmed(['a','c']).special,true);
+assert.equal(confirmed(['a','c']).rows.b.qualified,false);
+assert.equal(confirmed(['a','c']).rows.c.qualified,true);
+assert.equal(confirmed(['a','b','c']),null);
+const splitTie=q({...t,stages:[{id:'regular',advancedIds:['a','b']}]},'player','regular');
+assert.equal(splitTie.special,true);
+assert.equal(splitTie.rows.c.qualified,false);

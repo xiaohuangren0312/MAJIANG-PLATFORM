@@ -430,3 +430,8 @@ html body.management-page #content .task-cards button[data-dashboard-task]:enabl
  .task-cards button strong{font-size:21px}
  .task-cards button small{font-size:11px}
 }
+
+.workspace-settlement-settings .settlement-carry{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.workspace-settlement-settings .grid{align-items:start}
+.workspace-settlement-settings label small{display:block;margin-top:7px;font-weight:400;overflow-wrap:anywhere}
+.workspace-settlement-settings input[readonly]{background:var(--soft,rgba(128,128,128,.08))}

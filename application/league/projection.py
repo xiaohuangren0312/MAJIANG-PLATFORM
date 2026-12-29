@@ -41,7 +41,15 @@ def _public_event(event):
         if published:
             results.append(dict(id=m['id'],stageId=m['stageId'],date=m['date'],time=m['time'],pairingRound=m.get('pairingRound'),table=m['table'],tableName=display(d,m['number']),number=m['number'],ruleName=m['rule']['name'],ruleVersion=m['rule']['version'],seats=[dict(copy.deepcopy(seat),wind='东南西北'[i]) for i,seat in enumerate(m['seats'])],penalties=copy.deepcopy(m['penalties']),yakuman=copy.deepcopy(m['yakuman'])))
     stats={stage:{metric:{kind:statistics(d,stage,metric=='competitive',kind) for kind in ['player','team']} for metric in ['raw','competitive']} for stage in ['all']+[s['id'] for s in d['stages']]}
-    return dict(id=str(event.id),tables=catalog(d),name=event.name,type=event.kind,season=d['season'],venue=d['venue'],currentStage=d['stages'][-1]['id'] if d['stages'] else 'all',stages=[dict(id=s['id'],name=s['name'],advanceCount=s.get('advanceCount',0)) for s in d['stages']],teams=[{**{k:t[k] for k in ['id','name','color']},'imageUrl':t.get('imageUrl'),'bio':t.get('bio','')} for t in d['teams']],players=[{**{k:p[k] for k in ['id','name','teamId','bio']},'imageUrl':p.get('imageUrl'),'bond':p.get('bond',False),'bondStages':p.get('bondStages',{})} for p in d['players']],results=results,schedule=schedule,statistics=stats,rules={'name':d['rules'][-1]['name']})
+    # Publish confirmed membership only, never settlement notes or overrides.
+    advanced={c['source']:list(c['rows']) for c in d.get('settlements',[])}
+    stages=[]
+    for s in d['stages']:
+        stage=dict(id=s['id'],name=s['name'],advanceCount=s.get('advanceCount',0))
+        if s['id'] in advanced:
+            stage['advancedIds']=advanced[s['id']]
+        stages.append(stage)
+    return dict(id=str(event.id),tables=catalog(d),name=event.name,type=event.kind,season=d['season'],venue=d['venue'],currentStage=d['stages'][-1]['id'] if d['stages'] else 'all',stages=stages,teams=[{**{k:t[k] for k in ['id','name','color']},'imageUrl':t.get('imageUrl'),'bio':t.get('bio','')} for t in d['teams']],players=[{**{k:p[k] for k in ['id','name','teamId','bio']},'imageUrl':p.get('imageUrl'),'bond':p.get('bond',False),'bondStages':p.get('bondStages',{})} for p in d['players']],results=results,schedule=schedule,statistics=stats,rules={'name':d['rules'][-1]['name']})
 
 def settlement_preview(d,kind,b):
     require(not d.get('archive'),'赛事已归档')

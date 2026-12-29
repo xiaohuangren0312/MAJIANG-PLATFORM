@@ -39,9 +39,20 @@ if(typeof module!=='undefined')module.exports.stageProgress=stageProgress;
 
 function qualificationMap(t,kind,stage){
  if(stage==='all'||(t.type==='team'?'team':'player')!==kind)return null;
- const count=t.stages.find(s=>s.id===stage)?.advanceCount;
+ const phase=t.stages.find(s=>s.id===stage);
+ const confirmed=Array.isArray(phase?.advancedIds)?new Set(phase.advancedIds):null;
+ const count=confirmed?confirmed.size:phase?.advanceCount;
  const rows=t.statistics[stage]?.competitive?.[kind]||[];
  if(!Number.isInteger(count)||count<=0||count>=rows.length)return null;
+ if(confirmed){
+  // Only draw a boundary when a single PT cutoff exactly describes membership.
+  const winners=rows.filter(r=>confirmed.has(r.id));
+  const cutoff=Math.min(...winners.map(r=>r.total));
+  const special=winners.length!==count||rows.some(r=>confirmed.has(r.id)!==(r.total>=cutoff));
+  return {count,confirmed:true,special,rows:Object.fromEntries(rows.map(r=>[r.id,{
+   pending:false,qualified:confirmed.has(r.id),rank:r.rank??1+rows.filter(x=>x.total>r.total).length
+  }]))};
+ }
  return {count,rows:Object.fromEntries(rows.map(r=>[r.id,{pending:!r.games,rank:1+rows.filter(x=>x.total>r.total).length,qualified:r.games>0&&1+rows.filter(x=>x.total>r.total).length<=count}]))};
 }
 if(typeof module!=='undefined')module.exports.qualificationMap=qualificationMap;

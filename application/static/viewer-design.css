@@ -617,14 +617,27 @@ html body #content :is([data-fixture-id],[data-result-card],.follow-picker butto
  #eliminated-teams :is(th,td):last-child{width:80px}
 }
 
-#content .final-progress{
+#content .stage-progress{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
  margin:9px 0 10px;padding:11px 12px;border:1px solid #dbc9a8;border-radius:10px;
  background:linear-gradient(110deg,#fbf1d9,#fffaf0);color:#6e5733;font-size:12px;line-height:1.6
 }
-#content .final-progress b{font-size:15px;font-weight:650;color:#503917}
-#content .final-progress span:last-child{text-align:right;max-width:58%;overflow-wrap:anywhere}
-#content .final-progress em{font-size:17px;font-weight:700;font-style:normal}
+#content .stage-progress{flex-wrap:wrap;row-gap:8px}
+#content .stage-info{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+#content .stage-info>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-bottom:2px}
+#content .stage-info b{font-size:16px;font-weight:650;color:#40301d;line-height:1.4}
+#content .stage-info small{font-size:12px;color:#78603b;white-space:nowrap}
+#content .stage-gap{text-align:right;min-width:0}
+#content .stage-leaders{display:flex;align-items:center;gap:8px;min-width:0}
+#content .stage-leaders small{
+ display:inline-flex;align-items:center;border:1px solid #d6b777;border-radius:5px;
+ padding:0 6px;background:linear-gradient(125deg,#fff7df,#f4e0af);
+ color:#795215;font-size:11px;line-height:20px;font-weight:750;letter-spacing:.5px;white-space:nowrap
+}
+#content .stage-leaders strong{font-size:16px;line-height:1.4;font-weight:650;color:#40301d;overflow-wrap:anywhere}
+#content .stage-progress:has(+.cut-summary){margin-bottom:0;border-bottom:0;border-radius:10px 10px 0 0}
+#content .stage-progress+.cut-summary{margin-top:0;border-radius:0 0 10px 10px}
+#content .stage-progress em{font-family:var(--ui-type);font-size:17px;font-weight:700;font-style:normal;font-variant-numeric:tabular-nums}
 #content .search-count{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:16px 1px 10px}
 #content .search-count b{font-size:14px;color:var(--ink)}
 #content .stopped-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:16px}

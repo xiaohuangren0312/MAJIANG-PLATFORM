@@ -23,36 +23,25 @@ function rankMovements(t,kind,stage,rows){
 
 if(typeof module!=='undefined')module.exports={scoreTimeline,rankMovements};
 
-// Qualification always uses the complete competitive board, independent of display filters.
-function finalStage(t,stage){
- const last=t.stages.at(-1);
- return !!last&&last.id===stage&&/^(?:总?决赛|總?決賽|grand final|finals?)$/i.test(last.name?.trim());
+// Use the full selected stage, independent of search, sort and display filters.
+function stageProgress(t,stage){
+ const selected=t.stages.find(s=>s.id===stage);
+ if(!selected||t.type!=='team')return null;
+ const matches=(t.schedule||[]).filter(m=>m.stageId===stage&&m.state!=='cancelled');
+ const total=matches.length,played=matches.filter(m=>m.state==='completed').length;
+ const ended=!!t.archived||!!selected.locked||(total>0&&played===total);
+ const field=(t.statistics[stage]?.competitive?.team||[]).filter(r=>r.games>0&&Number.isFinite(r.total)).sort((a,b)=>b.total-a.total);
+ const leaders=played?field.filter(r=>r.total===field[0].total).map(r=>r.name):[];
+ const gap=played&&field.length>1?field[0].total-field[1].total:null;
+ return {name:selected.name,played,total,ended,leaders,gap};
 }
-function finalProgress(t,stage){
- if(t.type!=='team'||!finalStage(t,stage))return null;
- const games=(t.schedule||[]).filter(m=>m.stageId===stage&&m.state!=='cancelled');
- const played=games.filter(m=>m.state==='completed').length;
- const field=[...(t.statistics[stage]?.competitive?.team||[])].sort((a,b)=>b.total-a.total);
- const gap=played&&field.length>1&&field.every(r=>r.games>0&&Number.isFinite(r.total))?field[0].total-field[1].total:null;
- return {played,total:games.length,gap,ended:!!t.archived||!!games.length&&played===games.length,leader:field[0]?.name};
-}
-if(typeof module!=='undefined')module.exports.finalProgress=finalProgress;
+if(typeof module!=='undefined')module.exports.stageProgress=stageProgress;
+
 function qualificationMap(t,kind,stage){
- if(stage==='all'||(t.type==='team'?'team':'player')!==kind||finalStage(t,stage))return null;
- const index=t.stages.findIndex(s=>s.id===stage);
- if(index<0)return null;
+ if(stage==='all'||(t.type==='team'?'team':'player')!==kind)return null;
+ const count=t.stages.find(s=>s.id===stage)?.advanceCount;
  const rows=t.statistics[stage]?.competitive?.[kind]||[];
- const next=t.stages[index+1];
- let count=t.stages[index].advanceCount||0;
- // For legacy stages without a cutoff, only infer a complete, verifiable top group.
- if(!count&&next&&kind==='team'){
-  const advanced=new Set((t.statistics[next.id]?.competitive?.team||[]).map(r=>r.id));
-  const ordered=[...rows].sort((a,b)=>b.total-a.total);
-  const n=advanced.size;
-  if(n&&n<rows.length&&ordered[n-1].total>ordered[n].total&&
-     ordered.every((r,i)=>r.games>0&&advanced.has(r.id)===(i<n)))count=n;
- }
- if(!count||!rows.length)return null;
+ if(!Number.isInteger(count)||count<=0||count>=rows.length)return null;
  return {count,rows:Object.fromEntries(rows.map(r=>[r.id,{pending:!r.games,rank:1+rows.filter(x=>x.total>r.total).length,qualified:r.games>0&&1+rows.filter(x=>x.total>r.total).length<=count}]))};
 }
 if(typeof module!=='undefined')module.exports.qualificationMap=qualificationMap;

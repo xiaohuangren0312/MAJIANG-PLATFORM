@@ -144,8 +144,18 @@ body[data-public-page] .viewer-table>header .viewer-live-pending,body[data-publi
 #content .schedule-heading h1:before{display:none}
 #content .schedule-heading h1{padding-left:0}
 
-/* Ranking gaps share the established green score color. */
+/* Only positive margins above the cut use the positive score color. */
 #content td.rank-gap{color:#26745a}
+#content td.rank-gap.positive{color:#ba3c30}
+
+@media(max-width:379px){
+ body[data-public-page=teams] #content .search-toolbar{flex-wrap:wrap}
+ body[data-public-page=teams] #content .search-toolbar-input{display:contents}
+ body[data-public-page=teams] #content .search-toolbar-input input[type=search]{flex:1 1 0;min-width:0}
+ body[data-public-page=teams] #content .search-chips:not(:empty){
+  display:flex;order:1;flex:0 0 100%;gap:6px;overflow-x:auto;scrollbar-width:none
+ }
+}
 
 /* Spotlight: identity, score summary and recent finishes. */
 .viewer-spotlight{container-type:inline-size}

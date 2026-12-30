@@ -1,0 +1,79 @@
+/* Team standings: keep status visible independently of the gap reference. */
+#content .ranking-table tr[data-zone=above]{--zone:#337258}
+#content .ranking-table tr[data-zone=edge]{--zone:#99651b}
+#content .ranking-table tr[data-zone=below]{--zone:#706b64}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content .ranking-table tr[data-zone=above]{--zone:#99d6b6}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content .ranking-table tr[data-zone=edge]{--zone:#f5ca76}
+html:is([data-viewer-theme=night],[data-viewer-theme=vampire]) #content .ranking-table tr[data-zone=below]{--zone:#c5bdc9}
+#content .ranking-table tbody tr[data-zone]{--wash:transparent}
+#content .ranking-table tbody tr[data-zone=above]{--wash:rgba(89,144,102,.065)}
+#content .ranking-table tbody tr[data-zone=edge]{--wash:color-mix(in srgb,var(--zone) 13%,transparent)}
+#content .ranking-table tbody tr[data-zone]{background:var(--wash)}
+@media(min-width:641px){
+ #content .ranking-table tbody tr[data-zone] td[data-column="0"]{
+  box-shadow:inset 3px 0 color-mix(in srgb,var(--zone) 65%,transparent),inset 0 0 0 100vmax var(--wash)
+ }
+}
+#content .ranking-table .team-zone{
+ display:inline-block!important;margin-inline-start:9px;vertical-align:middle;padding:1px 6px;white-space:nowrap;
+ color:var(--zone);background:color-mix(in srgb,var(--zone) 9%,transparent);border:1px solid color-mix(in srgb,var(--zone) 24%,transparent);
+ border-radius:4px;font-size:11px;font-weight:600;line-height:1.5
+}
+@media(max-width:640px){
+ #content .ranking-table tr[data-zone] td[data-column="0"]{box-shadow:none}
+ #content .ranking-table tr[data-zone]{box-shadow:inset 3px 0 color-mix(in srgb,var(--zone) 65%,transparent)}
+ #content .ranking-table:not(.ranking-expanded) .team-zone{display:none!important}
+ #content .ranking-table:not(.ranking-expanded) .points-large[data-zone-label]{
+  flex-direction:column;align-items:flex-end;justify-content:center;gap:0
+ }
+ #content .ranking-table:not(.ranking-expanded) .points-large[data-zone-label]::after{
+  content:attr(data-zone-label);display:block;font-weight:600;font-size:11px;line-height:16px;
+  margin-top:3px;color:var(--zone);letter-spacing:.02em
+ }
+}
+
+/* Form and head-to-head are scoped to the selected stage. */
+#profile-members .team-review{
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 24px;
+ color:var(--team-sheet-ink);font-variant-numeric:tabular-nums
+}
+#profile-members .team-review section{
+ min-width:0;padding:16px 20px;border:1px solid var(--team-sheet-line);border-radius:10px;background:var(--team-sheet-bg)
+}
+.team-review header,.team-review footer,.team-duel>div a{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.team-review h3{margin:0;font-size:16px;font-weight:650;line-height:1.5}
+.team-review header span,.team-review footer,.team-duel-labels,.team-average{font-size:12px}
+.team-review footer,.team-duel-labels,.team-average,.team-games-strip small{color:color-mix(in srgb,var(--team-sheet-ink) 76%,transparent)}
+.team-review header b{font-size:16px}
+.team-games-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 10px}
+.team-games-strip a{display:grid;justify-items:center;gap:10px;padding:6px 0;font-size:14px}
+.team-games-strip a+a{border-left:1px solid var(--team-sheet-line)}
+.team-games-strip small{font-size:12px}
+.team-games-strip strong{
+ display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--team-sheet-line);border-radius:50%;
+ font-weight:600;background:color-mix(in srgb,var(--team-sheet-ink) 4%,transparent)
+}
+.team-games-strip [data-place="1"]{color:#fff9e5;background:#966828;border-color:#966828}
+.team-duel-labels,.team-duel summary{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 80px;align-items:center;min-height:30px;text-align:right}
+.team-duel-labels{margin-top:8px}
+.team-duel summary{border-top:1px solid var(--team-sheet-line);font-size:13px;cursor:pointer;min-height:34px;list-style:none}
+.team-duel summary::-webkit-details-marker{display:none}
+.team-duel summary span:first-child,.team-duel-labels span:first-child{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-duel[open] summary span:first-child{white-space:normal;overflow-wrap:anywhere}
+.team-duel summary span:first-child:before{display:inline-block;content:"›";width:13px;font-size:16px;color:var(--team-sheet-score)}
+.team-duel[open] summary span:first-child:before{transform:rotate(90deg)}
+.team-duel>div{max-height:180px;overflow:auto;font-size:12px;padding-inline:8px}
+.team-duel>div a{min-height:34px}
+.team-review a:hover,.team-review summary:hover,.team-duel[open] summary{background:color-mix(in srgb,var(--team-sheet-ink) 5%,transparent)}
+.team-all-rivals>summary{font-size:12px;margin-top:9px;cursor:pointer}
+.team-average{display:block;font-weight:400;margin-top:3px;white-space:nowrap}
+#profile-members a.rank-row>.num{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:830px){
+ #profile-members .team-review{grid-template-columns:1fr;gap:10px}
+ #profile-members .team-review section{padding:12px}
+ .team-games-strip{margin:8px 0}
+ .team-games-strip a{gap:6px;font-size:12px}
+ .team-games-strip strong{width:36px;height:36px}
+ .team-duel-labels,.team-duel summary{grid-template-columns:minmax(0,1fr) 36px 36px 66px;min-height:38px}
+ .team-review h3{font-size:15px}
+}

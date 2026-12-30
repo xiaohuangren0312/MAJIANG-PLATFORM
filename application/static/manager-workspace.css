@@ -435,3 +435,23 @@ html body.management-page #content .task-cards button[data-dashboard-task]:enabl
 .workspace-settlement-settings .grid{align-items:start}
 .workspace-settlement-settings label small{display:block;margin-top:7px;font-weight:400;overflow-wrap:anywhere}
 .workspace-settlement-settings input[readonly]{background:var(--soft,rgba(128,128,128,.08))}
+
+/* Stage settlement review */
+.settlement-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.settlement-facts>div{padding:12px 16px;background:rgba(127,126,97,.08);border:1px solid var(--line);border-radius:8px}
+.settlement-facts strong,.settlement-review .workspace-savebar small{display:block}
+.settlement-facts strong{font-size:17px;font-variant-numeric:tabular-nums}
+.settlement-review .workspace-savebar>div{margin-right:auto}
+.settlement-review .workspace-savebar small,.settlement-omitted,.settlement-facts small{opacity:.78;font-size:13px}
+.settlement-review .workspace-savebar,.settlement-review .workspace-section-head{flex-wrap:wrap}
+.settlement-review td,.settlement-review th{white-space:nowrap}
+.settlement-review input{min-width:100px}
+.settlement-omitted{margin-top:12px;overflow-wrap:anywhere}
+.settlement-notes:not(:empty){margin:12px 0;padding:10px 14px;border-left:3px solid #c59038;border-radius:5px;background:#fbf2df;color:#80551e;font-size:13px;overflow-wrap:anywhere}
+.settlement-review input.carry-edited{border-color:#c59038;background:#fbf2df;color:#80551e}
+@media(max-width:820px){
+ .settlement-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .settlement-facts>div{padding:8px}
+ .settlement-facts strong{font-size:14px}
+ .settlement-review .workspace-savebar>div{flex:1 0 100%}
+}

@@ -1,0 +1,32 @@
+.event-focus,.day-ledger{margin:16px 0;color:var(--ink)}
+#content .event-focus{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:20px 4px;border-left:4px solid #a63f30;background:linear-gradient(108deg,#bb8e3d11,transparent 60%,#638b7310),var(--theme-surface,#fffdf8)}
+.event-focus>*{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0 clamp(14px,1.8vw,34px);justify-content:center;overflow-wrap:anywhere}
+.event-focus>*+*{border-left:1px solid var(--line)}
+.event-focus small,.day-ledger small,.day-rest>span{color:var(--muted);font-size:12px;font-weight:500}
+.event-focus strong{font-size:clamp(18px,1.5vw,24px);line-height:1.38;font-variant-numeric:tabular-nums}
+.event-focus span{font-size:13px}
+.event-focus a:hover strong,.day-ledger a:hover span,.day-rest a:hover{text-decoration:underline;text-underline-offset:4px}
+#content .day-ledger{padding:14px 18px;margin:0 0 16px}
+.day-ledger header,.day-rest{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.day-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px 24px;margin-top:10px}
+.day-scores a{display:flex;gap:8px;align-items:center;min-width:0;font-size:13px}
+.day-scores span{overflow-wrap:anywhere}
+.day-scores b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:15px}
+.day-scores .team-mark{width:22px;height:22px;flex:none}
+.day-rest{font-size:13px;overflow-wrap:anywhere}
+.day-scores+.day-rest{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}
+@media(max-width:900px){
+ #content .event-focus{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0;row-gap:14px}
+ .event-focus>*{padding:0 12px}
+ .event-focus>:nth-child(odd){border:0}
+ .event-focus>:last-child:nth-child(odd){grid-column:1/-1}
+ .event-focus span{font-size:12px}
+ #content .day-ledger{padding:12px}
+ .day-scores{gap:7px}
+}
+@media(max-width:360px){
+ body[data-public-page] .site-header{gap:4px;padding-inline:10px}
+ body[data-public-page] .site-header .theme-switch>.theme-trigger{padding-inline:5px}
+ body[data-public-page] .site-header .brand{min-width:0}
+ body[data-public-page] .site-header .brand img{max-width:50px}
+}

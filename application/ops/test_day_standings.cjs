@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {dayStandings}=require('../static/event-focus.js');
+const match={stageId:'x',date:'2026-12-20',state:'completed',players:['a','b','c','d'].map(teamId=>({teamId})),seats:[{teamId:'a',teamPoints:60},{teamId:'b',teamPoints:20}]};
+const t={schedule:[match,{...match,state:'scheduled'},{...match,state:'cancelled',players:[]}],results:[match,match,{...match,stageId:'y'}],statistics:{x:{competitive:{team:['a','b','c','d','e','f'].map(id=>({id,name:id}))}}}};
+const day=()=>dayStandings(t,'x',match.date);
+assert.equal(day().partial,true);
+assert.deepEqual(day().rest.map(t=>t.id),['e','f']);
+assert.deepEqual(day().rows.map(r=>r.delta),[120,40]);
+t.schedule[1].players=[];
+assert.deepEqual(day().rest,[]);
+t.dailySummaries=[{stageId:'x',day:match.date,entries:[{teamId:'a',points:-5}]}];
+assert.equal(day().rows[0].delta,-5);
+assert.equal(dayStandings(t,'x','2026-12-21'),null);
+console.log('Day totals, summary precedence, incomplete rosters, cancelled matches and stage isolation passed');

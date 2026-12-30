@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {meetingStats}=require('../static/spectator-stats.js');
+const match=(date,x,y)=>({stageId:'phase',date,seats:[{teamId:'x',teamPoints:x},{teamId:'y',teamPoints:y}]});
+const results=[match('01',80,-80),match('02',-60,60),match('03',-10,10)];
+const p=meetingStats(results);
+assert.equal(p.get('x:y').games.length,3);
+assert.equal(p.get('x:y').total,20);
+assert.equal(p.get('y:x').total,-20);
+assert.equal(p.get('x:y').wins,1);
+assert(!p.has('x:x'));
+assert.equal(meetingStats([match('04',null,0)]).get('y:x').known,0);
+console.log('Pair symmetry and missing records passed');

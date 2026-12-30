@@ -80,6 +80,8 @@ function render(options={}){
   }
  }
  window.refineTeamUpgrade?.();
+ if(route==='player')showPlayerAnalysis();
+ if(route==='teams')showMeetings();
  const target=route==='results'&&params.get('focus')&&Array.from(document.querySelectorAll('[data-result-card]')).find(card=>card.dataset.resultCard===params.get('focus'));
  if(savedScroll)window.scrollTo(savedScroll.x,savedScroll.y);
  else if(target){target.scrollIntoView({block:'center'});target.tabIndex=-1;target.focus({preventScroll:true});params.delete('focus');history.replaceState(history.state,'',href('results',Object.fromEntries(params)))}

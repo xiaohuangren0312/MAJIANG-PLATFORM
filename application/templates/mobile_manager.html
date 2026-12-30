@@ -81,7 +81,7 @@
  const score=tools.querySelector('[data-tool=score]');
  score.onclick=async()=>{
   const current=event;
-  const mod=await import('/assets/feature-dashboard.js?v=dashboard-tasks1');
+  const mod=await import('/assets/feature-dashboard.js?v=p2work');
   if(current===event&&can('score'))mod.openScorePicker();
  };
  function update(){

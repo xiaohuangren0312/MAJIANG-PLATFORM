@@ -1,0 +1,46 @@
+.analysis-panel{--place0:#ba8031;--place1:#467765;--place2:#63819a;--place3:#9a8980;padding:clamp(14px,2vw,28px);margin:16px 0}
+.analysis-panel header,.meet-dialog header,.meet-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.analysis-panel h2,.meet-dialog h2{margin:0;font-size:19px}
+.analysis-panel header small,.player-rates span,.analysis-panel small,.meet-options small{color:var(--muted)}
+.placement-bar{display:flex;height:12px;gap:2px;margin:18px 0 12px;border-radius:5px;overflow:hidden}
+.placement-key,.player-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.placement-key b{border-left:3px solid;padding-left:6px;font-size:13px}
+.placement-key strong,.player-rates strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(15px,2vw,22px)}
+.player-rates{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.player-rates a{color:var(--red);text-decoration:underline}
+.meet-dialog{background:var(--theme-surface,#fffcf6);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(1160px,96vw);max-width:96vw;max-height:94dvh}
+.meet-dialog::backdrop{background:#181b19a8}
+.meet-dialog header button,.meet-options select{background:transparent;color:inherit;padding:7px 12px;min-height:36px;border:1px solid var(--line);border-radius:7px;font-size:13px}
+.meet-dialog header button{margin-left:auto}
+.meet-options{margin:14px 0}
+.meet-grid{max-height:50dvh;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.meet-grid table{width:100%;border-collapse:separate;border-spacing:0;color:inherit}
+.meet-grid :is(th,td){text-align:center;min-width:98px;border:0;border-bottom:1px solid var(--line);padding:4px;font-size:13px}
+.meet-grid th{position:sticky;background:var(--theme-surface,#faf5eb);z-index:1}
+.meet-grid thead th{top:0}
+.meet-grid th:first-child{left:0;text-align:left;padding-left:10px;max-width:180px}
+.meet-grid thead th:first-child{z-index:2}
+.meet-team{display:flex;align-items:center;gap:5px;overflow-wrap:anywhere;font-size:12px;white-space:normal}
+.meet-team .team-mark{width:20px;height:20px;flex:none}
+.meet-grid thead .meet-team{flex-direction:column}
+.meet-grid td button{width:100%;border:0;border-radius:6px;background:#78968414;color:inherit;min-height:42px;font-weight:600}
+.meet-grid td button.positive{color:#ba3c30}
+.meet-grid td button.negative{color:#26745a}
+.meet-grid td button:is(:hover,[aria-pressed=true]){color:white;background:#275944}
+.meet-self{background:#85817612}
+.meet-info{margin-top:16px;font-size:14px;overflow-wrap:anywhere}
+.meet-info p{margin:4px 0}
+.meet-info div{display:flex;gap:8px;overflow-x:auto;padding:5px 0}
+.meet-info a{white-space:nowrap;font-size:12px;padding:6px;border:1px solid var(--line);border-radius:6px}
+@media(max-width:720px){
+ .player-rates{grid-template-columns:repeat(2,1fr)}
+ .meet-dialog{padding:12px}
+ .meet-grid th:first-child{max-width:96px}
+ .meet-grid :is(th,td){min-width:74px}
+ .meet-grid .meet-team{font-size:11px}
+ .meet-grid tbody .meet-team .team-mark{display:none}
+ .meet-options{gap:6px}
+ body[data-public-page=teams] #content .ranking-controls:has(#all-team-trend){flex-wrap:wrap;height:auto;display:flex}
+ body[data-public-page=teams] #content .ranking-controls:has(#all-team-trend) .stage-nav{flex:1 0 100%;max-width:100%}
+ body[data-public-page=teams] #content .ranking-view-tools:has(#all-team-trend){width:100%;justify-content:space-between}
+}

@@ -150,10 +150,10 @@ export function openScorePicker(){
 function dashboardTasks(host){
     if(!event||event.archived||!event.document.stages.some(s=>!s.locked))return;
     const allowed={dailyMatches:true,needRoster:can('lineup'),needScore:can('score'),needPublish:can('publish')};
-    if(!allowed.needRoster&&!allowed.needScore&&!allowed.needPublish)return;
+    if(!allowed.needRoster&&!allowed.needScore&&!allowed.needPublish&&!can('settlement-preview'))return;
     const section=document.createElement('section');
     section.className='dashboard-tasks';
-    section.innerHTML='<div class="task-heading"><h2>赛事待办</h2><button type="button" aria-label="刷新赛事待办">↻ 刷新</button></div><div class="task-cards"></div>';
+    section.innerHTML='<div class="task-heading"><h2>赛事工作台</h2><button type="button" aria-label="刷新赛事待办">↻ 刷新</button></div><div class="task-cards"></div>';
     const refresh=section.querySelector('button');
     refresh.onclick=async()=>{
         refresh.disabled=true;
@@ -177,6 +177,7 @@ function dashboardTasks(host){
         };
         section.lastElementChild.append(card);
     }
+    workbench(section,today);
     host.querySelector('.feature-head').after(section);
     return section;
 }
@@ -225,4 +226,67 @@ export function showDashboard(host) {
         }
     }
     search.oninput=draw;draw();
+}
+function workbench(section,today){
+ const doc=event.document;
+ const pending=doc.matches.filter(m=>m.state==='draft'&&!m.readOnly&&!doc.stages.find(s=>s.id===m.stageId)?.locked);
+ const workDate=pending.map(m=>m.date).filter(d=>d>today).sort()[0];
+ const date=doc.matches.some(m=>m.date===today&&m.state!=='cancelled')?today:workDate;
+ const slots=doc.matches.filter(m=>m.date===date&&m.state!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time)||a.number-b.number);
+ const ready=doc.stages.filter((s,i)=>{
+  if(s.locked||doc.completion||doc.settlements.some(c=>c.source===s.id))return false;
+  const ms=doc.matches.filter(m=>m.stageId===s.id);
+  const next=doc.stages[i+1];
+  return (s.advanceCount>0||next)&&ms.some(m=>m.state==='published')&&!ms.some(m=>m.state==='draft')&&
+   (!next||!next.locked&&!doc.matches.some(m=>m.stageId===next.id&&m.state==='published'));
+ });
+ const schedule=m=>{
+  workspaceContext();workspaceUI.scheduleVisited=true;
+  workspaceUI.matchId=m.id;workspaceUI.tab='detail';
+  scheduleFilter={date:m.date,query:'',state:'all'};workspaceGo('schedule');
+ };
+ const queue=(text,items,unit,open)=>{
+  const card=document.createElement('button');card.type='button';card.disabled=!items.length;
+  card.innerHTML=`<span>${text}</span><strong>${items.length}</strong><small>${unit}</small>${items.length?'<span aria-hidden="true">›</span>':''}`;
+  card.onclick=()=>open(items[0]);section.querySelector('.task-cards').append(card);
+ };
+ if(can('lineup')){
+  const waiting=pending.filter(m=>m.seats.length===4&&m.seats.every(s=>s.playerId)&&!m.lineupPublished&&m.seats.some(s=>{
+   const plan=m.coachLineups?.[s.teamId];
+   if(!plan)return true;
+   const start=Date.parse(m.date+'T'+m.time+'+08:00');
+   const first=Math.min(...doc.matches.filter(x=>x.date===m.date&&x.state!=='cancelled').map(x=>Date.parse(x.date+'T'+x.time+'+08:00')));
+   const at=plan.mode==='default'?first-(doc.lineupLeadMinutes??120)*60000:Math.min(start,Date.parse(plan.publishAt));
+   return !Number.isFinite(at)||at>Date.now();
+  })).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  queue('名单待公布',waiting,'场',m=>{
+   if(waiting.length===1)return schedule(m);
+   const picker=document.createElement('dialog');picker.className='feature-match-picker';
+   picker.innerHTML='<h2>名单待公布</h2><div class="feature-match-list"></div><button type="button">关闭</button>';
+   waiting.forEach(x=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='secondary';
+    btn.textContent=x.date+'　'+x.time+' · '+tableName(x.number)+' ›';
+    btn.onclick=()=>{picker.close();schedule(x)};
+    picker.querySelector('div').append(btn);
+   });
+   picker.querySelector(':scope>button').onclick=()=>picker.close();picker.onclose=()=>picker.remove();
+   document.body.append(picker);picker.showModal();
+  });
+ }
+ if(can('settlement-preview'))queue('待结算',ready,'阶段',s=>{
+  workspaceGo('settle');const source=document.querySelector('#workspace-settle-form [name=source]');
+  if(source){source.value=s.id;source.dispatchEvent(new Event('change'))}
+ });
+ if(!slots.length)return;
+ const panel=document.createElement('div');panel.className='workbench-day card';
+ panel.innerHTML=`<div class="workbench-heading"><strong>${date===today?'今日赛程':'下一比赛日'}</strong><span>${esc(date)} · ${slots.length} 场</span><button type="button">查看赛程 ›</button></div><div></div>`;
+ panel.querySelector('.workbench-heading button').onclick=()=>schedule(slots[0]);
+ for(const m of slots){
+  const button=document.createElement('button');button.type='button';
+  const state=m.state==='published'?'已发布':workspaceTaskMatches(m,'needRoster',today)?'待补名单':workspaceTaskMatches(m,'needPublish',today)?'待发布':workspaceTaskMatches(m,'needScore',today)?'待录分':'待开始';
+  button.innerHTML=`<b>${esc(m.time)}</b><span>${esc(tableName(m.number))} · ${esc(doc.stages.find(s=>s.id===m.stageId)?.name)}</span><small>${state} ›</small>`;
+  button.onclick=()=>state==='待录分'&&can('score')?workspaceGo('schedule',m.id):schedule(m);
+  panel.lastElementChild.append(button);
+ }
+ section.append(panel);
 }

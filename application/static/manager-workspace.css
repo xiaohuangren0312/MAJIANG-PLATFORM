@@ -455,3 +455,21 @@ html body.management-page #content .task-cards button[data-dashboard-task]:enabl
  .settlement-facts strong{font-size:14px}
  .settlement-review .workspace-savebar>div{flex:1 0 100%}
 }
+.workbench-day{margin:12px 0;padding:14px 16px}
+.workbench-day .workbench-heading,.workbench-day>div:last-child>button{display:flex;align-items:center;gap:10px;min-width:0}
+.workbench-day .workbench-heading span{font-size:12px;color:var(--muted)}
+.workbench-day .workbench-heading button,.workbench-day>div:last-child>button small{margin-left:auto;white-space:nowrap;color:var(--green)}
+.workbench-day .workbench-heading button{background:transparent!important;border:0!important;padding:5px}
+.workbench-day>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px;margin-top:8px}
+.workbench-day>div:last-child>button{color:var(--ink);padding:10px 12px;border:1px solid var(--line);background:rgba(130,145,112,.08);text-align:left;border-radius:8px}
+.workbench-day>div:last-child>button:hover{border-color:#73846d}
+.workbench-day>div:last-child>button span{font-size:13px;overflow-wrap:anywhere}
+.score-keys{display:none}
+@media(max-width:900px){
+ .workbench-day .workbench-heading{flex-wrap:wrap;gap:4px}
+ .workbench-day .workbench-heading button{font-size:12px}
+ #score-form .score-keys{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:4px;margin-bottom:8px}
+ #score-form .score-keys button{min-width:0;min-height:40px;padding:4px 1px;color:var(--ink);border:1px solid var(--line);background:var(--theme-surface,#fffcf6);font-size:12px;white-space:nowrap}
+ #score-form .score-keys button:last-child{color:#fff;background:#31594a}
+ #score-form:focus-within .score-current{box-shadow:inset 3px 0 #b88336;background:#b8833610}
+}

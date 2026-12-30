@@ -35,7 +35,7 @@ function render(){
  $('#overview-tools').hidden=page!=='overview';
  if(page==='dashboard'){
   const host=document.createElement('div');$('#content').replaceChildren(host);
-  import('/assets/feature-dashboard.js?v=font-b1').then(module=>{if(host.isConnected)module.showDashboard(host)}).catch(()=>{if(host.isConnected)notice('功能总览加载失败，请刷新重试',true)});
+  import('/assets/feature-dashboard.js?v=p2work').then(module=>{if(host.isConnected)module.showDashboard(host)}).catch(()=>{if(host.isConnected)notice('功能总览加载失败，请刷新重试',true)});
   if(event)enforcePermissions();
   return;
  }

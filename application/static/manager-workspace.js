@@ -233,6 +233,7 @@ function workspaceScore(m){
  const check=()=>{const inputs=[...f.querySelectorAll('[name^=score]')].filter(x=>x.type==='number'),values=inputs.map(x=>x.value===''?NaN:Number(x.value)),sum=values.reduce((a,b)=>a+b,0),target=m.rule.start*4,short=Number.isFinite(sum)&&sum===Math.floor(target/100),valid=values.every(Number.isInteger)&&(sum===target||short);total.classList.toggle('invalid',!valid);total.textContent=!Number.isFinite(sum)?'请补齐四个终局点数':`${valid?'✓ 点数合计正确':'点数合计不符'}　${(short?sum*100:sum).toLocaleString()} / ${target.toLocaleString()}${short?'（省略两位，按 ×100 保存）':!valid?' · 差额 '+(sum-target).toLocaleString():''}`;bar.querySelectorAll('button').forEach(b=>{if(b.id!=='publish')b.disabled=!valid||!can(m.state==='published'?'correct':'score')});updateSaveStatus();};
  f.addEventListener('input',()=>{workspaceUI.dirty=true;check()});selectors.forEach(s=>s.addEventListener('change',()=>{workspaceUI.dirty=true;lineupCard.hidden=false;if($('#publish'))$('#publish').disabled=true;$('#score-dirty').textContent='名单已修改，请先保存出战名单。';updateSaveStatus()}));
  if(workspaceUI.pendingScores?.id===m.id){workspaceUI.pendingScores.values.forEach((value,i)=>{f.elements['score'+i].value=value});workspaceUI.dirty=workspaceUI.pendingScores.dirty;workspaceUI.pendingScores=null;if(workspaceUI.dirty&&$('#publish'))$('#publish').disabled=true;}
+ mobileScorePad(f,total,m);
  check();
 }
 
@@ -266,4 +267,57 @@ function workspaceOverviewSettings(){
  document.querySelectorAll('.overview-dashboard .workspace-metrics>article').forEach((card,i)=>{const icon=document.createElement('span');icon.className='overview-metric-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg>';card.prepend(icon)});
  const todo=host.firstElementChild;todo.classList.add('overview-tasks');todo.querySelector('h2')?.insertAdjacentHTML('afterbegin','<span class="overview-task-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 0 1 12 0v6l2 3H4l2-3V9Zm4 12h4M12 1v2"/></svg></span>');
  if(event.completed||event.archived){todo.innerHTML='<h2>赛事已结束</h2><p class="overview-complete">✓ 本赛季已完成</p><p>查看赛程战果或导出赛事海报。</p><div class="actions"><button type="button" class="secondary" id="overview-results">查看赛程战果</button><a class="button" href="/manage/posters/?event='+encodeURIComponent(event.id)+'">海报中心</a></div>';click('#overview-results',()=>workspaceGo('schedule'))}
+}
+function mobileScorePad(form,total,m){
+ const inputs=Array.from({length:4},(_,i)=>form.elements['score'+i]);
+ if(inputs.some(x=>!x||x.matches(':disabled'))||!can(m.state==='published'?'correct':'score'))return;
+ const small=matchMedia('(max-width:900px)');
+ const row=document.createElement('div');
+ row.className='score-keys';
+ row.innerHTML='<button type="button" data-step="-1">上一位</button><button type="button" data-sign>＋ / −</button><button type="button" data-fill>补足北家</button><button type="button" data-step="1">下一位</button>';
+ total.after(row);
+ let current=0;
+ const select=i=>{
+  if(i===4){inputs[current].blur();return}
+  current=i;inputs[i].focus();inputs[i].select();
+ };
+ const update=()=>{
+  const values=inputs.slice(0,3).map(x=>x.value===''?NaN:Number(x.value));
+  const rest=m.rule.start*4-values.reduce((s,n)=>s+n,0);
+  const fill=row.querySelector('[data-fill]');
+  fill.disabled=!values.every(Number.isInteger)||values.every(n=>Math.abs(n)<1000);
+  fill.textContent=fill.disabled?'补足北家':'北 '+rest.toLocaleString();
+  fill.title='按完整点数补足北家';
+  row.querySelector('[data-step="-1"]').disabled=current===0;
+  row.querySelector('[data-step="1"]').textContent=current===3?'完成':'下一位';
+  inputs.forEach((input,i)=>input.closest('.seat').classList.toggle('score-current',current===i));
+ };
+ const write=(input,n)=>{
+  input.value=n;input.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+ inputs.forEach((input,i)=>{
+  input.inputMode='numeric';input.enterKeyHint=i===3?'done':'next';
+  input.addEventListener('focus',()=>{current=i;update();if(small.matches)input.select()});
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&!e.isComposing&&small.matches){e.preventDefault();select(i+1)}
+  });
+  input.addEventListener('input',e=>{
+   if(!small.matches||e.inputType!=='insertText'||i===3)return;
+   if(/^-?\d{5}$/.test(input.value)&&input.value.endsWith('00'))select(i+1);
+  });
+ });
+ row.onpointerdown=e=>e.preventDefault();
+ row.onclick=e=>{
+  const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+  if(btn.dataset.step)return select(current+Number(btn.dataset.step));
+  if(btn.hasAttribute('data-sign')){
+   const input=inputs[current];
+   if(input.value!=='')write(input,-Number(input.value));
+   input.focus();return;
+  }
+  const value=m.rule.start*4-inputs.slice(0,3).reduce((sum,x)=>sum+Number(x.value),0);
+  if(inputs[3].value!==''&&Number(inputs[3].value)!==m.rule.start&&Number(inputs[3].value)!==value&&!confirm('将北家点数改为 '+value.toLocaleString()+'？'))return;
+  write(inputs[3],value);select(3);
+ };
+ form.addEventListener('input',update);update();
 }

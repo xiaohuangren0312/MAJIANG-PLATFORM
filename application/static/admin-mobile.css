@@ -1,0 +1,36 @@
+#mobile-tools,#mobile-open,#mobile-menu:not([open]){display:none!important}
+@media(max-width:900px){
+ body.management-page:has(#mobile-tools){padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ html body.management-page .workspace{display:block!important}
+ html body.management-page .workspace>aside,html body.management-page .manage-header>:is(.manage-brand,.manage-account,.manage-environment){display:none!important}
+ html body.management-page .manage-header{display:flex!important;align-items:center;flex-wrap:nowrap!important;height:60px!important;min-height:60px!important;gap:8px!important;padding:8px 12px!important}
+ html body.management-page .manage-header #events{display:block;width:0;flex:1;min-width:0;max-width:none!important;border:0!important;color:inherit!important;background:transparent!important;font-size:15px;font-weight:600;padding:0 5px!important;text-overflow:ellipsis}
+ html[data-viewer-theme=ink] body.management-page .manage-header :is(#events,#mobile-open){color:#fffaf0!important}
+ #events option{background:var(--theme-surface,#fffdf8);color:var(--ink)}
+ html body.management-page #mobile-open{display:grid!important;place-items:center;width:40px;height:40px;padding:0!important;border:none!important;color:inherit!important;background:transparent!important}
+ #mobile-open svg,#mobile-tools svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+ html body #mobile-tools{display:flex!important;position:fixed;inset:auto 0 0;z-index:100;background:var(--theme-surface,#fffdf8);color:var(--ink);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #1b302609}
+ html body #mobile-tools button:not([hidden]){display:flex!important;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;padding:0!important;border:0!important;font-size:12px;border-radius:9px;background:transparent!important;color:inherit!important}
+ #mobile-tools [hidden]{display:none!important}
+ html body #mobile-tools button[aria-current=page]{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;font-weight:700}
+ #mobile-tools button[aria-current=page] svg{stroke:var(--red);stroke-width:2}
+ body:has(#mobile-menu[open]){overflow:hidden}
+ html body #mobile-menu{margin:0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));width:min(86vw,340px);max-width:none;box-sizing:border-box;height:100dvh;max-height:100dvh;overflow:auto;border:none;border-radius:0 16px 16px 0;background:var(--theme-surface,#fffdf8);color:var(--ink)}
+ #mobile-menu::backdrop{background:#101b1780}
+ .menu-top{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+ .menu-top button{font-size:24px;padding:4px 12px}
+ #mobile-links :is(#nav,.workspace-links),#mobile-user .account-dropdown{display:grid!important;grid-template-columns:minmax(0,1fr);gap:3px;position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:0!important;margin:8px 0!important}
+ #mobile-links :is(button,a),#mobile-user a{display:flex!important;align-items:center;justify-content:flex-start;width:100%!important;min-height:44px;padding:8px 12px!important;text-align:left;color:inherit;border:0!important;border-radius:7px;background:transparent!important}
+ html body #mobile-links #nav button.active{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;font-weight:bold}
+ #mobile-links #nav button::after,#mobile-links .workspace-links>a::after{
+  content:'›';left:auto;right:10px;mask:none;background:none;width:auto;height:auto;
+  color:inherit;opacity:.65;font-size:18px;
+ }
+ #mobile-links .workspace-links{border-top:1px solid var(--line)!important;padding-top:10px!important}
+ #mobile-user summary::after{content:'账号菜单 ﹀';margin-left:auto;font-size:12px}
+ html body.management-page #content .workspace-score-footer{position:static!important}
+ html body.management-page #content .resource-savebar{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+ #mobile-user{border-top:1px solid var(--line);padding-top:12px}
+ #mobile-user summary{color:inherit!important;display:flex;gap:10px}
+ #mobile-user details:not([open]) .account-dropdown{display:none!important}
+}

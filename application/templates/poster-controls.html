@@ -1,0 +1,7 @@
+<section class="poster-controls card">
+<button type="button" class="mobile-six report-settings" aria-expanded="false" onclick="this.setAttribute('aria-expanded',String(this.getAttribute('aria-expanded')!=='true'))">制作设置 ▾</button><label>赛事<select id="poster-event"></select></label>
+<label>比赛日<select id="poster-day"></select></label>
+<label id="poster-match-label">场次<select id="poster-match"></select></label>
+<fieldset id="poster-templates"><legend>海报模板</legend><label class="template-choice"><input type="radio" name="poster-template" value="ink" checked><span><b>双排竖版</b><small>双排选手 · 1200 × 1500</small></span><span class="template-icon ink">▦</span></label>
+<label class="template-choice"><input type="radio" name="poster-template" value="versus"><span><b>对阵横版</b><small>四人并排 · 1800 × 1200</small></span><span class="template-icon versus">▥</span></label>
+</fieldset><div id="poster-warning" class="poster-warning" hidden></div><div id="poster-status" role="status" aria-live="polite"></div><div class="poster-actions"><button id="poster-refresh" type="button">刷新名单</button><button id="poster-download" class="primary" type="button" disabled>下载 PNG</button></div></section>

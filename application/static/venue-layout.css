@@ -1,0 +1,62 @@
+/* Keep native page styles when a venue has no layout for this breakpoint. */
+#content.venue-page-active > :is(.viewer-home-columns,.history-layout),
+.venue-zone[hidden]{display:none!important}
+.venue-grid .venue-zone{min-width:0;container-type:inline-size}
+.venue-grid .venue-empty{
+  display:grid;place-items:center;min-height:88px;padding:12px;
+  background:#80889410;color:#65707a;border:1px dashed #a6aeb5;
+  border-radius:8px;text-align:center;font:14px/1.5 system-ui,sans-serif;
+}
+.venue-grid .venue-zone > :first-child{margin-top:0}
+.venue-grid .venue-zone > :last-child{margin-bottom:0}
+.venue-grid .grid-stack-item:has(.theme-switch [aria-expanded=true],details[open]){z-index:12}
+.venue-grid[data-layout-page=header]{z-index:5;position:relative}
+.venue-grid[data-layout-page=header] .venue-zone{container-type:normal}
+.venue-grid .site-header{max-width:100%;flex-wrap:wrap}
+.venue-grid .venue-zone > .table-scroll{overflow-x:auto;max-width:100%}
+.venue-grid :is(.viewer-rank-scroll,.viewer-date-jump,.search-toolbar,.compact-event-heading){
+  max-width:100%;min-width:0;box-sizing:border-box
+}
+.venue-grid .viewer-date-window{min-width:0}
+.venue-grid .venue-zone > .viewer-spotlight{margin-top:0}
+.venue-grid .grid-stack-item[data-zone=filters] .venue-zone{container-type:normal}
+.venue-grid .grid-stack-item[data-zone=ranking] .viewer-rank-scroll{overflow-x:auto}
+.venue-grid[data-layout-page=header] :is(.site-header,.context-bar,.event-banner){box-sizing:border-box}
+@container (max-width:850px){
+  #content .venue-zone :is(.match-grid,.viewer-tables,.event-highlights .highlight-grid,.viewer-fixtures,
+    .viewer-matchday .viewer-tables,.ink-profile-overview,.result-events){grid-template-columns:minmax(0,1fr)!important}
+  #content .venue-zone :is(.ranking-controls,.compact-event-heading,.schedule-tools,.profile-tabs){
+    display:flex;flex-wrap:wrap;gap:8px
+  }
+  #content .venue-zone :is(.ranking-table,.table-scroll){overflow-x:auto;max-width:100%}
+}
+@container (max-width:560px){
+  #content .venue-zone :is(.viewer-spotlight-person,.leader-banner,.team-review,.event-focus){
+    grid-template-columns:minmax(0,1fr)!important;flex-wrap:wrap
+  }
+  #content .venue-zone .viewer-spotlight-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #content .venue-zone .section-head{gap:6px;flex-wrap:wrap}
+  #content .venue-zone .section-head h2{font-size:18px}
+}
+html body.compact-event-page.venue-context-enabled .context-bar:has(#event-select),
+html body.compact-event-page.venue-header-active .venue-grid #event-banner{display:flex!important}
+#content .venue-grid [data-zone=leader] .leader-banner{
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:18px 22px;overflow-wrap:anywhere
+}
+#content .venue-grid [data-zone=leader] .player-top{display:none}
+#content .venue-grid [data-zone=leader] .leader-banner h2{margin:6px 0 0}
+#content .venue-grid [data-zone=leader] .leader-banner > strong{white-space:nowrap}
+#content .venue-grid [data-zone=results] .match-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))!important;gap:16px
+}
+@container (max-width:900px){
+  #content .venue-zone .ink-profile-identity{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  #content .venue-zone .ink-profile-identity .profile-core{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr));gap:8px
+  }
+  #content .venue-zone .ink-profile-identity .profile-core > div{min-width:0;padding:8px 4px}
+  #content .venue-zone .ink-profile-identity .profile-core strong{font-size:22px}
+  #content .venue-zone .detail-hero h1{font-size:26px;letter-spacing:1px}
+  #content .venue-zone .detail-hero > div{min-width:0;overflow-wrap:anywhere}
+}

@@ -1,0 +1,6 @@
+<aside><label>当前赛事<select id="events"></select></label><button type="button" class="mobile-six schedule-navigation" aria-expanded="false" onclick="this.setAttribute('aria-expanded',String(this.getAttribute('aria-expanded')!=='true'))">功能菜单</button><nav id="nav"></nav><nav class="workspace-links" aria-label="赛事协作"><small>赛事协作</small><a href="/manage/posters/">海报中心</a>{% if header_can_coach %}<a href="/coach/lineups/">出战名单</a><a href="/coach/profile/">队伍资料</a>{% endif %}{% if draft_enabled %}<a href="/draft/">组队选人</a>{% endif %}
+{% if can_manage_venue or venue_admin %}
+  <small>场馆管理</small>
+  <a href="/manage/pages/" style="--menu-icon:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22%3E%3Cpath d=%22M3 3h18v18H3zM3 9h18M10 9v12%22/%3E%3C/svg%3E')">页面编排</a>
+{% endif %}
+</nav></aside>

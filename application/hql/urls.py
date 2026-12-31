@@ -39,6 +39,23 @@ urlpatterns += [
 if settings.ENV_ROOT.name == 'dev':
     from django.views.generic import TemplateView
     from django.views.decorators.clickjacking import xframe_options_sameorigin
-    urlpatterns += [path('manage/ui-baseline/', xframe_options_sameorigin(TemplateView.as_view(template_name='ui_baseline.html')))]
+    from league.home_layout import SECTIONS
+    component_center = xframe_options_sameorigin(TemplateView.as_view(
+        template_name='ui_baseline.html', extra_context={'component_groups': [
+            ('观众首页', list(SECTIONS.values())),
+            ('赛事浏览', ['比赛日历', '赛果详情', '队伍与个人榜', '队伍与选手档案']),
+            ('赛事管理', ['功能总览', '名单与规则', '单场与批量排程', '比分录入', '阶段结算', '首页布局']),
+            ('教练与协作', ['教练工作台', '出战名单', '队伍资料', '出战海报', '每日战报', '选人活动']),
+        ]}))
+    urlpatterns += [path('manage/ui-baseline/', component_center), path('manage/components/', component_center)]
 
 urlpatterns += [path("assets/fonts/5.3.2/<str:name>", views.font_asset)]
+
+from league import home_layout
+urlpatterns += [
+    path('manage/pages/', home_layout.designer),
+    path('manage/pages/<str:page>/', home_layout.designer),
+    path('manage/home-layout/preview/', home_layout.preview),
+    path('api/page-layouts/<str:page>/', home_layout.manage),
+    path('home-layout.json', home_layout.live),
+]

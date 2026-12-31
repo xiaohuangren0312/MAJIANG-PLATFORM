@@ -80,3 +80,22 @@ class RuleTemplate(models.Model):
     rule=models.JSONField()
     creator=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     created_at=models.DateTimeField(auto_now_add=True)
+
+
+class LayoutRevision(models.Model):
+    """Append-only venue/page changes. Only published entries have a version."""
+    venue = models.CharField(max_length=100)
+    page = models.CharField(max_length=32)
+    revision = models.PositiveIntegerField()
+    version = models.PositiveIntegerField(null=True)
+    source = models.PositiveIntegerField(null=True)
+    layout = models.JSONField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    actor_name = models.CharField(max_length=150)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['venue', 'page', 'revision'], name='layout_revision_unique'),
+            models.UniqueConstraint(fields=['venue', 'page', 'version'], name='layout_version_unique'),
+        ]

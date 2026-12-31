@@ -473,3 +473,31 @@ html body.management-page #content .task-cards button[data-dashboard-task]:enabl
  #score-form .score-keys button:last-child{color:#fff;background:#31594a}
  #score-form:focus-within .score-current{box-shadow:inset 3px 0 #b88336;background:#b8833610}
 }
+
+/* Shared operation drawers */
+ .management-page dialog.operation-drawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:1px solid #d7cdbd;border-radius:0;padding:0;width:min(560px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;background:#fffdf8;color:#27382e;box-shadow:-12px 0 48px #18291e25;overflow:hidden}
+ .management-page dialog.operation-drawer[open]{display:flex;flex-direction:column}
+ .operation-drawer::backdrop{background:#17271e66}
+ .operation-drawer .operation-head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:22px 24px;border-bottom:1px solid #e4dccf;background:#f5f2e9}
+ .management-page .operation-head h2{margin:0;font-size:22px;color:#27382e}.operation-head button{font-size:24px;border:0;background:transparent;padding:4px 10px}
+ .operation-drawer .operation-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px}
+ .operation-drawer .operation-body>.card,.operation-drawer .operation-body>.fold-body{border:0;box-shadow:none;padding:0;margin:0;background:transparent}
+ .operation-drawer .operation-body>details>summary,.operation-drawer .operation-body>section>h2,.operation-drawer .operation-body .admin-panel-close{display:none}
+ .operation-drawer .operation-body .grid{grid-template-columns:1fr;gap:16px}.operation-drawer label{display:block;margin-bottom:18px}.operation-drawer input:not([type=checkbox]):not([type=radio]),.operation-drawer select,.operation-drawer textarea{width:100%;min-width:0;box-sizing:border-box}
+ .operation-drawer .operation-footer{flex:none;padding:16px 24px;border-top:1px solid #e4dccf;background:#fffdf8;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .operation-drawer .operation-feedback{padding:0 24px;color:#a73629;flex:none}.operation-drawer .operation-feedback:not(:empty){padding-top:12px;padding-bottom:12px;background:#fff0df}
+ .operation-drawer [data-operation-source]{display:none!important}.operation-drawer .workspace-savebar{display:none}.operation-drawer .workspace-impact{font-size:13px;line-height:1.6}.operation-drawer .operation-discard{background:#fff0df;padding:14px 24px;border-top:1px solid #e2c59b;flex:none}.operation-discard p{margin:0 0 12px}
+ body.operation-open{overflow:hidden!important}.workspace-access:not(:has(#workspace-account-editor:not([hidden]))){grid-template-columns:1fr}
+ @media(max-width:600px){.management-page dialog.operation-drawer{width:100vw}.operation-drawer .operation-head,.operation-drawer .operation-body{padding:18px}.operation-drawer .operation-footer{padding-left:18px;padding-right:18px}.operation-footer button{flex:1;min-height:44px}.operation-drawer input,.operation-drawer select,.operation-drawer textarea{font-size:16px}}
+
+ .management-page dialog.operation-wide{width:min(740px,100vw)}
+ .operation-wide .operation-body .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .operation-wide .operation-body .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .operation-drawer .form-actions:has(>[data-operation-source]):not(:has(>button:not([data-operation-source]))){display:none}
+ .management-page .table-settings-dialog[open]{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:min(760px,90dvh)}
+ .table-settings-dialog>.overview-hub-title{padding:20px 24px;margin:0;border-bottom:1px solid #ded6c9;flex:none}
+ .table-settings-dialog #event-tables-form{display:flex;flex-direction:column;min-height:0;flex:1;padding:0 24px}
+ .table-settings-dialog .table-scroll{overflow:auto;min-height:0;max-height:calc(90dvh - 210px);flex:1}.table-settings-dialog thead{position:sticky;top:0;background:#f3f0e7;z-index:1}
+ .table-settings-dialog .actions{flex:none;margin:0;padding:16px 0;background:#fffdf8}
+ .management-page #create-event{padding:24px;width:min(480px,calc(100vw - 36px))}.creation-head{display:flex;align-items:center;justify-content:space-between}.creation-head h2{margin:0}.creation-head button{font-size:24px;background:transparent;border:0}.inline-discard{background:#fff0df;border:1px solid #e6cfab;padding:14px;border-radius:6px;margin:12px 0}.inline-discard p{margin:0 0 12px}
+ @media(max-width:600px){.operation-wide .operation-body .grid,.operation-wide .operation-body .four{grid-template-columns:1fr}.management-page .table-settings-dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}}

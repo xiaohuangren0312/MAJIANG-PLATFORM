@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id);
+const {byId:$}=window.HqlUI;
 const main=document.querySelector('main'), personal=main.dataset.kind==='personal';
 const stages=JSON.parse($('stage-data').textContent), days=new Set();
 const panes=[...main.querySelectorAll(':scope > section')], steps=[...$('steps').children];

@@ -130,6 +130,7 @@ function catalog() {
     if (event && document.querySelector('#venue-settings-form'))
         add('场馆设置','编辑场馆名称与默认 Logo','场馆标志 宣传语',destination('overview','#overview-edit-venue'));
     for(const [path,title,desc,keys] of [
+        ['/manage/pages/','页面编排','设计观众端页面，预览草稿和查看版本记录','首页布局 模块 组件 自定义 手机 电脑 场馆'],
         ['/draft/','组队选人','进入选人大会','选秀 竞拍'],
         ['/coach/lineups/','出战名单','管理已授权队伍的出战安排','教练排班 上场名单'],
         ['/coach/profile/','队伍资料','维护已授权队伍的展示资料','教练 队色 简介'],

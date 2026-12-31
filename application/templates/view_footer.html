@@ -1,0 +1,1 @@
+<footer class="site-footer"><strong>{% if filing_site_name %}{{ filing_site_name }}{% else %}{{ venue_name }}赛事{% endif %}</strong><span>{{ venue_tagline }}</span>{% if not filing_site_name %}<p>{{ venue_name }}赛事管理程序</p>{% endif %}{% include 'site-credit.html' %}</footer>

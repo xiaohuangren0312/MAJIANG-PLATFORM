@@ -21,7 +21,7 @@
   let index=0,timer=null,expanded=false,disposed=false;
   function schedule(){
    clearTimeout(timer);
-   if(!disposed&&items.length>1&&!document.hidden&&!expanded&&!window.highlightMediaInUse())
+   if(!window.HQL_LAYOUT_PREVIEW&&!disposed&&items.length>1&&!document.hidden&&!expanded&&!window.highlightMediaInUse())
     timer=setTimeout(()=>select(index+1),30000);
   }
   function stopMedia(){

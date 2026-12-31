@@ -1,6 +1,6 @@
 'use strict';
 const config = JSON.parse(document.getElementById('batch-config').textContent);
-const $ = id => document.getElementById(id);
+const {byId:$}=window.HqlUI;
 const days = new Set();
 let stage, draft = [], previewDates = [], filter = '', metric = 0, changed = false, busy = false, stale = false;
 const labels = ['每队出战','两队同桌','每队分桌'];

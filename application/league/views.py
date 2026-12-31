@@ -325,6 +325,37 @@ def asset(request,name):
     require_names={'spectator-stats.js','spectator-stats.css','event-focus.js','event-focus.css','trend-upgrade.js','trend-upgrade.css','team-upgrade.js','team-upgrade.css','typography.css','password-visibility.js','viewer-themes.js','viewer-themes.css','event-tables.js','manager-improvements.js','manager-improvements.css','viewer-design.js','viewer-design.css','coach-navigation.js','manager-workspace.js','manager-workspace.css','manager-resources.js','manager-resources.css','coach-studio.css','daily-poster-renderer.js','daily-posters.js','posters.js','posters.css','coach-profile.js','coach-lineups.js','manager-controls.js','pairing.js','lifecycle.js','public.js','trend-data.js','public.css','history-ui.js','ink-ivory.css','red-white.css','manager.js','manager.css','roster.js','match-editor.js','access.js','history-review.js','history-editor.js'}
     require_names.update({'error-banner.js','error-banner.css','highlights.js','highlights-manager.js','highlights.css','feature-dashboard.js','batch-schedule.js','batch-schedule.css'})
     require_names.update({'schedule-wizard.js','bulma-o-steps-1.1.0.css'})
+    require_names.update({
+        'admin-mobile.css',
+        'admin-mobile.js',
+        'admin-overview.js',
+        'admin-roster.js',
+        'admin-rules.js',
+        'admin-schedule.js',
+        'admin-score.css',
+        'admin-score.js',
+        'admin-settlement.js',
+        'admin-venue.js',
+        'coach-dashboard.js',
+        'coach-team.js',
+        'coach-image-editor.js',
+        'coach-schedule.js',
+        'layout-catalog.css','layout-catalog.js','venue-layout.js','venue-layout.css',
+        'gridstack-14.2.0.js','gridstack-14.2.0.css','layout-grid.js','layout-grid.css',
+        'home-layout.css',
+        'home-layout.js',
+        'home-zones.js',
+        'poster-lineup-renderer.js',
+        'poster-workspace.js',
+        'ui-core.css',
+        'ui-core.js',
+        'view-board.js',
+        'view-calendar.js',
+        'view-filters.js',
+        'view-fixtures.js',
+        'view-profile.js',
+        'view-result.js',
+    })
     if name in {'history-editor.js','history-review.js','history-backfill.js'}:
         if not settings.HISTORY_BACKFILL_ENABLED or not request.user.is_authenticated or not request.user.is_superuser:raise Http404
     require_names.update({'night-matchday-ridge.webp','celadon-eaves.webp','team-twill.webp','coach-emboss.webp','highlight-paper.webp','history-backfill.js','material-celadon.jpg','material-wood.jpg','material-cloud.jpg','material-night.jpg','theme-celadon.png','theme-wood.png','theme-cloud.png','theme-night.png','vampire-scene.png','table-landscape-a.png','table-landscape-b.png','poster-drybrush.png','event-ink.png','matchday-landscape.png','wood-report-ornament-v1.png','wood-maple-v2.png','wood-report-autumn-v3.png','wood-mountains-v2.png','team-profile-art.png','player-default.png','leader-flames.png'})

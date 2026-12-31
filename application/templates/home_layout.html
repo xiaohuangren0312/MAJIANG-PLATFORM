@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · 页面编排 · {{ venue_name }}</title>
+{% include 'typography.html' %}{% include 'ui_core.html' %}
+<link rel="stylesheet" href="/assets/home-layout.css?v=3">
+</head><body>
+<header>
+<a href="/manage/pages/" aria-label="返回页面编排" title="返回页面编排">←</a>
+<span class="venue">{{ venue_name }}　/</span><b>{{ title }}</b>
+<span id="state">加载中</span>
+<div class="group"><button data-device="desktop">电脑</button><button data-device="mobile">手机</button></div>
+<select aria-label="画布宽度" id="width"></select>
+<span id="status" role="status"></span>
+<button id="version" data-act="history">版本</button>
+<button data-act="undo" title="撤销" aria-label="撤销">↶</button><button data-act="redo" title="重做" aria-label="重做">↷</button>
+<button class="border" id="preview" data-act="preview">预览</button><button class="primary" data-act="publish">发布</button>
+</header>
+<main>
+<nav id="left">
+<button data-act="add" aria-label="添加分区" title="添加分区">＋</button>
+<button data-act="layers" aria-label="页面结构" title="页面结构"></button>
+<button data-act="events" aria-label="预览赛事" title="预览赛事"></button>
+</nav>
+<section id="stage"><div id="surface"><iframe id="canvas" title="观众页面画布"></iframe></div></section>
+<nav id="right">
+<button data-act="settings" aria-label="分区设置" title="分区设置"></button>
+<button data-act="grid" aria-label="网格设置" title="网格设置"></button>
+<button data-act="history" aria-label="版本记录" title="版本记录"></button>
+</nav>
+<aside hidden id="panel"></aside>
+</main>
+<footer><button data-act="layers">页面结构　⌃</button><span id="current"></span>
+<label><input type="checkbox" id="lines" checked> 行列网格</label>
+<label><input type="checkbox" id="guides" checked> 对齐辅助线</label>
+<button data-act="minus" aria-label="缩小">−</button><span id="ratio"></span><button data-act="plus" aria-label="放大">＋</button>
+<button data-act="fit">适应画布</button></footer>
+<div id="toast" role="alert" hidden></div>
+<dialog id="confirm"><h2></h2><p></p><form method="dialog"><button value="cancel">取消</button><button value="ok" class="primary">确认</button></form></dialog>
+{{ options|json_script:"options" }}{% csrf_token %}
+<script src="/assets/home-layout.js?v=3"></script></body></html>

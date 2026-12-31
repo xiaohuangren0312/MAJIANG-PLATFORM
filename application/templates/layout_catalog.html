@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面编排 · {{ venue_name }}</title>
+{% include 'ui_core.html' %}
+{% include 'typography.html' %}
+<link rel="stylesheet" href="/assets/layout-catalog.css?v=1">
+</head>
+<body>
+{% if can_manage_venue or venue_admin %}
+<header class="catalog-header">
+  <a class="catalog-brand" href="/manage/"><img src="/brand/logo" alt=""><strong>{{ venue_name }}</strong><span>赛事管理</span></a>
+  <span class="venue-name">当前场馆　{{ venue_name }}</span>
+  {% include 'account-identity.html' %}
+</header>
+<div class="catalog-shell">
+  <nav id="catalog-nav" aria-label="管理菜单">
+    <small>赛事管理</small>
+    <a href="/manage/" data-icon="grid">功能总览</a>
+    <a href="/manage/?page=overview" data-icon="home">赛事概览</a>
+    <a href="/manage/?page=roster" data-icon="player">队伍选手</a>
+    <a href="/manage/?page=schedule" data-icon="schedule">赛程战果</a>
+    <a href="/manage/?page=settle" data-icon="teams">阶段结算</a>
+    <a href="/manage/posters/" data-icon="poster">海报中心</a>
+    <small>场馆管理</small>
+    <a href="/manage/?page=overview#overview-edit-venue" data-icon="settings">场馆设置</a>
+    <a href="/manage/pages/" aria-current="page" data-icon="home">页面编排</a>
+    <button type="button" data-mode="history" data-icon="history">版本记录</button>
+    <a href="/manage/?page=access" data-icon="team">赛事授权</a>
+  </nav>
+  <main>
+    <div class="crumb"><a href="/manage/">场馆管理</a>　 /　 页面编排</div>
+    <div class="catalog-title">
+      <div><h1>页面编排</h1><span class="badge">{{ venue_name }} · 观众端</span></div>
+      <div>
+        <button type="button" data-mode="history" data-icon="history">发布记录</button>
+        <button type="button" class="primary" data-mode="create" data-icon="plus">新建草稿</button>
+      </div>
+    </div>
+    <div class="catalog-tools">
+      <div id="catalog-groups" class="segments" role="group" aria-label="页面分类"></div>
+      <label class="catalog-search" data-icon="search"><input id="catalog-query" type="search" placeholder="搜索页面名称或模块" aria-label="搜索页面名称或模块"></label>
+      <div class="segments" role="group" aria-label="显示方式">
+        <button type="button" data-view="cards" data-icon="grid" aria-pressed="true">卡片</button>
+        <button type="button" data-view="list" data-icon="header" aria-pressed="false">列表</button>
+      </div>
+    </div>
+    <section id="catalog-items" aria-live="polite" aria-label="观众端页面"></section>
+    <div id="catalog-empty" hidden>没有符合条件的页面 <button type="button">清除筛选</button></div>
+  </main>
+</div>
+<dialog id="catalog-picker" aria-labelledby="picker-title">
+  <form method="dialog"><h2 id="picker-title"></h2><button type="submit" aria-label="关闭">×</button></form>
+  <p id="picker-caption"></p>
+  <div id="picker-pages"></div>
+</dialog>
+{{ pages|json_script:'pages' }}
+<script src="/assets/layout-catalog.js?v=1"></script>
+{% else %}
+<p>仅场馆管理员可使用页面编排。<a href="/manage/">返回管理端</a></p>
+{% endif %}
+</body>
+</html>
